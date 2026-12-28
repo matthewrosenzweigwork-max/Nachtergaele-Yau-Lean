@@ -1,0 +1,537 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Momentum tails of Gibbs states and the high-momentum cutoff of Nachtergaele and Yau"
+  description: >-
+    A Lean 4 formalization of Sections 6 and 7 of the paper "On the high-momentum hypothesis of Nachtergaele and
+    Yau" by M. Rosenzweig, with ten more theorems on a construction of Nachtergaele and Yau. The high-momentum
+    hypothesis is a Gaussian bound on the one-particle momentum distribution, which Nachtergaele and Yau assume
+    in their derivation of the compressible Euler equations from the Schroedinger evolution of spinless
+    fermions. It is shown that the momentum tail of an interacting gas is not exponentially small in the
+    thermodynamic limit, for homogeneous Gibbs states of stable nonzero interactions (Corollary 6.1) and for
+    local Gibbs states with continuous multipliers at time zero and in the time average, if the interaction has
+    the decomposition (6.15) (Proposition 6.2). So the bound also fails if the volume tends to infinity before
+    the momentum cutoff is removed (Corollary 6.4). For the free gas it holds in this order of limits
+    (Proposition 7.1). The ten theorems on p. 20 of Nachtergaele and Yau show that the high-frequency bound
+    stated there for their momentum cutoff holds for large M if the cutoff is obtained by scaling one profile,
+    and can fail for steeper profiles that the construction allows. The other properties stated there were not
+    examined. This is no refutation of their conditional theorem on the Euler equations.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math-ph", "math.AP"]
+  msc2020: ["81V70", "82B10", "82C10", "35Q31"]
+
+sources:
+  - title: "On the high-momentum hypothesis of Nachtergaele and Yau"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    location: "Hexagon 2612.09658, version 1; paper/NY_Momentum_20261227_1317_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      The title page says that OpenAI's ChatGPT wrote the paper under the direction of the author. The differences
+      between the formal statements and proofs and the printed ones are listed in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "HEX NOAI 1.0, with a limited permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "Derivation of the Euler equations from quantum dynamics"
+    authors:
+      - "Bruno Nachtergaele"
+      - "Horng-Tzer Yau"
+    type: "paper"
+    location: "arXiv:math-ph/0209027v2, p. 20 (Comm. Math. Phys. 243 (2003), 485-540)"
+    relationship: "adapts"
+    note: >-
+      Only the construction of the momentum cutoff on p. 20, and Assumption I and the high-momentum assumption as
+      the paper above quotes them. The main theorem of this source is not formalized. Its authors were not involved.
+    license: "not included in this repository"
+
+status:
+  scope: >-
+    Complete for the 44 theorems of this configuration, 34 on the first source and ten on the cutoff of the second source. The count excludes the theorems that the Challenge leaves open on purpose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "NYMomentum.stable_of_decomposition"
+      file: "lean/NYMomentum/Frozen/StableOfDecomposition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.stable_periodic"
+      file: "lean/NYMomentum/Frozen/StablePeriodic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.c_gibbs_grand"
+      file: "lean/NYMomentum/Frozen/CGibbsGrand.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.c_gibbs_canonical"
+      file: "lean/NYMomentum/Frozen/CGibbsCanonical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.e_conserved"
+      file: "lean/NYMomentum/Frozen/EConserved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.general_data"
+      file: "lean/NYMomentum/Frozen/GeneralData.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.variation_tendsto_zero"
+      file: "lean/NYMomentum/Frozen/VariationTendstoZero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.weak"
+      file: "lean/NYMomentum/Frozen/Weak.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.decomposable_negative"
+      file: "lean/NYMomentum/Frozen/DecomposableNegative.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.discontinuous_beta"
+      file: "lean/NYMomentum/Frozen/DiscontinuousBeta.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.energy_derivative"
+      file: "lean/NYMomentum/Frozen/EnergyDerivative.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_inverse"
+      file: "lean/NYMomentum/Frozen/RInverse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.c_iterated_large"
+      file: "lean/NYMomentum/Frozen/CIteratedLarge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.free_independent"
+      file: "lean/NYMomentum/Frozen/FreeIndependent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.homogeneous_free"
+      file: "lean/NYMomentum/Frozen/HomogeneousFree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.p_free_i"
+      file: "lean/NYMomentum/Frozen/PFreeI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.p_free_introweak"
+      file: "lean/NYMomentum/Frozen/PFreeIntroweak.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.p_free_rigid"
+      file: "lean/NYMomentum/Frozen/PFreeRigid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.p_free_analytic"
+      file: "lean/NYMomentum/Frozen/PFreeAnalytic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.ex_bump"
+      file: "lean/NYMomentum/Frozen/ExBump.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_poly"
+      file: "lean/NYMomentum/Frozen/RPoly.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.ex_cos"
+      file: "lean/NYMomentum/Frozen/ExCos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.ex_cos_operator"
+      file: "lean/NYMomentum/Frozen/ExCosOperator.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.ex_box_exists"
+      file: "lean/NYMomentum/Frozen/ExBoxExists.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.ex_box"
+      file: "lean/NYMomentum/Frozen/ExBox.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cutoff_liminf"
+      file: "lean/NYMomentum/Frozen/CutoffLiminf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.no_exponential_subsequence"
+      file: "lean/NYMomentum/Frozen/NoExponentialSubsequence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cutoff_weight"
+      file: "lean/NYMomentum/Frozen/CutoffWeight.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cutoff_weight_fixed"
+      file: "lean/NYMomentum/Frozen/CutoffWeightFixed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cutoff_lower"
+      file: "lean/NYMomentum/Frozen/CutoffLower.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.current_smeared"
+      file: "lean/NYMomentum/Frozen/CurrentSmeared.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.current_error"
+      file: "lean/NYMomentum/Frozen/CurrentError.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.current_tested"
+      file: "lean/NYMomentum/Frozen/CurrentTested.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.current_offdiagonal"
+      file: "lean/NYMomentum/Frozen/CurrentOffdiagonal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.ft_ftInv"
+      file: "lean/NYSupplement/Frozen/FtFtInv.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.seed_decay"
+      file: "lean/NYSupplement/Frozen/SeedDecay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.seedMoment_integrable"
+      file: "lean/NYSupplement/Frozen/SeedMomentIntegrable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.cutoff_bound"
+      file: "lean/NYSupplement/Frozen/CutoffBound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.cutoff_bound_scaled"
+      file: "lean/NYSupplement/Frozen/CutoffBoundScaled.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.cutoff_bound_eventually"
+      file: "lean/NYSupplement/Frozen/CutoffBoundEventually.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.cutoff_bound_fails"
+      file: "lean/NYSupplement/Frozen/CutoffBoundFails.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.ny_cutoff_weight"
+      file: "lean/NYSupplement/Frozen/NyCutoffWeight.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.ny_cutoff_weight_fixed"
+      file: "lean/NYSupplement/Frozen/NyCutoffWeightFixed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYSupplement.ny_current_error"
+      file: "lean/NYSupplement/Frozen/NyCurrentError.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/GibbsStates/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements and definitions were
+        compared with the sources by agents that had not written them, and then fixed before the proofs were written.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine with 6 cores and 31 GB of memory"
+  notes: >-
+    The Lean code and the documentation were written by the listed model. The paper was written by OpenAI's ChatGPT
+    under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. No statement of the paper was weakened. Some choices that its text leaves open
+    are made explicit: the periodized interaction is the sum over translates, the volume tends to infinity along
+    arbitrary sequences, existence of the Gibbs states is part of the conclusions, and the bounds of Proposition 6.2
+    hold for large volumes.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The statements were compared with the sources clause by clause by AI agents that had not written them. This is
+    not external peer review.
+
+alignment:
+  namespace: "NYMomentum"
+  correspondence_table: "docs/COVERAGE.md"
+  statements:
+    - source: "Section 6.1, lines 1930-1932"
+      lean: "NYMomentum.stable_of_decomposition"
+      module: "NYMomentum.Frozen.StableOfDecomposition"
+      status: "proved"
+    - source: "Section 6.1, lines 1934-1943"
+      lean: "NYMomentum.stable_periodic"
+      module: "NYMomentum.Frozen.StablePeriodic"
+      status: "proved"
+    - source: "Corollary 6.1, grand-canonical, lines 1946-1963"
+      lean: "NYMomentum.c_gibbs_grand"
+      module: "NYMomentum.Frozen.CGibbsGrand"
+      status: "proved"
+    - source: "Corollary 6.1, canonical, lines 1946-1963"
+      lean: "NYMomentum.c_gibbs_canonical"
+      module: "NYMomentum.Frozen.CGibbsCanonical"
+      status: "proved"
+    - source: "(6.13), lines 2072-2075"
+      lean: "NYMomentum.e_conserved"
+      module: "NYMomentum.Frozen.EConserved"
+      status: "proved"
+    - source: "Section 6.1, lines 2070-2076"
+      lean: "NYMomentum.general_data"
+      module: "NYMomentum.Frozen.GeneralData"
+      status: "proved"
+    - source: "Section 6.2, after (6.16), lines 2103-2105"
+      lean: "NYMomentum.variation_tendsto_zero"
+      module: "NYMomentum.Frozen.VariationTendstoZero"
+      status: "proved"
+    - source: "Proposition 6.2 and Corollary 6.4, lines 2108-2123, 2459-2470, 2670-2673"
+      lean: "NYMomentum.weak"
+      module: "NYMomentum.Frozen.Weak"
+      status: "proved"
+    - source: "Section 6.2, discontinuous inverse temperature, lines 2383-2389"
+      lean: "NYMomentum.decomposable_negative"
+      module: "NYMomentum.Frozen.DecomposableNegative"
+      status: "proved"
+    - source: "Section 6.2, discontinuous inverse temperature, lines 2380-2420"
+      lean: "NYMomentum.discontinuous_beta"
+      module: "NYMomentum.Frozen.DiscontinuousBeta"
+      status: "proved"
+    - source: "Remark 6.3, lines 2440-2445"
+      lean: "NYMomentum.energy_derivative"
+      module: "NYMomentum.Frozen.EnergyDerivative"
+      status: "proved"
+    - source: "Remark 6.3, lines 2423-2452"
+      lean: "NYMomentum.r_inverse"
+      module: "NYMomentum.Frozen.RInverse"
+      status: "proved"
+    - source: "Corollary 6.4, measures of Theorem 5.1, lines 2459-2470"
+      lean: "NYMomentum.c_iterated_large"
+      module: "NYMomentum.Frozen.CIteratedLarge"
+      status: "proved"
+    - source: "Section 7, lines 2482"
+      lean: "NYMomentum.free_independent"
+      module: "NYMomentum.Frozen.FreeIndependent"
+      status: "proved"
+    - source: "Section 7, lines 2482-2491"
+      lean: "NYMomentum.homogeneous_free"
+      module: "NYMomentum.Frozen.HomogeneousFree"
+      status: "proved"
+    - source: "Proposition 7.1(i), (7.3), lines 2494-2508"
+      lean: "NYMomentum.p_free_i"
+      module: "NYMomentum.Frozen.PFreeI"
+      status: "proved"
+    - source: "Proposition 7.1(i), \"in particular\", lines 2508"
+      lean: "NYMomentum.p_free_introweak"
+      module: "NYMomentum.Frozen.PFreeIntroweak"
+      status: "proved"
+    - source: "Proposition 7.1(ii), lines 2509-2512"
+      lean: "NYMomentum.p_free_rigid"
+      module: "NYMomentum.Frozen.PFreeRigid"
+      status: "proved"
+    - source: "Proposition 7.1(ii), smooth multipliers, lines 2512-2513"
+      lean: "NYMomentum.p_free_analytic"
+      module: "NYMomentum.Frozen.PFreeAnalytic"
+      status: "proved"
+    - source: "Example 7.2, lines 2656-2674"
+      lean: "NYMomentum.ex_bump"
+      module: "NYMomentum.Frozen.ExBump"
+      status: "proved"
+    - source: "Remark 7.3, lines 2681-2700"
+      lean: "NYMomentum.r_poly"
+      module: "NYMomentum.Frozen.RPoly"
+      status: "proved"
+    - source: "Example 7.4, the recurrence, lines 2703-2732"
+      lean: "NYMomentum.ex_cos"
+      module: "NYMomentum.Frozen.ExCos"
+      status: "proved"
+    - source: "Example 7.4, the operator, lines 2703-2732"
+      lean: "NYMomentum.ex_cos_operator"
+      module: "NYMomentum.Frozen.ExCosOperator"
+      status: "proved"
+    - source: "Example 7.5, the potential, lines 2734-2740"
+      lean: "NYMomentum.ex_box_exists"
+      module: "NYMomentum.Frozen.ExBoxExists"
+      status: "proved"
+    - source: "Example 7.5, the bound, lines 2741-2751"
+      lean: "NYMomentum.ex_box"
+      module: "NYMomentum.Frozen.ExBox"
+      status: "proved"
+    - source: "Section 7.3, lines 2756-2764"
+      lean: "NYMomentum.cutoff_liminf"
+      module: "NYMomentum.Frozen.CutoffLiminf"
+      status: "proved"
+    - source: "Section 7.3, lines 2765-2766"
+      lean: "NYMomentum.no_exponential_subsequence"
+      module: "NYMomentum.Frozen.NoExponentialSubsequence"
+      status: "proved"
+    - source: "Section 7.3, lines 2771-2783"
+      lean: "NYMomentum.cutoff_weight"
+      module: "NYMomentum.Frozen.CutoffWeight"
+      status: "proved"
+    - source: "Section 7.3, lines 2784"
+      lean: "NYMomentum.cutoff_weight_fixed"
+      module: "NYMomentum.Frozen.CutoffWeightFixed"
+      status: "proved"
+    - source: "Section 7.3, lines 2775-2781"
+      lean: "NYMomentum.cutoff_lower"
+      module: "NYMomentum.Frozen.CutoffLower"
+      status: "proved"
+    - source: "Section 7.3, lines 2786-2796"
+      lean: "NYMomentum.current_smeared"
+      module: "NYMomentum.Frozen.CurrentSmeared"
+      status: "proved"
+    - source: "Section 7.3, lines 2797-2804"
+      lean: "NYMomentum.current_error"
+      module: "NYMomentum.Frozen.CurrentError"
+      status: "proved"
+    - source: "Section 7.3, lines 2805-2811"
+      lean: "NYMomentum.current_tested"
+      module: "NYMomentum.Frozen.CurrentTested"
+      status: "proved"
+    - source: "Section 7.3, lines 2812"
+      lean: "NYMomentum.current_offdiagonal"
+      module: "NYMomentum.Frozen.CurrentOffdiagonal"
+      status: "proved"
+    - source: "NY, p. 20"
+      lean: "NYSupplement.ft_ftInv"
+      module: "NYSupplement.Frozen.FtFtInv"
+      status: "proved"
+    - source: "NY, p. 20"
+      lean: "NYSupplement.seed_decay"
+      module: "NYSupplement.Frozen.SeedDecay"
+      status: "proved"
+    - source: "NY, p. 20"
+      lean: "NYSupplement.seedMoment_integrable"
+      module: "NYSupplement.Frozen.SeedMomentIntegrable"
+      status: "proved"
+    - source: "NY, p. 20, property 1 for `|p| ≥ 2M`"
+      lean: "NYSupplement.cutoff_bound"
+      module: "NYSupplement.Frozen.CutoffBound"
+      status: "proved"
+    - source: "NY, p. 20, property 1 for `|p| ≥ 2M`"
+      lean: "NYSupplement.cutoff_bound_scaled"
+      module: "NYSupplement.Frozen.CutoffBoundScaled"
+      status: "proved"
+    - source: "NY, p. 20, property 1 for `|p| ≥ 2M`"
+      lean: "NYSupplement.cutoff_bound_eventually"
+      module: "NYSupplement.Frozen.CutoffBoundEventually"
+      status: "proved"
+    - source: "NY, p. 20, property 1 for `|p| ≥ 2M`"
+      lean: "NYSupplement.cutoff_bound_fails"
+      module: "NYSupplement.Frozen.CutoffBoundFails"
+      status: "proved"
+    - source: "Section 7.3 with the cutoff of NY, p. 20, lines 2771-2783"
+      lean: "NYSupplement.ny_cutoff_weight"
+      module: "NYSupplement.Frozen.NyCutoffWeight"
+      status: "proved"
+    - source: "Section 7.3 with the cutoff of NY, p. 20, lines 2784"
+      lean: "NYSupplement.ny_cutoff_weight_fixed"
+      module: "NYSupplement.Frozen.NyCutoffWeightFixed"
+      status: "proved"
+    - source: "Section 7.3 with the cutoff of NY, p. 20, lines 2797-2804"
+      lean: "NYSupplement.ny_current_error"
+      module: "NYSupplement.Frozen.NyCurrentError"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

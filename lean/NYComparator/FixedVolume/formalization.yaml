@@ -1,0 +1,606 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The high-momentum hypothesis of Nachtergaele and Yau for interacting fermions"
+  description: >-
+    A Lean 4 formalization of Sections 1 to 5 of the paper "On the high-momentum hypothesis of Nachtergaele and
+    Yau" by M. Rosenzweig. In their derivation of the compressible Euler equations from the Schroedinger
+    evolution of spinless fermions, Nachtergaele and Yau assume a Gaussian bound on the one-particle momentum
+    distribution. The paper shows that this bound contradicts their other assumptions. If a state on the
+    fermionic Fock space of a torus of side L has at least two particles with positive probability, and the
+    interaction is continuous, even, not zero and of range R < L/2, then every exponential moment of the
+    momentum distribution has infinite integral over every time interval (Theorem 1.1), is infinite except at
+    countably many times, and the momentum tail is not exponentially small outside a set of times of Hausdorff
+    dimension zero (Theorem 1.3). For local Gibbs states the moments are infinite at time zero. For such
+    interactions, the same lower bound on the tail holds for time averages in the thermodynamic limit, if the
+    averaged momentum measures are tight and the density stays bounded and away from zero (Theorem 5.1). The
+    paper does not refute the conditional theorem of Nachtergaele and Yau, and the derivation of the Euler
+    equations for the interacting gas remains open.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math-ph", "math.AP"]
+  msc2020: ["81V70", "82B10", "82C10", "35Q31"]
+
+sources:
+  - title: "On the high-momentum hypothesis of Nachtergaele and Yau"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    location: "Hexagon 2612.09658, version 1; paper/NY_Momentum_20261227_1317_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      The title page says that OpenAI's ChatGPT wrote the paper under the direction of the author. The differences
+      between the formal statements and proofs and the printed ones are listed in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "HEX NOAI 1.0, with a limited permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "Derivation of the Euler equations from quantum dynamics"
+    authors:
+      - "Bruno Nachtergaele"
+      - "Horng-Tzer Yau"
+    type: "paper"
+    location: "arXiv:math-ph/0209027v2, p. 20 (Comm. Math. Phys. 243 (2003), 485-540)"
+    relationship: "adapts"
+    note: >-
+      Only the construction of the momentum cutoff on p. 20, and Assumption I and the high-momentum assumption as
+      the paper above quotes them. The main theorem of this source is not formalized. Its authors were not involved.
+    license: "not included in this repository"
+
+status:
+  scope: >-
+    Complete for the 51 theorems of this configuration. The count excludes the theorems that the Challenge leaves open on purpose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "NYMomentum.assumptionI_standing"
+      file: "lean/NYMomentum/Frozen/AssumptionIStanding.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.compare_weights"
+      file: "lean/NYMomentum/Frozen/CompareWeights.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.periodic_eq"
+      file: "lean/NYMomentum/Frozen/PeriodicEq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.c_NY"
+      file: "lean/NYMomentum/Frozen/CNY.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.c_NY_local"
+      file: "lean/NYMomentum/Frozen/CNYLocal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.main_i"
+      file: "lean/NYMomentum/Frozen/MainI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.main_i_stationary"
+      file: "lean/NYMomentum/Frozen/MainIStationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.main_ii"
+      file: "lean/NYMomentum/Frozen/MainIi.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.time_i"
+      file: "lean/NYMomentum/Frozen/TimeI.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.time_ii"
+      file: "lean/NYMomentum/Frozen/TimeIi.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.time_ii_stationary"
+      file: "lean/NYMomentum/Frozen/TimeIiStationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.truncated_le_gaussian"
+      file: "lean/NYMomentum/Frozen/TruncatedLeGaussian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.one_particle"
+      file: "lean/NYMomentum/Frozen/OneParticle.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_literal"
+      file: "lean/NYMomentum/Frozen/RLiteral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_literal_plancherel"
+      file: "lean/NYMomentum/Frozen/RLiteralPlancherel.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_sparse_example"
+      file: "lean/NYMomentum/Frozen/RSparseExample.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_sparse_uncountable"
+      file: "lean/NYMomentum/Frozen/RSparseUncountable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.no_power_law"
+      file: "lean/NYMomentum/Frozen/NoPowerLaw.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.scattering_tail"
+      file: "lean/NYMomentum/Frozen/ScatteringTail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.two_particle_odd"
+      file: "lean/NYMomentum/Frozen/TwoParticleOdd.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.two_particle_eigenfunction"
+      file: "lean/NYMomentum/Frozen/TwoParticleEigenfunction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.e_fourier"
+      file: "lean/NYMomentum/Frozen/EFourier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.e_positivity"
+      file: "lean/NYMomentum/Frozen/EPositivity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.occupation_fourier"
+      file: "lean/NYMomentum/Frozen/OccupationFourier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.l_analytic"
+      file: "lean/NYMomentum/Frozen/LAnalytic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.l_pair"
+      file: "lean/NYMomentum/Frozen/LPair.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.homogeneous_infinite"
+      file: "lean/NYMomentum/Frozen/HomogeneousInfinite.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_prescribe"
+      file: "lean/NYMomentum/Frozen/RPrescribe.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.potential_symmetrized"
+      file: "lean/NYMomentum/Frozen/PotentialSymmetrized.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.continuous_multipliers"
+      file: "lean/NYMomentum/Frozen/ContinuousMultipliers.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.localForm_closed"
+      file: "lean/NYMomentum/Frozen/LocalFormClosed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.localForm_equiv"
+      file: "lean/NYMomentum/Frozen/LocalFormEquiv.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.localForm_lower"
+      file: "lean/NYMomentum/Frozen/LocalFormLower.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.localForm_lower_nonneg"
+      file: "lean/NYMomentum/Frozen/LocalFormLowerNonneg.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.compactResolvent_localK"
+      file: "lean/NYMomentum/Frozen/CompactResolventLocalK.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.trace_localK"
+      file: "lean/NYMomentum/Frozen/TraceLocalK.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.trace_localK_le"
+      file: "lean/NYMomentum/Frozen/TraceLocalKLe.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.weak_equation_all_tests"
+      file: "lean/NYMomentum/Frozen/WeakEquationAllTests.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.l_jets"
+      file: "lean/NYMomentum/Frozen/LJets.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.exists_localGibbs_of_nonneg"
+      file: "lean/NYMomentum/Frozen/ExistsLocalGibbsOfNonneg.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.lem_spread"
+      file: "lean/NYMomentum/Frozen/LemSpread.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cor_unique"
+      file: "lean/NYMomentum/Frozen/CorUnique.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.cor_unique_sup"
+      file: "lean/NYMomentum/Frozen/CorUniqueSup.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.lem_two"
+      file: "lean/NYMomentum/Frozen/LemTwo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.averaged_derivative"
+      file: "lean/NYMomentum/Frozen/AveragedDerivative.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.averagedMeasure_mass"
+      file: "lean/NYMomentum/Frozen/AveragedMeasureMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.averagedMeasure_stationary"
+      file: "lean/NYMomentum/Frozen/AveragedMeasureStationary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.t_large"
+      file: "lean/NYMomentum/Frozen/TLarge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.tight_of_kinetic"
+      file: "lean/NYMomentum/Frozen/TightOfKinetic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.shrinking_interval"
+      file: "lean/NYMomentum/Frozen/ShrinkingInterval.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+    - declaration: "NYMomentum.r_static"
+      file: "lean/NYMomentum/Frozen/RStatic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/NYComparator/FixedVolume/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements and definitions were
+        compared with the sources by agents that had not written them, and then fixed before the proofs were written.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine with 6 cores and 31 GB of memory"
+  notes: >-
+    The Lean code and the documentation were written by the listed model. The paper was written by OpenAI's ChatGPT
+    under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. No statement of the paper was weakened. Some choices that its text leaves open
+    are made explicit: the periodized interaction is the sum over translates, and the volume tends to infinity along
+    arbitrary sequences.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The statements were compared with the sources clause by clause by AI agents that had not written them. This is
+    not external peer review.
+
+alignment:
+  namespace: "NYMomentum"
+  correspondence_table: "docs/COVERAGE.md"
+  statements:
+    - source: "Section 1.1, lines 250-256"
+      lean: "NYMomentum.assumptionI_standing"
+      module: "NYMomentum.Frozen.AssumptionIStanding"
+      status: "proved"
+    - source: "(1.9), lines 244-248"
+      lean: "NYMomentum.compare_weights"
+      module: "NYMomentum.Frozen.CompareWeights"
+      status: "proved"
+    - source: "Section 1.1, lines 203-204"
+      lean: "NYMomentum.periodic_eq"
+      module: "NYMomentum.Frozen.PeriodicEq"
+      status: "proved"
+    - source: "Corollary 1.2, lines 284-292"
+      lean: "NYMomentum.c_NY"
+      module: "NYMomentum.Frozen.CNY"
+      status: "proved"
+    - source: "Corollary 1.2, last sentence of the proof, lines 305-307"
+      lean: "NYMomentum.c_NY_local"
+      module: "NYMomentum.Frozen.CNYLocal"
+      status: "proved"
+    - source: "Theorem 1.1(i), lines 268-275"
+      lean: "NYMomentum.main_i"
+      module: "NYMomentum.Frozen.MainI"
+      status: "proved"
+    - source: "Theorem 1.1(i), stationary states, lines 276-277"
+      lean: "NYMomentum.main_i_stationary"
+      module: "NYMomentum.Frozen.MainIStationary"
+      status: "proved"
+    - source: "Theorem 1.1(ii), lines 278-281"
+      lean: "NYMomentum.main_ii"
+      module: "NYMomentum.Frozen.MainIi"
+      status: "proved"
+    - source: "Theorem 1.3(i), lines 343-349"
+      lean: "NYMomentum.time_i"
+      module: "NYMomentum.Frozen.TimeI"
+      status: "proved"
+    - source: "Theorem 1.3(ii), lines 350-359"
+      lean: "NYMomentum.time_ii"
+      module: "NYMomentum.Frozen.TimeIi"
+      status: "proved"
+    - source: "Theorem 1.3(ii), stationary states, lines 362-364"
+      lean: "NYMomentum.time_ii_stationary"
+      module: "NYMomentum.Frozen.TimeIiStationary"
+      status: "proved"
+    - source: "Section 1.3, lines 418-419"
+      lean: "NYMomentum.truncated_le_gaussian"
+      module: "NYMomentum.Frozen.TruncatedLeGaussian"
+      status: "proved"
+    - source: "Remark 1.5, lines 386-389"
+      lean: "NYMomentum.one_particle"
+      module: "NYMomentum.Frozen.OneParticle"
+      status: "proved"
+    - source: "Remark 1.5, lines 381-415"
+      lean: "NYMomentum.r_literal"
+      module: "NYMomentum.Frozen.RLiteral"
+      status: "proved"
+    - source: "Remark 1.5, first display, lines 389-400"
+      lean: "NYMomentum.r_literal_plancherel"
+      module: "NYMomentum.Frozen.RLiteralPlancherel"
+      status: "proved"
+    - source: "Remark 1.4, example, lines 366-379"
+      lean: "NYMomentum.r_sparse_example"
+      module: "NYMomentum.Frozen.RSparseExample"
+      status: "proved"
+    - source: "Remark 1.4 and the end of Section 4, lines 366-369, 1325-1344"
+      lean: "NYMomentum.r_sparse_uncountable"
+      module: "NYMomentum.Frozen.RSparseUncountable"
+      status: "proved"
+    - source: "Section 1.4, lines 516-517"
+      lean: "NYMomentum.no_power_law"
+      module: "NYMomentum.Frozen.NoPowerLaw"
+      status: "proved"
+    - source: "Section 1.4, after (1.21), lines 538-549"
+      lean: "NYMomentum.scattering_tail"
+      module: "NYMomentum.Frozen.ScatteringTail"
+      status: "proved"
+    - source: "Section 1.4, lines 553-555"
+      lean: "NYMomentum.two_particle_odd"
+      module: "NYMomentum.Frozen.TwoParticleOdd"
+      status: "proved"
+    - source: "Sections 1.5 and 2, lines 566-572, 683-695"
+      lean: "NYMomentum.two_particle_eigenfunction"
+      module: "NYMomentum.Frozen.TwoParticleEigenfunction"
+      status: "proved"
+    - source: "(2.1), lines 644-651"
+      lean: "NYMomentum.e_fourier"
+      module: "NYMomentum.Frozen.EFourier"
+      status: "proved"
+    - source: "(2.2), lines 653-659"
+      lean: "NYMomentum.e_positivity"
+      module: "NYMomentum.Frozen.EPositivity"
+      status: "proved"
+    - source: "Before (2.1), lines 644-650"
+      lean: "NYMomentum.occupation_fourier"
+      module: "NYMomentum.Frozen.OccupationFourier"
+      status: "proved"
+    - source: "Lemma 2.1, lines 662-665"
+      lean: "NYMomentum.l_analytic"
+      module: "NYMomentum.Frozen.LAnalytic"
+      status: "proved"
+    - source: "Lemma 2.2, lines 711-719"
+      lean: "NYMomentum.l_pair"
+      module: "NYMomentum.Frozen.LPair"
+      status: "proved"
+    - source: "Section 2, lines 681-698"
+      lean: "NYMomentum.homogeneous_infinite"
+      module: "NYMomentum.Frozen.HomogeneousInfinite"
+      status: "proved"
+    - source: "Remark 2.3, lines 805-813"
+      lean: "NYMomentum.r_prescribe"
+      module: "NYMomentum.Frozen.RPrescribe"
+      status: "proved"
+    - source: "Section 3.1, lines 860-864"
+      lean: "NYMomentum.potential_symmetrized"
+      module: "NYMomentum.Frozen.PotentialSymmetrized"
+      status: "proved"
+    - source: "Section 3.1, lines 865-867"
+      lean: "NYMomentum.continuous_multipliers"
+      module: "NYMomentum.Frozen.ContinuousMultipliers"
+      status: "proved"
+    - source: "Section 3.1, lines 886"
+      lean: "NYMomentum.localForm_closed"
+      module: "NYMomentum.Frozen.LocalFormClosed"
+      status: "proved"
+    - source: "Section 3.1, lines 884-886"
+      lean: "NYMomentum.localForm_equiv"
+      module: "NYMomentum.Frozen.LocalFormEquiv"
+      status: "proved"
+    - source: "Section 3.1, lines 884-888"
+      lean: "NYMomentum.localForm_lower"
+      module: "NYMomentum.Frozen.LocalFormLower"
+      status: "proved"
+    - source: "Section 3.1, lines 892"
+      lean: "NYMomentum.localForm_lower_nonneg"
+      module: "NYMomentum.Frozen.LocalFormLowerNonneg"
+      status: "proved"
+    - source: "Section 3.1, lines 888"
+      lean: "NYMomentum.compactResolvent_localK"
+      module: "NYMomentum.Frozen.CompactResolventLocalK"
+      status: "proved"
+    - source: "Section 3.1, lines 889-893"
+      lean: "NYMomentum.trace_localK"
+      module: "NYMomentum.Frozen.TraceLocalK"
+      status: "proved"
+    - source: "Section 3.1, lines 889-891"
+      lean: "NYMomentum.trace_localK_le"
+      module: "NYMomentum.Frozen.TraceLocalKLe"
+      status: "proved"
+    - source: "Section 3.1, lines 895-898"
+      lean: "NYMomentum.weak_equation_all_tests"
+      module: "NYMomentum.Frozen.WeakEquationAllTests"
+      status: "proved"
+    - source: "Lemma 3.1, lines 909-914"
+      lean: "NYMomentum.l_jets"
+      module: "NYMomentum.Frozen.LJets"
+      status: "proved"
+    - source: "Section 3.1, lines 892-893"
+      lean: "NYMomentum.exists_localGibbs_of_nonneg"
+      module: "NYMomentum.Frozen.ExistsLocalGibbsOfNonneg"
+      status: "proved"
+    - source: "Lemma 4.1, lines 1010-1022"
+      lean: "NYMomentum.lem_spread"
+      module: "NYMomentum.Frozen.LemSpread"
+      status: "proved"
+    - source: "Corollary 4.2, `0 < p < ∞`, lines 1055-1066"
+      lean: "NYMomentum.cor_unique"
+      module: "NYMomentum.Frozen.CorUnique"
+      status: "proved"
+    - source: "Corollary 4.2, `p = ∞`, lines 1055-1066"
+      lean: "NYMomentum.cor_unique_sup"
+      module: "NYMomentum.Frozen.CorUniqueSup"
+      status: "proved"
+    - source: "Lemma 4.3, lines 1106-1114"
+      lean: "NYMomentum.lem_two"
+      module: "NYMomentum.Frozen.LemTwo"
+      status: "proved"
+    - source: "Section 5, lines 1389-1391"
+      lean: "NYMomentum.averaged_derivative"
+      module: "NYMomentum.Frozen.AveragedDerivative"
+      status: "proved"
+    - source: "Section 5, after (5.1), lines 1362-1364"
+      lean: "NYMomentum.averagedMeasure_mass"
+      module: "NYMomentum.Frozen.AveragedMeasureMass"
+      status: "proved"
+    - source: "Section 5, after (5.1), lines 1362-1364"
+      lean: "NYMomentum.averagedMeasure_stationary"
+      module: "NYMomentum.Frozen.AveragedMeasureStationary"
+      status: "proved"
+    - source: "Theorem 5.1, lines 1367-1384"
+      lean: "NYMomentum.t_large"
+      module: "NYMomentum.Frozen.TLarge"
+      status: "proved"
+    - source: "Section 5, lines 1386-1387"
+      lean: "NYMomentum.tight_of_kinetic"
+      module: "NYMomentum.Frozen.TightOfKinetic"
+      status: "proved"
+    - source: "Section 5, lines 1393-1415"
+      lean: "NYMomentum.shrinking_interval"
+      module: "NYMomentum.Frozen.ShrinkingInterval"
+      status: "proved"
+    - source: "Remark 5.2, lines 1906-1914"
+      lean: "NYMomentum.r_static"
+      module: "NYMomentum.Frozen.RStatic"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

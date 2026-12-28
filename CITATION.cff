@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the paper."
+title: "On the high-momentum hypothesis of Nachtergaele and Yau: a Lean 4 formalization"
+abstract: >-
+  A Lean 4 formalization, with Mathlib and Tau Ceti, of the numbered results and the main claims in the text of
+  M. Rosenzweig, "On the high-momentum hypothesis of Nachtergaele and Yau". The formal proofs use only the
+  standard axioms.
+type: software
+authors:
+  - family-names: Rosenzweig
+    given-names: Matthew
+    affiliation: "Carnegie Mellon University"
+    email: "mrosenz2@andrew.cmu.edu"
+repository-code: "https://github.com/matthewrosenzweigwork-max/Nachtergaele-Yau-Lean"
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - quantum many-body theory
+  - momentum distribution
+  - Fermi gas
+license: Apache-2.0
+references:
+  - type: article
+    title: "On the high-momentum hypothesis of Nachtergaele and Yau"
+    authors:
+      - family-names: Rosenzweig
+        given-names: Matthew
+    year: 2026
+    notes: "Hexagon 2612.09658"
+  - type: article
+    title: "Derivation of the Euler equations from quantum dynamics"
+    authors:
+      - family-names: Nachtergaele
+        given-names: Bruno
+      - family-names: Yau
+        given-names: Horng-Tzer
+    journal: "Communications in Mathematical Physics"
+    volume: 243
+    start: 485
+    end: 540
+    year: 2003
+    doi: "10.1007/s00220-003-0980-8"
+    url: "https://arxiv.org/abs/math-ph/0209027v2"

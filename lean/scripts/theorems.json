@@ -1,0 +1,660 @@
+[
+ {
+  "library": "NYMomentum.assumptionI_standing",
+  "file": "NYMomentum/Frozen/AssumptionIStanding.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.1",
+  "lines": "250-256"
+ },
+ {
+  "library": "NYMomentum.compare_weights",
+  "file": "NYMomentum/Frozen/CompareWeights.lean",
+  "challenge": "FixedVolume",
+  "source": "(1.9)",
+  "lines": "244-248"
+ },
+ {
+  "library": "NYMomentum.periodic_eq",
+  "file": "NYMomentum/Frozen/PeriodicEq.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.1",
+  "lines": "203-204"
+ },
+ {
+  "library": "NYMomentum.c_NY",
+  "file": "NYMomentum/Frozen/CNY.lean",
+  "challenge": "FixedVolume",
+  "source": "Corollary 1.2",
+  "lines": "284-292"
+ },
+ {
+  "library": "NYMomentum.c_NY_local",
+  "file": "NYMomentum/Frozen/CNYLocal.lean",
+  "challenge": "FixedVolume",
+  "source": "Corollary 1.2, last sentence of the proof",
+  "lines": "305-307"
+ },
+ {
+  "library": "NYMomentum.main_i",
+  "file": "NYMomentum/Frozen/MainI.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.1(i)",
+  "lines": "268-275"
+ },
+ {
+  "library": "NYMomentum.main_i_stationary",
+  "file": "NYMomentum/Frozen/MainIStationary.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.1(i), stationary states",
+  "lines": "276-277"
+ },
+ {
+  "library": "NYMomentum.main_ii",
+  "file": "NYMomentum/Frozen/MainIi.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.1(ii)",
+  "lines": "278-281"
+ },
+ {
+  "library": "NYMomentum.time_i",
+  "file": "NYMomentum/Frozen/TimeI.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.3(i)",
+  "lines": "343-349"
+ },
+ {
+  "library": "NYMomentum.time_ii",
+  "file": "NYMomentum/Frozen/TimeIi.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.3(ii)",
+  "lines": "350-359"
+ },
+ {
+  "library": "NYMomentum.time_ii_stationary",
+  "file": "NYMomentum/Frozen/TimeIiStationary.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 1.3(ii), stationary states",
+  "lines": "362-364"
+ },
+ {
+  "library": "NYMomentum.truncated_le_gaussian",
+  "file": "NYMomentum/Frozen/TruncatedLeGaussian.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.3",
+  "lines": "418-419"
+ },
+ {
+  "library": "NYMomentum.one_particle",
+  "file": "NYMomentum/Frozen/OneParticle.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 1.5",
+  "lines": "386-389"
+ },
+ {
+  "library": "NYMomentum.r_literal",
+  "file": "NYMomentum/Frozen/RLiteral.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 1.5",
+  "lines": "381-415"
+ },
+ {
+  "library": "NYMomentum.r_literal_plancherel",
+  "file": "NYMomentum/Frozen/RLiteralPlancherel.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 1.5, first display",
+  "lines": "389-400"
+ },
+ {
+  "library": "NYMomentum.r_sparse_example",
+  "file": "NYMomentum/Frozen/RSparseExample.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 1.4, example",
+  "lines": "366-379"
+ },
+ {
+  "library": "NYMomentum.r_sparse_uncountable",
+  "file": "NYMomentum/Frozen/RSparseUncountable.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 1.4 and the end of Section 4",
+  "lines": "366-369, 1325-1344"
+ },
+ {
+  "library": "NYMomentum.no_power_law",
+  "file": "NYMomentum/Frozen/NoPowerLaw.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.4",
+  "lines": "516-517"
+ },
+ {
+  "library": "NYMomentum.scattering_tail",
+  "file": "NYMomentum/Frozen/ScatteringTail.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.4, after (1.21)",
+  "lines": "538-549"
+ },
+ {
+  "library": "NYMomentum.two_particle_odd",
+  "file": "NYMomentum/Frozen/TwoParticleOdd.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 1.4",
+  "lines": "553-555"
+ },
+ {
+  "library": "NYMomentum.two_particle_eigenfunction",
+  "file": "NYMomentum/Frozen/TwoParticleEigenfunction.lean",
+  "challenge": "FixedVolume",
+  "source": "Sections 1.5 and 2",
+  "lines": "566-572, 683-695"
+ },
+ {
+  "library": "NYMomentum.e_fourier",
+  "file": "NYMomentum/Frozen/EFourier.lean",
+  "challenge": "FixedVolume",
+  "source": "(2.1)",
+  "lines": "644-651"
+ },
+ {
+  "library": "NYMomentum.e_positivity",
+  "file": "NYMomentum/Frozen/EPositivity.lean",
+  "challenge": "FixedVolume",
+  "source": "(2.2)",
+  "lines": "653-659"
+ },
+ {
+  "library": "NYMomentum.occupation_fourier",
+  "file": "NYMomentum/Frozen/OccupationFourier.lean",
+  "challenge": "FixedVolume",
+  "source": "Before (2.1)",
+  "lines": "644-650"
+ },
+ {
+  "library": "NYMomentum.l_analytic",
+  "file": "NYMomentum/Frozen/LAnalytic.lean",
+  "challenge": "FixedVolume",
+  "source": "Lemma 2.1",
+  "lines": "662-665"
+ },
+ {
+  "library": "NYMomentum.l_pair",
+  "file": "NYMomentum/Frozen/LPair.lean",
+  "challenge": "FixedVolume",
+  "source": "Lemma 2.2",
+  "lines": "711-719"
+ },
+ {
+  "library": "NYMomentum.homogeneous_infinite",
+  "file": "NYMomentum/Frozen/HomogeneousInfinite.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 2",
+  "lines": "681-698"
+ },
+ {
+  "library": "NYMomentum.r_prescribe",
+  "file": "NYMomentum/Frozen/RPrescribe.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 2.3",
+  "lines": "805-813"
+ },
+ {
+  "library": "NYMomentum.potential_symmetrized",
+  "file": "NYMomentum/Frozen/PotentialSymmetrized.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "860-864"
+ },
+ {
+  "library": "NYMomentum.continuous_multipliers",
+  "file": "NYMomentum/Frozen/ContinuousMultipliers.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "865-867"
+ },
+ {
+  "library": "NYMomentum.localForm_closed",
+  "file": "NYMomentum/Frozen/LocalFormClosed.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "886"
+ },
+ {
+  "library": "NYMomentum.localForm_equiv",
+  "file": "NYMomentum/Frozen/LocalFormEquiv.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "884-886"
+ },
+ {
+  "library": "NYMomentum.localForm_lower",
+  "file": "NYMomentum/Frozen/LocalFormLower.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "884-888"
+ },
+ {
+  "library": "NYMomentum.localForm_lower_nonneg",
+  "file": "NYMomentum/Frozen/LocalFormLowerNonneg.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "892"
+ },
+ {
+  "library": "NYMomentum.compactResolvent_localK",
+  "file": "NYMomentum/Frozen/CompactResolventLocalK.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "888"
+ },
+ {
+  "library": "NYMomentum.trace_localK",
+  "file": "NYMomentum/Frozen/TraceLocalK.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "889-893"
+ },
+ {
+  "library": "NYMomentum.trace_localK_le",
+  "file": "NYMomentum/Frozen/TraceLocalKLe.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "889-891"
+ },
+ {
+  "library": "NYMomentum.weak_equation_all_tests",
+  "file": "NYMomentum/Frozen/WeakEquationAllTests.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "895-898"
+ },
+ {
+  "library": "NYMomentum.l_jets",
+  "file": "NYMomentum/Frozen/LJets.lean",
+  "challenge": "FixedVolume",
+  "source": "Lemma 3.1",
+  "lines": "909-914"
+ },
+ {
+  "library": "NYMomentum.exists_localGibbs_of_nonneg",
+  "file": "NYMomentum/Frozen/ExistsLocalGibbsOfNonneg.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 3.1",
+  "lines": "892-893"
+ },
+ {
+  "library": "NYMomentum.lem_spread",
+  "file": "NYMomentum/Frozen/LemSpread.lean",
+  "challenge": "FixedVolume",
+  "source": "Lemma 4.1",
+  "lines": "1010-1022"
+ },
+ {
+  "library": "NYMomentum.cor_unique",
+  "file": "NYMomentum/Frozen/CorUnique.lean",
+  "challenge": "FixedVolume",
+  "source": "Corollary 4.2, `0 < p < ∞`",
+  "lines": "1055-1066"
+ },
+ {
+  "library": "NYMomentum.cor_unique_sup",
+  "file": "NYMomentum/Frozen/CorUniqueSup.lean",
+  "challenge": "FixedVolume",
+  "source": "Corollary 4.2, `p = ∞`",
+  "lines": "1055-1066"
+ },
+ {
+  "library": "NYMomentum.lem_two",
+  "file": "NYMomentum/Frozen/LemTwo.lean",
+  "challenge": "FixedVolume",
+  "source": "Lemma 4.3",
+  "lines": "1106-1114"
+ },
+ {
+  "library": "NYMomentum.averaged_derivative",
+  "file": "NYMomentum/Frozen/AveragedDerivative.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 5",
+  "lines": "1389-1391"
+ },
+ {
+  "library": "NYMomentum.averagedMeasure_mass",
+  "file": "NYMomentum/Frozen/AveragedMeasureMass.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 5, after (5.1)",
+  "lines": "1362-1364"
+ },
+ {
+  "library": "NYMomentum.averagedMeasure_stationary",
+  "file": "NYMomentum/Frozen/AveragedMeasureStationary.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 5, after (5.1)",
+  "lines": "1362-1364"
+ },
+ {
+  "library": "NYMomentum.t_large",
+  "file": "NYMomentum/Frozen/TLarge.lean",
+  "challenge": "FixedVolume",
+  "source": "Theorem 5.1",
+  "lines": "1367-1384"
+ },
+ {
+  "library": "NYMomentum.tight_of_kinetic",
+  "file": "NYMomentum/Frozen/TightOfKinetic.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 5",
+  "lines": "1386-1387"
+ },
+ {
+  "library": "NYMomentum.shrinking_interval",
+  "file": "NYMomentum/Frozen/ShrinkingInterval.lean",
+  "challenge": "FixedVolume",
+  "source": "Section 5",
+  "lines": "1393-1415"
+ },
+ {
+  "library": "NYMomentum.r_static",
+  "file": "NYMomentum/Frozen/RStatic.lean",
+  "challenge": "FixedVolume",
+  "source": "Remark 5.2",
+  "lines": "1906-1914"
+ },
+ {
+  "library": "NYMomentum.stable_of_decomposition",
+  "file": "NYMomentum/Frozen/StableOfDecomposition.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.1",
+  "lines": "1930-1932"
+ },
+ {
+  "library": "NYMomentum.stable_periodic",
+  "file": "NYMomentum/Frozen/StablePeriodic.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.1",
+  "lines": "1934-1943"
+ },
+ {
+  "library": "NYMomentum.c_gibbs_grand",
+  "file": "NYMomentum/Frozen/CGibbsGrand.lean",
+  "challenge": "GibbsStates",
+  "source": "Corollary 6.1, grand-canonical",
+  "lines": "1946-1963"
+ },
+ {
+  "library": "NYMomentum.c_gibbs_canonical",
+  "file": "NYMomentum/Frozen/CGibbsCanonical.lean",
+  "challenge": "GibbsStates",
+  "source": "Corollary 6.1, canonical",
+  "lines": "1946-1963"
+ },
+ {
+  "library": "NYMomentum.e_conserved",
+  "file": "NYMomentum/Frozen/EConserved.lean",
+  "challenge": "GibbsStates",
+  "source": "(6.13)",
+  "lines": "2072-2075"
+ },
+ {
+  "library": "NYMomentum.general_data",
+  "file": "NYMomentum/Frozen/GeneralData.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.1",
+  "lines": "2070-2076"
+ },
+ {
+  "library": "NYMomentum.variation_tendsto_zero",
+  "file": "NYMomentum/Frozen/VariationTendstoZero.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.2, after (6.16)",
+  "lines": "2103-2105"
+ },
+ {
+  "library": "NYMomentum.weak",
+  "file": "NYMomentum/Frozen/Weak.lean",
+  "challenge": "GibbsStates",
+  "source": "Proposition 6.2 and Corollary 6.4",
+  "lines": "2108-2123, 2459-2470, 2670-2673"
+ },
+ {
+  "library": "NYMomentum.decomposable_negative",
+  "file": "NYMomentum/Frozen/DecomposableNegative.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.2, discontinuous inverse temperature",
+  "lines": "2383-2389"
+ },
+ {
+  "library": "NYMomentum.discontinuous_beta",
+  "file": "NYMomentum/Frozen/DiscontinuousBeta.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 6.2, discontinuous inverse temperature",
+  "lines": "2380-2420"
+ },
+ {
+  "library": "NYMomentum.energy_derivative",
+  "file": "NYMomentum/Frozen/EnergyDerivative.lean",
+  "challenge": "GibbsStates",
+  "source": "Remark 6.3",
+  "lines": "2440-2445"
+ },
+ {
+  "library": "NYMomentum.r_inverse",
+  "file": "NYMomentum/Frozen/RInverse.lean",
+  "challenge": "GibbsStates",
+  "source": "Remark 6.3",
+  "lines": "2423-2452"
+ },
+ {
+  "library": "NYMomentum.c_iterated_large",
+  "file": "NYMomentum/Frozen/CIteratedLarge.lean",
+  "challenge": "GibbsStates",
+  "source": "Corollary 6.4, measures of Theorem 5.1",
+  "lines": "2459-2470"
+ },
+ {
+  "library": "NYMomentum.free_independent",
+  "file": "NYMomentum/Frozen/FreeIndependent.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7",
+  "lines": "2482"
+ },
+ {
+  "library": "NYMomentum.homogeneous_free",
+  "file": "NYMomentum/Frozen/HomogeneousFree.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7",
+  "lines": "2482-2491"
+ },
+ {
+  "library": "NYMomentum.p_free_i",
+  "file": "NYMomentum/Frozen/PFreeI.lean",
+  "challenge": "GibbsStates",
+  "source": "Proposition 7.1(i), (7.3)",
+  "lines": "2494-2508"
+ },
+ {
+  "library": "NYMomentum.p_free_introweak",
+  "file": "NYMomentum/Frozen/PFreeIntroweak.lean",
+  "challenge": "GibbsStates",
+  "source": "Proposition 7.1(i), \"in particular\"",
+  "lines": "2508"
+ },
+ {
+  "library": "NYMomentum.p_free_rigid",
+  "file": "NYMomentum/Frozen/PFreeRigid.lean",
+  "challenge": "GibbsStates",
+  "source": "Proposition 7.1(ii)",
+  "lines": "2509-2512"
+ },
+ {
+  "library": "NYMomentum.p_free_analytic",
+  "file": "NYMomentum/Frozen/PFreeAnalytic.lean",
+  "challenge": "GibbsStates",
+  "source": "Proposition 7.1(ii), smooth multipliers",
+  "lines": "2512-2513"
+ },
+ {
+  "library": "NYMomentum.ex_bump",
+  "file": "NYMomentum/Frozen/ExBump.lean",
+  "challenge": "GibbsStates",
+  "source": "Example 7.2",
+  "lines": "2656-2674"
+ },
+ {
+  "library": "NYMomentum.r_poly",
+  "file": "NYMomentum/Frozen/RPoly.lean",
+  "challenge": "GibbsStates",
+  "source": "Remark 7.3",
+  "lines": "2681-2700"
+ },
+ {
+  "library": "NYMomentum.ex_cos",
+  "file": "NYMomentum/Frozen/ExCos.lean",
+  "challenge": "GibbsStates",
+  "source": "Example 7.4, the recurrence",
+  "lines": "2703-2732"
+ },
+ {
+  "library": "NYMomentum.ex_cos_operator",
+  "file": "NYMomentum/Frozen/ExCosOperator.lean",
+  "challenge": "GibbsStates",
+  "source": "Example 7.4, the operator",
+  "lines": "2703-2732"
+ },
+ {
+  "library": "NYMomentum.ex_box_exists",
+  "file": "NYMomentum/Frozen/ExBoxExists.lean",
+  "challenge": "GibbsStates",
+  "source": "Example 7.5, the potential",
+  "lines": "2734-2740"
+ },
+ {
+  "library": "NYMomentum.ex_box",
+  "file": "NYMomentum/Frozen/ExBox.lean",
+  "challenge": "GibbsStates",
+  "source": "Example 7.5, the bound",
+  "lines": "2741-2751"
+ },
+ {
+  "library": "NYMomentum.cutoff_liminf",
+  "file": "NYMomentum/Frozen/CutoffLiminf.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2756-2764"
+ },
+ {
+  "library": "NYMomentum.no_exponential_subsequence",
+  "file": "NYMomentum/Frozen/NoExponentialSubsequence.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2765-2766"
+ },
+ {
+  "library": "NYMomentum.cutoff_weight",
+  "file": "NYMomentum/Frozen/CutoffWeight.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2771-2783"
+ },
+ {
+  "library": "NYMomentum.cutoff_weight_fixed",
+  "file": "NYMomentum/Frozen/CutoffWeightFixed.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2784"
+ },
+ {
+  "library": "NYMomentum.cutoff_lower",
+  "file": "NYMomentum/Frozen/CutoffLower.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2775-2781"
+ },
+ {
+  "library": "NYMomentum.current_smeared",
+  "file": "NYMomentum/Frozen/CurrentSmeared.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2786-2796"
+ },
+ {
+  "library": "NYMomentum.current_error",
+  "file": "NYMomentum/Frozen/CurrentError.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2797-2804"
+ },
+ {
+  "library": "NYMomentum.current_tested",
+  "file": "NYMomentum/Frozen/CurrentTested.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2805-2811"
+ },
+ {
+  "library": "NYMomentum.current_offdiagonal",
+  "file": "NYMomentum/Frozen/CurrentOffdiagonal.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3",
+  "lines": "2812"
+ },
+ {
+  "library": "NYSupplement.ft_ftInv",
+  "file": "NYSupplement/Frozen/FtFtInv.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20"
+ },
+ {
+  "library": "NYSupplement.seed_decay",
+  "file": "NYSupplement/Frozen/SeedDecay.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20"
+ },
+ {
+  "library": "NYSupplement.seedMoment_integrable",
+  "file": "NYSupplement/Frozen/SeedMomentIntegrable.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20"
+ },
+ {
+  "library": "NYSupplement.cutoff_bound",
+  "file": "NYSupplement/Frozen/CutoffBound.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20, property 1 for `|p| ≥ 2M`"
+ },
+ {
+  "library": "NYSupplement.cutoff_bound_scaled",
+  "file": "NYSupplement/Frozen/CutoffBoundScaled.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20, property 1 for `|p| ≥ 2M`"
+ },
+ {
+  "library": "NYSupplement.cutoff_bound_eventually",
+  "file": "NYSupplement/Frozen/CutoffBoundEventually.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20, property 1 for `|p| ≥ 2M`"
+ },
+ {
+  "library": "NYSupplement.cutoff_bound_fails",
+  "file": "NYSupplement/Frozen/CutoffBoundFails.lean",
+  "challenge": "GibbsStates",
+  "source": "NY, p. 20, property 1 for `|p| ≥ 2M`"
+ },
+ {
+  "library": "NYSupplement.ny_cutoff_weight",
+  "file": "NYSupplement/Frozen/NyCutoffWeight.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3 with the cutoff of NY, p. 20",
+  "lines": "2771-2783"
+ },
+ {
+  "library": "NYSupplement.ny_cutoff_weight_fixed",
+  "file": "NYSupplement/Frozen/NyCutoffWeightFixed.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3 with the cutoff of NY, p. 20",
+  "lines": "2784"
+ },
+ {
+  "library": "NYSupplement.ny_current_error",
+  "file": "NYSupplement/Frozen/NyCurrentError.lean",
+  "challenge": "GibbsStates",
+  "source": "Section 7.3 with the cutoff of NY, p. 20",
+  "lines": "2797-2804"
+ }
+]

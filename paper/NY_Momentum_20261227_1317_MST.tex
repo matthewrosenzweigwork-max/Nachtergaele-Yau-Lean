@@ -1,0 +1,2951 @@
+% Use PDF 1.4 with a conventional cross-reference table for older readers.
+\ifdefined\pdfminorversion\pdfminorversion=4\relax\fi
+\ifdefined\pdfobjcompresslevel\pdfobjcompresslevel=0\relax\fi
+\documentclass[11pt,letterpaper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{aliascnt}
+\usepackage[shortlabels]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=magenta,linkcolor=blue,citecolor=magenta]{hyperref}
+\usepackage[capitalise]{cleveref}
+\crefformat{equation}{(#2#1#3)}
+\hypersetup{pdftitle={On the high-momentum hypothesis of Nachtergaele and Yau},
+  pdfauthor={Matthew Rosenzweig},
+  pdfsubject={Finite-range interactions and the quantum Euler limit}}
+% Omit volatile pdfTeX metadata so that clean builds are reproducible.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newaliascnt{cor}{thm}
+\newtheorem{cor}[cor]{Corollary}
+\aliascntresetthe{cor}
+\newaliascnt{prop}{thm}
+\newtheorem{prop}[prop]{Proposition}
+\aliascntresetthe{prop}
+\newaliascnt{lemma}{thm}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\theoremstyle{definition}
+\newaliascnt{remark}{thm}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newaliascnt{ex}{thm}
+\newtheorem{ex}[ex]{Example}
+\aliascntresetthe{ex}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{remark}{Remark}{Remarks}
+\crefname{thm}{Theorem}{Theorems}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{ex}{Example}{Examples}
+\numberwithin{equation}{section}
+\setlist{listparindent=\parindent,parsep=0pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\renewcommand{\d}{\mathsf{d}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Num}{\mathcal{N}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\tails}{\mathcal{R}}
+\newcommand{\vep}{\varepsilon}
+\newcommand{\p}{\partial}
+\newcommand{\ol}{\overline}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\ii}{i}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclarePairedDelimiter{\pa}{(}{)}
+\DeclarePairedDelimiter{\br}{[}{]}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\title[The high-momentum hypothesis of Nachtergaele and Yau]
+{On the high-momentum hypothesis of Nachtergaele and Yau}
+\author[M. Rosenzweig]{Matthew Rosenzweig}
+\address{Matthew Rosenzweig, Department of Mathematical Sciences, Carnegie Mellon University, 7127 Wean Hall, 5000 Forbes Avenue, Pittsburgh, PA 15213, USA}
+\email{mrosenz2@andrew.cmu.edu}
+\urladdr{https://matthewrosenzweigwork-max.github.io/}
+\thanks{I am an ``author'' in the armchair sense: I directed the work, but OpenAI's ChatGPT wrote the paper.}
+\thanks{M.R. was supported by NSF grants DMS-2441170, DMS-2345533, and DMS-2342349, and by OpenAI through their academic researcher initiative.}
+
+\begin{document}
+\begin{abstract}
+In their derivation of the compressible Euler equations from the
+Schr\"odinger evolution of a gas of spinless fermions, Nachtergaele
+and Yau assume a Gaussian bound on the one-particle momentum
+distribution. We show that this bound is incompatible with their
+assumptions on the interaction and the initial datum. In fact, on
+any sufficiently large torus, the momentum distribution has no
+exponential moment except possibly at countably many times. To prove this, it
+suffices to consider the contribution of the two-particle sector.
+Since the probability of having
+exactly two particles may tend to zero as the volume tends to
+infinity, one may ask whether the bound holds if one takes the
+thermodynamic limit before removing the momentum cutoff. We answer
+this question for grand-canonical local Gibbs initial data with
+fixed continuous macroscopic multipliers and positive inverse
+temperature. In this order of limits, we prove the Gaussian bound
+for the free gas, whereas for the interactions of Nachtergaele and
+Yau the bound fails already at time zero. The derivation of the
+Euler equations for the interacting gas remains open.
+\end{abstract}
+\maketitle
+\markboth{THE HIGH-MOMENTUM HYPOTHESIS OF NACHTERGAELE AND YAU}
+         {THE HIGH-MOMENTUM HYPOTHESIS OF NACHTERGAELE AND YAU}
+
+\section{Introduction}\label{s:intro}
+
+We consider the compressible Euler equations
+\begin{equation}\label{e:euler}
+ \begin{cases}
+ \p_T\rho+\Div(\rho u)=0,\\
+ \p_T(\rho u)+\Div(\rho u\otimes u)+\nabla P=0,\\
+ \p_T e+\Div((e+P)u)=0,
+ \end{cases}
+ \qquad (T,X)\in[0,T_0]\times\T^3,
+\end{equation}
+where $\rho,u,e$ denote the mass density, velocity, and energy per
+unit volume, respectively, and $P$ denotes the pressure.
+Nachtergaele and Yau \cite{NY} studied the derivation of
+\eqref{e:euler} from the Schr\"odinger evolution of a gas of
+fermions with finite-range interactions, the pressure law being
+determined by the thermodynamics of the gas. We take the particle
+mass and $\hbar$ equal to one.
+
+Given a smooth solution of \eqref{e:euler} whose values remain in a
+one-phase region, we associate to $(\rho,\rho u,e)$ a family of
+local Gibbs states on the torus of side length $\vep^{-1}$. The
+microscopic and macroscopic space-time variables are related by
+\begin{equation}
+ (X,T)=(\vep x,\vep t).
+\end{equation}
+We denote by $\omega_t^\vep$ the local Gibbs state corresponding to
+the solution of \eqref{e:euler} at time $\vep t$ and by $\Gamma^\vep(t)$
+the solution of the von Neumann equation with initial datum
+$\omega_0^\vep$. Under assumptions on the interaction and the
+ergodic stationary states of the dynamics, together with bounds on
+high momenta and local particle numbers, Nachtergaele and Yau
+\cite[Theorem~2.1]{NY} proved that
+\begin{equation}\label{e:relent}
+ \lim_{\vep\to0}\sup_{0\leq t\leq T_0/\vep}
+ \vep^3 S(\Gamma^\vep(t)\mid\omega_t^\vep)=0,
+ \qquad S(\gamma\mid\omega)\coloneqq\Tr(\gamma(\log\gamma-\log\omega)).
+\end{equation}
+Here, $S(\gamma\mid\omega)=+\infty$ if $\ker\omega\not\subseteq\ker\gamma$.
+In particular, \eqref{e:relent} implies convergence of the local
+conserved quantities tested against smooth macroscopic functions.
+
+Differentiating the relative entropy, we encounter the microscopic
+currents of the conserved quantities, which are unbounded operators.
+To estimate them, Nachtergaele and Yau introduce a momentum cutoff
+and control the error by assuming a Gaussian bound on the
+one-particle momentum distribution.
+
+At positive temperature, one might expect such a bound in view of
+the factor $e^{-\beta H}$ in the Gibbs state. Observe, however,
+that this factor suppresses large values of the \emph{energy}.
+In fact, for the interactions considered in \cite{NY} and a
+sufficiently large torus, we will see that the momentum distribution
+of every two-particle eigenfunction of $H$ fails to have even an
+exponential moment.
+
+We show that the high-momentum assumption in \cite{NY} fails for
+the solution with the prescribed local Gibbs initial datum. At
+fixed volume, it suffices for our argument that the probability of
+having exactly two particles be positive. Since this probability may
+tend to zero as the volume tends to infinity, one may ask whether
+the desired bound holds if one first takes the thermodynamic limit
+at fixed momentum cutoff. Our second main result rules out a bound
+uniform in the cutoff even in this order of limits.
+
+\subsection{The many-body problem and the high-momentum assumption}
+We work in arbitrary dimension $\d\geq1$. Let
+\begin{equation}
+ \Lambda_L\coloneqq\R^\d/(L\Z)^\d,\qquad
+ \Lambda_L^*\coloneqq\frac{2\pi}L\Z^\d,\qquad
+ e_p(x)\coloneqq L^{-\d/2}e^{\ii p\cdot x},\quad p\in\Lambda_L^* .
+\end{equation}
+We consider spinless fermions with pair interaction $W$. Unless
+otherwise specified, we assume
+\begin{equation}\label{e:W}
+ W\in C_c(\R^\d;\R),\qquad W(-x)=W(x),\qquad W\not\equiv0,\qquad
+ \supp W\subset\ol{B_R(0)},\qquad L>2R .
+\end{equation}
+We denote by $W_L$ the periodization of $W$, which agrees with $W$
+on the centered fundamental cube. On the fermionic Fock space
+$\F_L=\bigoplus_{n\geq0}\bigwedge^n L^2(\Lambda_L)$, the Hamiltonian
+$H=\bigoplus_{n\geq0} H_n$ is given by
+\begin{equation}\label{e:H}
+ H_n=T_n+V_n,\qquad T_n=-\frac12\sum_{j=1}^n\Delta_j,\qquad
+ V_n(X)=\sum_{1\leq i<j\leq n}W_L(x_i-x_j),
+\end{equation}
+where $X=(x_1,\ldots,x_n)$ and $H_0=0$. At fixed $n$, $V_n$ is
+bounded, so that $H_n$ is self-adjoint on the antisymmetric $H^2$
+space. Given a density matrix $\Gamma(0)$ on $\F_L$, we denote its
+evolution by $\Gamma(t)=e^{-\ii tH}\Gamma(0)e^{\ii tH}$.
+
+Let $a_p=a(e_p)$ denote the annihilation operator for the plane wave
+$e_p$, $n_p=a_p^*a_p$ the occupation number operator, and
+$\Num=\sum_p n_p$ the number operator. We take the scalar product
+linear in its second argument. We write
+\begin{equation}\label{e:def}
+ N_p(\Gamma)\coloneqq\Tr(\Gamma n_p),\qquad
+ \M_a(\Gamma)\coloneqq\frac1{L^\d}\sum_{p\in\Lambda_L^*}e^{a|p|}N_p(\Gamma),
+ \qquad a>0,
+\end{equation}
+where a nonnegative sum is understood as the supremum of its finite
+partial sums. We occasionally write $\Gamma_L$ to emphasize the
+dependence on $L$.
+
+Throughout the article, we cite the accepted version of \cite{NY},
+\href{https://arxiv.org/abs/math-ph/0209027v2}{\texttt{math-ph/0209027v2}}.
+In dimension $\d=3$, with $L=\vep^{-1}$, assumption II.1 of
+\cite[Section~2.3, pp.~14--16]{NY} reads, in our normalization,
+\begin{equation}\label{e:NY}
+ \sup_{0\leq t\leq T_0 L}\frac1{L^3}
+    \sum_{p\in\Lambda_L^*}e^{c|p|^2}N_p(\Gamma_L(t))\leq C_{T_0}
+ \qquad\text{for some }c>0 .
+\end{equation}
+In view of the discussion of the free gas in \cite{NY}, we interpret
+the momentum integral in \cite[(2.19)]{NY} as a sum over the Fourier
+modes of the periodic box of \cite[Section~2.1, p.~10]{NY}.
+At fixed $L$, changing the normalization of the Fourier transform
+only multiplies the sum by a finite positive constant and therefore
+does not affect its finiteness. We discuss the interpretation as an
+integral over $\R^3$ in \cref{r:literal} below. Observe that for
+every $a,c>0$,
+\begin{equation}\label{e:compare}
+ e^{a|p|}\leq e^{a^2/(4c)}e^{c|p|^2}.
+\end{equation}
+
+Assumption~I of \cite{NY} requires that $W$ be radial, of class $C^1$,
+and supported in a ball of radius $R$, and that it admit the
+decomposition $W=W_0+W_1$ of \cite[(2.18)]{NY}, where $W_0\geq0$,
+$W_0(0)>0$, and $W_1$ is positive definite. In particular,
+$W(0)\geq W_0(0)>0$, so that \eqref{e:W} holds for $L>2R$.
+
+Assumption~I therefore excludes the free gas. The same high-momentum assumption
+appears in \cite[Section~4, p.~473]{ICM}, where the stability
+inequality alone would allow $W=0$.
+
+\subsection{Main results at fixed volume}
+Suppose that the probability of having at least two particles is
+positive. We first show that the integral of any exponential moment
+over a time interval of positive length is infinite. For local Gibbs states,
+we prove divergence at the initial time itself. In the definition
+of these states (see \cref{s:local}), we allow for bounded measurable
+multipliers, with the inverse temperature bounded away from zero.
+
+\begin{thm}\label{t:main}
+Suppose that \eqref{e:W} holds.
+\begin{enumerate}[(i)]
+ \item Suppose that $\Tr(\Gamma(0)\id_{\{\Num\geq2\}})>0$. Then for
+ every $a>0$ and every bounded interval $I$ of positive length,
+ \begin{equation}\label{e:time}
+  \int_I\M_a(\Gamma(t))\dd t=+\infty .
+ \end{equation}
+ In particular, $\M_a(\Gamma)=+\infty$ for every stationary state
+ satisfying the same particle-number assumption.
+ \item If $\Gamma(0)$ is a grand-canonical local Gibbs state or a
+ canonical local Gibbs state with $n\geq2$, as in \eqref{e:G}, then
+ $\M_a(\Gamma(0))=+\infty$ for every $a>0$.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{c:NY}
+In the periodic continuum setting of \cite[Theorem~2.1]{NY}, let
+$T_0>0$ and suppose that \cite[(2.16)]{NY} defines a Gibbs state
+with a self-adjoint, number-preserving exponent and a finite partition
+function. Then this choice of initial datum and assumption~I
+preclude assumption~II.1 for every $\vep>0$ such that $\vep^{-1}>2R$,
+even if $c=c(\vep)>0$ and $C_{T_0}=C_{T_0}(\vep)<\infty$ in
+\eqref{e:NY}.
+\end{cor}
+
+\begin{proof}
+Since the exponential in \cite[(2.16)]{NY} preserves particle number,
+it follows from the spectral theorem that its restriction to the
+two-particle sector has strictly positive trace. As the partition
+function is finite and includes the contribution of the vacuum, the
+probability of having exactly two particles is positive. If
+\eqref{e:NY} held, then by \eqref{e:compare}, we would have
+\begin{equation}
+ \int_0^{T_0L}\M_a(\Gamma_L(t))\dd t
+ \leq T_0L e^{a^2/(4c)}C_{T_0}<\infty,
+\end{equation}
+which contradicts \cref{t:main}(i). Under the assumptions of
+\cref{s:forms}, we already obtain a contradiction at $t=0$ by part~(ii).
+\end{proof}
+
+Thus, for every $0<\vep<1/(2R)$, the assumptions on the interaction
+and the initial datum are incompatible with the high-momentum
+assumption, independently of the non-implosion and ergodicity
+assumptions. In this sense, \cite[Theorem~2.1]{NY} is vacuous in
+the stated interacting continuum setting. We emphasize that this
+observation neither refutes the conditional implication in that
+theorem nor furnishes a counterexample to convergence to the Euler equations.
+
+Can the momentum tail decay exponentially along a sequence of
+cutoffs even though every exponential moment diverges? To see the
+relevance of this question to \cite[Theorem~2.1]{NY}, recall from
+\cite[Section~7.2, p.~43]{NY} that, after taking the other limits,
+the factor multiplying the cutoff error in the Gr\"onwall estimate is
+\begin{equation}\label{e:loss}
+ \delta^{-1}T_0 M\exp(\delta^{-1}T_0 M),
+\end{equation}
+where $M$ is the momentum cutoff and $\delta>0$ is fixed sufficiently
+small in the large deviation estimate. For fixed $T_0$, it suffices
+that the product of \eqref{e:loss} and the error tend to zero along
+\emph{one} sequence of cutoffs. As we illustrate in \cref{r:sparse},
+a measure with no exponential moment can have a tail this small
+along a subsequence. Our next result rules out such a subsequence
+for the momentum tail outside a set of times of Hausdorff dimension
+zero. On the other hand, the error in the current is signed, so that
+cancellations may occur (see \cref{s:current}).
+
+\begin{samepage}
+We write
+\begin{equation}
+ \M_a(t)=\M_a(\Gamma(t)),\qquad
+ \tails_t(M)\coloneqq\frac1{L^\d}\sum_{|p|>M}N_p(\Gamma(t)).
+\end{equation}
+
+\Needspace*{3\baselineskip}
+\begin{thm}\label{th:time}
+Suppose that \eqref{e:W} holds and
+$\Tr(\Gamma(0)\id_{\{\Num\geq2\}})>0$.
+\begin{enumerate}[(i)]
+ \item For every $a,K>0$, the set $\{t\in\R:\M_a(t)\leq K\}$
+ is locally finite. In particular, the set of times at which
+ $\M_a(t)<\infty$ for some $a>0$ is at most countable.
+ \item There exists a set $E\subset\R$ of Hausdorff dimension zero
+ such that for every $t\notin E$ and every $b>0$,
+ \begin{equation}\label{eq:raw}
+  \lim_{M\to\infty} e^{bM}\tails_t(M)=+\infty .
+ \end{equation}
+ The same limit holds with $\tails_t(M)$ replaced by
+ $\int_A\tails_t(M)\dd t$ for any fixed measurable $A\subset\R$
+ of positive measure.
+\end{enumerate}
+\end{thm}
+\end{samepage}
+
+For a stationary state satisfying the same particle-number assumption,
+$\tails_t$ is independent of $t$, so that \eqref{eq:raw} holds at
+every time.
+
+\begin{remark}\label{r:sparse}
+The set of times at which \eqref{eq:raw} fails may be uncountable,
+as we show at the end of \cref{s:times}. To see why the divergence
+of the exponential moments alone does not suffice for \eqref{eq:raw},
+let $r_1=2$, $r_{j+1}=r_j^3$, and
+$\mu=\sum_{j\geq1}e^{-r_j^2}\delta_{r_{j+1}}$. Then, for every $a>0$,
+\begin{equation}
+ \int e^{ar}\dd\mu(r)=\sum_{j\geq1}e^{ar_j^3-r_j^2}=+\infty,
+ \qquad
+ \mu((r_j,\infty))=\sum_{k\geq j}e^{-r_k^2}\leq2e^{-r_j^2}.
+\end{equation}
+Thus, even after multiplication by \eqref{e:loss} with $M=r_j$, the
+tail in this example tends to zero.
+\end{remark}
+
+\begin{remark}\label{r:literal}
+Suppose that we interpret \cite[(2.19)]{NY} literally, integrating
+over $\R^3$ the squared modulus of the Fourier transform on the box.
+With this interpretation, the assumption excludes even a free gas
+with positive probability of having at least one particle.
+Indeed, let $\gamma$ denote the one-particle density matrix,
+i.e.\ $\la g,\gamma f\ra=\Tr(\Gamma a(f)^*a(g))$, and let
+$u_p(x)=e^{\ii p\cdot x}$ on the box. By the canonical anticommutation
+relations, $0\leq\gamma\leq1$. Given an orthonormal basis $(f_j)_j$
+of the one-particle space, we extend each $\sqrt\gamma f_j$ by zero
+outside the box. By Tonelli's and Plancherel's theorems, we find
+\begin{align}
+ \frac1{(2\pi)^3}\int_{\R^3}\la u_p,\gamma u_p\ra\dd p
+ &=\frac1{(2\pi)^3}\sum_j\int_{\R^3}
+       |\la\sqrt\gamma f_j,u_p\ra|^2\dd p\notag\\
+ &=\sum_j\|\sqrt\gamma f_j\|_2^2=\Tr\gamma=\Tr(\Gamma\Num).
+\end{align}
+Thus, finiteness of the weighted integral implies that the expected
+particle number is finite. Denoting the strictly positive eigenvalues
+of $\gamma$ by $\kappa_j$ and extending the corresponding normalized
+eigenfunctions $\varphi_j$ by zero outside the box, we have
+$\la u_p,\gamma u_p\ra=\sum_j\kappa_j|\widehat\varphi_j(p)|^2$,
+where $\widehat\varphi_j(p)=\int e^{-\ii p\cdot x}\varphi_j(x)\dd x$.
+For $a>0$ and $0<b<a/2$, by the Cauchy--Schwarz inequality,
+\begin{equation}
+ \int_{\R^3}e^{b|p|}|\widehat\varphi_j(p)|\dd p
+ \leq\pa*{\int_{\R^3}e^{-(a-2b)|p|}\dd p}^{1/2}
+      \pa*{\int_{\R^3} e^{a|p|}|\widehat\varphi_j(p)|^2\dd p}^{1/2}.
+\end{equation}
+If the Gaussian integral were finite, then by \eqref{e:compare},
+the right-hand side would be finite for every $j$. It would follow
+by Fourier inversion that $\varphi_j$ admits a real analytic
+representative. Since $\varphi_j$ is compactly supported, it would
+vanish identically, a contradiction.
+\end{remark}
+
+\subsection{The thermodynamic limit}
+If \eqref{e:NY} holds uniformly in $L$, then it also holds with
+the sum restricted to $|p|\leq K$. In arbitrary dimension, the
+corresponding weaker bound reads
+\begin{equation}\label{e:introweak}
+ \limsup_{L\to\infty}\sup_{0\leq t\leq T_0L}
+ \frac1{L^\d}\sum_{|p|\leq K}e^{c|p|^2}N_p(\Gamma_L(t))\leq C
+\end{equation}
+for every fixed $K>0$, with $c>0$ and $C<\infty$ independent of $K$.
+The converse fails even for the free gas with smooth multipliers
+(see \cref{ex:bump}).
+
+Consider the grand-canonical local Gibbs state with multipliers
+$(\zeta_0,\xi_0,\beta_0)(x/L)$ corresponding to particle number,
+momentum, and energy, respectively. We assume that the profiles are
+fixed bounded measurable functions on $\T^\d$ and that $\beta_0\geq\beta_*>0$.
+For the interactions of \cite{NY} and continuous profiles, we show
+that already at the initial time,
+\begin{equation}
+ \lim_{K\to\infty}\liminf_{L\to\infty}\frac1{L^\d}
+       \sum_{|p|\leq K}e^{a|p|}N_p(\Gamma_L(0))=+\infty
+        \qquad\forall a>0 .
+\end{equation}
+In particular, by \eqref{e:compare}, \eqref{e:introweak} fails.
+We refer to \cref{weak,c:iterated} for the more general hypotheses
+on the interaction and the multipliers. For the grand-canonical free
+gas, we prove \eqref{e:introweak} for every $0<c<\beta_*/2$, even
+for bounded measurable profiles (see \cref{p:free}).
+
+As the probability of any fixed particle-number sector may tend to
+zero with increasing volume, we work directly with the measures
+$L^{-\d}\sum_p N_p(\Gamma_L(t))\delta_p$. In \cref{t:large}, we
+average these measures over time intervals whose lengths are bounded
+away from zero for all sufficiently large $L$. Assuming that the
+averaged measures are tight and that their masses are bounded above
+and away from zero, we show that every weak limit $\nu$ satisfies
+\begin{equation}
+ \lim_{M\to\infty}e^{bM}\nu(\{|p|>M\})=+\infty\qquad\forall b>0 .
+\end{equation}
+Moreover, for every sequence $M_L\to\infty$, the exponential moments
+of the averaged measures truncated to $|p|\leq M_L$ diverge.
+For stationary states, we may omit the time average. In particular,
+the result applies to both homogeneous equilibrium ensembles at
+positive temperature under the usual stability assumption
+(see \cref{c:gibbs}).
+
+\subsection{Relation to previous work}\label{s:literature}
+In \cite[Section~4]{ICM}, Nachtergaele and Yau describe the cutoff
+assumptions as conjectures. They also impose these assumptions on
+Gibbs states in the one-phase region and suggest the use of a
+high-temperature cluster expansion \cite[p.~15]{NY}. The result of
+Gallavotti, Lebowitz, and Mastropietro \cite{GLM} cited there concerns
+large deviations of the number of particles in a spatial region of
+a dilute quantum gas and does not yield a bound on the high-momentum
+tail.
+In fact, for a homogeneous grand-canonical Gibbs state at any positive
+temperature, the two-particle sector alone precludes \eqref{e:NY}
+(see \cref{s:finite}).
+
+The role of the ergodicity assumption in \cite{NY} has been noted
+by Plech\'a\v{c}, Sandberg, and Szepessy \cite[p.~3 of the preprint]{PSS}
+and by Hannani \cite[p.~2 of the preprint]{Ha}, who singles out
+assumption~III as difficult to verify for physical systems.
+Concerning the construction of local equilibrium states, Duboscq
+and Pinaud \cite{DP} prove existence and uniqueness of the minimizer
+of the many-body quantum entropy under local constraints.
+As discussed following \cite[Theorem~3.1]{DP}, identifying the
+minimizer with a local Gibbs state of the form \eqref{e:G} is a
+separate question. Here, we consider the state
+prescribed in \cite[(2.16)]{NY}.
+
+In comparing our results with the physics literature on the relation
+between high momenta and short-distance correlations, we emphasize
+that we keep the potential \emph{fixed} as $|p|\to\infty$.
+In a perturbative computation,
+Galitskii and Yakimets \cite[pp.~637--638, Eqs.~(7)--(12)]{GY}
+predicted a non-Maxwellian contribution to the equilibrium momentum
+distribution. For short-range forces, the $|p|^{-4}$ law they obtain
+concerns the regime $p_F\ll |p|\ll1/a$, where $p_F$ is a
+characteristic momentum and $a$ the interaction range. See also
+Starostin et al.\ \cite{Star} for dense plasmas. Similarly, for a
+two-component Fermi gas with large scattering length, the
+$|p|^{-4}$ law discussed by Tan \cite[Section~I]{Tan} requires
+$|p|\ll r_0^{-1}$ when the effective interaction radius $r_0$ is
+positive. Neither regime describes the limit $|p|\to\infty$ at
+fixed positive range.
+
+For Coulomb systems, the coefficient of the $|p|^{-8}$ contribution
+to the electron momentum distribution in three dimensions is
+determined by correlations at coincidence (see Kimball
+\cite{K73,K75} and Hofmann, Barth, and Zwerger \cite{HBZ}).
+Concerning the analyticity of Coulombic one-particle density matrices
+away from the nuclei and the diagonal, as well as estimates for
+their derivatives near the diagonal, see Hearnshaw and Sobolev
+\cite{HS,HSD}. Amado and Woloshyn \cite{AW} and Amado \cite{Am}
+studied the behavior of the one-particle distribution at large
+momenta for finite nuclei. For $\widehat V(k)\sim |k|^{-\ell}$,
+$\ell>1$, Frankfurt, Sargsian, and Strikman
+\cite[Sections~2.1.1--2.1.2, (7)--(8)]{FSS} discuss the ground-state
+asymptotics $n(k)\sim |k|^{-4}|\widehat V(k)|^2$. A smooth compactly
+supported potential need not have a power-law asymptotic of this form.
+In fact, for such potentials, all polynomial moments of the momentum
+distribution of the homogeneous canonical Gibbs state at fixed
+volume are finite (see \cref{r:poly}).
+
+A similar obstruction to the finiteness of exponential moments arises
+in finite-range scattering. For two-component fermions with $k_{\rm typ}b\ll1$,
+where $k_{\rm typ}$ is a typical wave number and $b$ is the range,
+Werner and Castin \cite[Section~VI.D, (82)--(83)]{WC} relate the
+momentum distribution at large wave number to the squared modulus
+of the Fourier transform of the zero-energy scattering solution.
+For a three-dimensional homogeneous Bose gas, under the assumption
+that the free energy depends on the potential only through the
+scattering length, Cherny \cite[(5), (21)]{Ch} obtains a formula of
+the form
+\begin{equation}\label{e:scatt}
+ n(p)=A|p|^{-4}|\widehat{W\varphi}(p)|^2,
+\end{equation}
+where $\varphi$ is the zero-energy scattering solution and $A$ is
+independent of $p$.
+
+Indeed, suppose that \eqref{e:scatt} holds for all $|p|>P$ with
+$A>0$ and $0\neq f=W\varphi\in L^2(\R^3)$ compactly supported.
+Since $r^4e^{-ar/2}$ is bounded on $\R_+$ for $a>0$, we have
+\begin{equation}
+ \int_{|p|>P} e^{a|p|/2}|\widehat f(p)|^2\dd p
+ \leq\frac{C_a}{A}\int_{|p|>P}e^{a|p|}n(p)\dd p .
+\end{equation}
+If the right-hand side were finite, then applying Plancherel's
+theorem on the remaining ball and arguing as in \cref{r:literal},
+we would obtain $e^{b|p|}\widehat f\in L^1$ for $0<b<a/4$.
+Thus, $f$ would be real analytic. Since $f$ is compactly supported,
+we would deduce that $f$ vanishes identically, a contradiction.
+
+These scattering results differ from the setting of \cite{NY} in
+the statistics of the particles or the number of spin components.
+In the single-component
+fermionic model, antisymmetry makes the two-particle wave function
+odd in the relative coordinate, so its $s$-wave component vanishes.
+For spinless fermions near a $p$-wave resonance, Yoshida and Ueda
+\cite[(14), pp.~3--4 of the preprint]{YU} obtain a $|p|^{-2}$ law
+for momenta large on the many-body scale but small compared with
+the inverse microscopic length.
+We use the many-body Schr\"odinger equation directly, without a
+diluteness assumption or a scattering formula. To the best of our
+knowledge, neither the incompatibility in \cref{c:NY} nor the tail
+estimate of \cref{t:large} for stationary states and time averages
+has previously been established.
+
+\subsection{Idea of the proof and organization of the article}
+Suppose that the momentum distribution of a two-particle eigenfunction
+$\psi$ has an exponential moment. Then $\psi$ is jointly real analytic
+in the two positions. By the Schr\"odinger equation, so is
+$W_L(x_1-x_2)\psi$. Since the latter vanishes on a nonempty open
+set, it vanishes identically. It follows that $\psi$ vanishes on
+the open set where $W_L(x_1-x_2)\neq0$, hence everywhere.
+
+For more than two particles, there need not be a configuration at
+which all the interactions vanish. In \cref{s:finite}, we vary two
+positions $x,y$ independently, keeping the others fixed. Taking a
+difference in $x$ and then in $y$ eliminates every interaction except
+that between $x$ and $y$. To take this mixed difference in the
+Schr\"odinger equation, one would like to divide by the wave function.
+We avoid the division by multiplying the equation at each of the four
+configurations by the product of the values of the wave function at
+the other three.
+In \cref{s:local}, we use the equations for a finite family of
+eigenfunctions to reduce the case of variable multipliers to the
+preceding argument. The difficulty here is that the coefficients
+of the one-body terms may only be distributions.
+
+In \cref{s:times}, we use smallness of the tail at two nearby times
+to approximate the potential term by a difference quotient. We
+estimate the error in $H^{-2}$. The estimate may hold only along
+a sparse sequence of cutoffs. By truncating each of the other
+three factors in Fourier space, we can estimate the error in the
+mixed difference without differentiating $W$. A uniqueness argument
+for functions admitting approximations with exponentially small
+error then takes the place of analytic continuation.
+
+In the thermodynamic limit, we use the two-particle \emph{density
+matrix} in place of the two-particle sector. Its equation involves
+both $W(x_1-x_2)$ and the interaction $W(x_1-z)$ with a third
+particle. Since we integrate in $z$, we may translate $z$ along
+with $x_1$, leaving $W(x_1-z)$ unchanged. We cannot do the same for
+$W(x_1-x_2)$, as we need to translate $x_1,x_2$ independently.
+We therefore solve the equation for the term involving the interaction
+between the first two particles and approximate the remaining terms.
+In \cref{s:large}, we show in this way that exponential decay of the
+tail along a subsequence would force the two-particle density matrix
+to vanish, in contradiction with the strict positivity of the
+particle density. We apply the argument to Gibbs states in
+\cref{s:end}, freezing the multipliers to obtain the equation at
+time zero. In \cref{s:scope}, we examine the free gas, the weight
+in the momentum estimate, the range of the interaction, and the
+error in the current.
+
+\begin{samepage}
+\subsection{Acknowledgments}
+ChatGPT was used in the development of the proofs and in drafting
+and revising the manuscript. In independent reviews, Claude Opus 5.6
+suggested a uniqueness argument related to Bernstein quasianalyticity
+along a sparse sequence of cutoffs, the extension to local Gibbs
+states, and the example of shrinking time intervals following
+\cref{t:large}. Gemini Carbon 4 emphasized the stability hypothesis
+and suggested the example of a jump in the inverse temperature in
+\cref{s:scaled}. Further reports suggested the one-particle test in
+\cref{p:free}, the small-box example, and the explicit comparison of
+the two orders of limits. They also helped clarify the dependence on
+the cutoff in \cref{c:iterated}.
+\end{samepage}
+
+\section{Exponential moments and analyticity}\label{s:finite}
+
+We begin the proof of \cref{t:main}(i) with the case of a homogeneous
+grand-canonical Gibbs state, for which it suffices to consider two
+particles. As a general state may assign zero mass to the two-particle
+sector, we show in \cref{l:pair} how to isolate the interaction of
+a single pair among an arbitrary number of particles.
+
+\subsection{Reduction to a wave function}
+Let $\Pi_n$ denote the orthogonal projection onto the $n$-particle
+sector. Given $\psi\in\bigwedge^n L^2(\Lambda_L)$, we denote by
+$\widehat\psi(P)$ its Fourier coefficient with respect to
+$e_{p_1}\otimes\cdots\otimes e_{p_n}$, where
+$P=(p_1,\ldots,p_n)\in(\Lambda_L^*)^n$. Since $n_p$ acts in Fourier
+space by multiplication by $\sum_{j=1}^n\id_{p_j=p}$, we have that
+\begin{align}
+ \sum_p e^{a|p|}\la\psi,n_p\psi\ra
+ &=\sum_p e^{a|p|}\sum_P\sum_{j=1}^n
+       \id_{p_j=p}|\widehat\psi(P)|^2\notag\\
+ &=\sum_P\pa*{\sum_{j=1}^n e^{a|p_j|}}|\widehat\psi(P)|^2
+ \eqqcolon\|\psi\|_{a,n}^2. \label{e:fourier}
+\end{align}
+Here, we may first truncate the sum over $p$ and then apply the
+monotone convergence theorem. Since each $n_p$ preserves particle
+number, writing $\Pi_n\Gamma\Pi_n=\sum_k r_k|\psi_k\ra\la\psi_k|$
+in an eigenbasis and omitting the zero eigenvalues, we obtain
+\begin{align}
+ L^\d\M_a(\Gamma)
+ &=\sum_{m\geq 0}\sum_p e^{a|p|}\Tr(\Pi_m\Gamma\Pi_m n_p)
+ \geq\sum_k r_k\|\psi_k\|_{a,n}^2. \label{e:positivity}
+\end{align}
+In particular, we need not suppose that $\Gamma$ commutes with $\Num$.
+
+\begin{lemma}\label{l:analytic}
+Let $n\geq1$ and $a>0$. If $\|\psi\|_{a,n}<\infty$, then $\psi$
+has a jointly real analytic representative on $\Lambda_L^n$.
+\end{lemma}
+
+\begin{proof}
+Let $0<r<a/(2n)$. By the Cauchy--Schwarz inequality, followed by
+the arithmetic-geometric mean inequality, we have
+\begin{align}
+ \sum_P e^{r\sum_j|p_j|}|\widehat\psi(P)|
+ &\leq\pa*{\sum_P e^{\frac an\sum_j|p_j|}|\widehat\psi(P)|^2}^{1/2}
+       \pa*{\sum_P e^{-(a/n-2r)\sum_j|p_j|}}^{1/2}\notag\\
+ &\leq\frac{\|\psi\|_{a,n}}{\sqrt n}
+       \pa*{\sum_{p\in\Lambda_L^*}e^{-(a/n-2r)|p|}}^{n/2}<\infty .
+\end{align}
+Thus, the Fourier series of $\psi$ converges normally in the tube
+$\max_{1\leq j\leq n}|\operatorname{Im}x_j|<r$.
+\end{proof}
+
+Suppose now that $Z=\Tr e^{-\beta(H-\mu\Num)}<\infty$ and consider
+the grand-canonical Gibbs state $Z^{-1}e^{-\beta(H-\mu\Num)}$.
+Every normalized eigenfunction $\psi$ of $H_2$ with eigenvalue $E$
+occurs in a spectral decomposition of this state with weight
+$Z^{-1}e^{-\beta(E-2\mu)}>0$. If $\M_a$ were finite for some $a>0$,
+then by \eqref{e:positivity} and \cref{l:analytic}, $\psi$ would be
+real analytic. By the eigenvalue equation,
+\begin{equation}\label{e:two}
+ \pa*{E+\frac12\Delta_1+\frac12\Delta_2}\psi(x_1,x_2)
+ =W_L(x_1-x_2)\psi(x_1,x_2).
+\end{equation}
+The left-hand side would then be real analytic and vanish on the
+nonempty open set $\dist(x_1,x_2)>R$, hence on the whole torus by
+connectedness. We would deduce that $\psi$ vanishes on the nonempty
+open set where $W_L(x_1-x_2)\neq0$, hence everywhere, a contradiction.
+The same argument applies in the presence of a constant momentum
+multiplier, since one only adds a first-order differential operator
+with constant coefficients to the left-hand side of \eqref{e:two}.
+
+\subsection{Reduction to a single interaction}
+For $n$ sufficiently large compared to $L^\d$, there are no
+configurations in which all pairs of particles are at distance greater
+than $R$. We therefore take a difference in each of the first two
+variables. In order to apply the following lemma to local Gibbs
+states in \cref{s:local}, we allow for a weight
+$\beta\in L^\infty(\Lambda_L;\R)$, $\beta\geq\beta_*>0$ a.e., and set
+\begin{equation}\label{e:weighted}
+ U_\beta(x,y)\coloneqq\frac{\beta(x)+\beta(y)}2 W_L(x-y).
+\end{equation}
+
+\begin{lemma}\label{l:pair}
+Suppose that \eqref{e:W} holds. Let $n\geq2$, $q\in\D'(\Lambda_L)$,
+and
+\begin{equation}\label{e:zero}
+ U(X)\coloneqq\sum_{j=1}^n q(x_j)+\sum_{1\leq i<j\leq n}U_\beta(x_i,x_j).
+\end{equation}
+If $D,F$ are complex-valued, real analytic functions on $\Lambda_L^n$
+satisfying $DU=F$ in $\D'(\Lambda_L^n)$, then $D\equiv0$.
+\end{lemma}
+
+\begin{proof}
+We write $X=(x,y,Z)$, with $Z=(x_3,\ldots,x_n)$ (we omit $Z$ if
+$n=2$). Given a function $u$ on $\Lambda_L^n$, we set
+$u^{ij}\coloneqq u(x_i,y_j,Z)$, where $i,j\in\{0,1\}$ and
+$x_0,x_1,y_0,y_1$ are independent variables. For a distribution,
+we use the same notation for the pullback by the corresponding
+coordinate projection. More precisely, we first integrate the test
+function in the two unused variables and then apply $u$. Thus, we
+never restrict a distribution to a diagonal.
+
+The terms in $U$ other than $U_\beta(x,y)$ depend on at most one
+of $x,y$. Thus, setting $D_*\coloneqq\prod_{i,j}D^{ij}$, we obtain
+\begin{align}
+ D_*\sum_{i,j}(-1)^{i+j}U_\beta(x_i,y_j)
+ &=D_*(U^{00}-U^{01}-U^{10}+U^{11})\notag\\
+ &=\sum_{i,j}(-1)^{i+j}F^{ij}\prod_{(k,l)\neq(i,j)}D^{kl}.
+ \label{e:rectangle}
+\end{align}
+By the last equality, the left-hand side of \eqref{e:rectangle}
+is real analytic.
+
+Fix $v\in\Lambda_L$ such that $\dist(v,0)>R$. For $x_0,x_1$ close
+to $0$ and $y_0,y_1$ close to $v$, all four interactions vanish.
+It follows that \eqref{e:rectangle} vanishes identically. Next, fix
+$x,y$ such that $W_L(x-y)\neq0$ and consider the configuration
+\begin{equation}\label{e:fourpoints}
+ (x_0,y_0,x_1,y_1)=(x,y,y+v,x+v).
+\end{equation}
+The four differences, in the order $00,01,10,11$, are $x-y,-v,v,y-x$.
+By continuity and evenness of $W_L$, there is a neighborhood of
+this configuration in which the two middle interactions vanish and
+the other two values of $W_L$ have the same sign and modulus at
+least $|W_L(x-y)|/2$. Since $\beta\geq\beta_*$ a.e., we have
+\begin{equation}
+ \left|\sum_{i,j}(-1)^{i+j}U_\beta(x_i,y_j)\right|
+ \geq\beta_*|W_L(x-y)|\qquad\text{a.e.\ in this neighborhood}.
+\end{equation}
+It follows from \eqref{e:rectangle} that $D_*$ vanishes on this
+neighborhood, hence identically by analyticity. If $D\not\equiv0$,
+then each $D^{ij}$ is nonzero on a dense open set, since the
+corresponding projection is surjective. On the nonempty intersection
+of these four sets, we would have $D_*\neq0$, a contradiction.
+\end{proof}
+
+\subsection{Time integration}
+\begin{proof}[Proof of \cref{t:main}(i)]
+Suppose that the integral in \eqref{e:time} is finite. By the
+particle-number assumption, there exist $n\geq2$ and a normalized
+eigenvector $\psi$ of $\Pi_n\Gamma(0)\Pi_n$ with eigenvalue
+$\lambda>0$. Since the evolution preserves particle number, it
+follows from \eqref{e:positivity} that $\psi_t\coloneqq e^{-\ii tH_n}\psi$
+satisfies
+\begin{equation}
+ \int_I\|\psi_t\|_{a,n}^2\dd t
+ \leq\frac{L^\d}{\lambda}\int_I\M_a(\Gamma(t))\dd t<\infty.
+\end{equation}
+As we do not know a priori that $\psi\in\Dom(H_n)$, we test the
+equation in time. Given $\eta\in C_c^\infty(I^\circ)$, let
+$u_\eta\coloneqq\int_I\eta(t)\psi_t\dd t$. Applying the Cauchy--Schwarz
+inequality to each Fourier coefficient in \eqref{e:fourier}, we find
+\begin{equation}
+ \|u_\eta\|_{a,n}^2+\|u_{\eta'}\|_{a,n}^2
+ \leq\|\eta\|_{H^1(I)}^2\int_I\|\psi_t\|_{a,n}^2\dd t.
+\end{equation}
+Hence, $u_\eta$ and $u_{\eta'}$ are real analytic by
+\cref{l:analytic}. Moreover, for $\varphi\in\Dom(H_n)$,
+\begin{align}
+ \la H_n\varphi,u_\eta\ra
+ &=\ii\int_I\eta(t)\frac{d}{dt}\la\varphi,\psi_t\ra\dd t
+ =-\ii\la\varphi,u_{\eta'}\ra.
+\end{align}
+By self-adjointness, $u_\eta\in\Dom(H_n)$, and therefore
+\begin{equation}
+ V_nu_\eta=-\ii u_{\eta'}+\frac12\sum_{j=1}^n\Delta_j u_\eta.
+\end{equation}
+Since the right-hand side is real analytic, it follows from
+\cref{l:pair} with $\beta\equiv1$ and $q=0$ that $u_\eta\equiv0$.
+Fixing $t\in I^\circ$ and taking an approximate identity centered
+at $t$ in place of $\eta$, we deduce by strong continuity that
+$\psi_t=0$. This contradicts $\|\psi_t\|_2=1$ and concludes the
+proof, as the integrand in \eqref{e:time} is constant for a
+stationary state.
+\end{proof}
+
+\begin{remark}\label{r:prescribe}
+For $n=2$, the preceding proof amounts to replacing $\psi$ by
+$u_\eta$ and $E\psi$ by $-\ii u_{\eta'}$ in \eqref{e:two}. This
+case alone suffices for \cref{c:NY}. Note also that for any
+prescribed time, we may choose the initial datum so that the
+momentum distribution has finite exponential moments at that time.
+Indeed, by unitarity, we may arrange that the state at the prescribed
+time is a Slater determinant of finitely many plane waves.
+\end{remark}
+\section{Local Gibbs states}\label{s:local}
+
+Even for two particles, the argument following \eqref{e:two} breaks
+down for local Gibbs states. Indeed, for a bounded measurable inverse
+temperature $\beta$, the term $\Div(\beta\nabla\psi)$ need not be a
+function even if $\psi$ is real analytic. To prove \cref{t:main}(ii),
+we use the fact that finiteness of an exponential moment would imply
+analyticity of \emph{every} eigenfunction of the local Gibbs generator
+in the sector under consideration. Using the equations satisfied by
+finitely many such eigenfunctions, we show that the product of the
+zeroth-order coefficient and a nontrivial real analytic determinant
+is real analytic.
+
+\subsection{Definition of the local Gibbs state}\label{s:forms}
+Let $\beta,\zeta\in L^\infty(\Lambda_L;\R)$ and
+$\xi\in L^\infty(\Lambda_L;\R^\d)$, with $\beta\geq\beta_*>0$ a.e.
+Writing $P\coloneqq-\ii\nabla$, we define
+\begin{align}
+ K_1&\coloneqq-\frac12\Div(\beta\nabla)
+        -\frac12(\xi\cdot P+P\cdot\xi)-\zeta,\notag\\
+ K_n&\coloneqq\sum_{j=1}^n(K_1)_j+
+              \sum_{1\leq i<j\leq n}U_\beta(x_i,x_j),\qquad K_0\coloneqq0,
+ \label{e:local}
+\end{align}
+where $U_\beta$ is as in \eqref{e:weighted} and $P\cdot\xi$ acts on
+$f$ by $P\cdot(\xi f)$. The canonical and grand-canonical
+\emph{local Gibbs states} are, respectively,
+\begin{equation}\label{e:G}
+ \Gamma_n^\loc\coloneqq\frac{e^{-K_n}}{\Tr_n e^{-K_n}},
+ \qquad
+ \Gamma^\loc\coloneqq\frac{\bigoplus_{n\geq0} e^{-K_n}}
+                           {\sum_{n\geq0}\Tr_n e^{-K_n}},
+\end{equation}
+where $\Tr_n$ denotes the trace on the $n$-particle sector.
+We consider the grand-canonical state only when its partition function is finite.
+
+To see the correspondence with \cite[(2.6), (2.8), (2.9), (2.16)]{NY},
+we order the multipliers according to the conserved quantities and
+evaluate them at macroscopic time zero, i.e.
+\begin{equation}
+ (\zeta,\xi,\beta)(x)=(\lambda^0,(\lambda^1,\lambda^2,\lambda^3),\lambda^4)(0,x/L).
+\end{equation}
+The volume factor in the exponent cancels the inverse volume in
+the definition of the pairing. The momentum density accounts for
+the symmetrized first-order term. Owing to the minus sign in front
+of the energy density in \cite[(2.8)]{NY}, the contribution of
+the potential energy to $K_n$ is
+\begin{equation}
+ \frac12\sum_{i\neq j}\beta(x_i)W_L(x_i-x_j)
+ =\sum_{i<j}\frac{\beta(x_i)+\beta(x_j)}2W_L(x_i-x_j).
+\end{equation}
+We impose our assumptions directly on the multipliers. For instance,
+continuous multipliers on the unit torus with strictly positive
+inverse temperature satisfy these assumptions.
+
+We define $K_1$ by the following sesquilinear form on $H^1(\Lambda_L)$,
+\begin{align}
+ \mathfrak{k}(f,g)
+ &=\frac12\int_{\Lambda_L}\beta\nabla\bar f\cdot\nabla g
+ -\frac12\int_{\Lambda_L}\xi\cdot(\bar f Pg+\ol{Pf}g)
+ -\int_{\Lambda_L}\zeta\bar f g. \label{e:form}
+\end{align}
+To estimate the first-order term, we use the Cauchy--Schwarz and
+Young inequalities to obtain
+\begin{equation}
+ \left|\Re\int_{\Lambda_L}\bar f\xi\cdot Pf\right|
+ \leq\|\xi\|_\infty\|f\|_2\|\nabla f\|_2
+ \leq\frac{\beta_*}4\|\nabla f\|_2^2+
+        \frac{\|\xi\|_\infty^2}{\beta_*}\|f\|_2^2.
+\end{equation}
+Since the pair interaction is bounded for fixed $n$, the form norm
+after a constant shift is equivalent to the $H^1$ norm on the
+antisymmetric subspace. In particular, the form is closed and
+$K_n\geq\frac{\beta_*}2 T_n-C_n$. By compactness of the embedding of
+$H^1$ into $L^2$, $K_n$ has compact resolvent. By the min--max principle,
+\begin{equation}
+ 0<\Tr_n e^{-K_n}\leq e^{C_n}\Tr_n e^{-\beta_*T_n/2}<\infty.
+\end{equation}
+For $W\geq0$, we can take $C_n=Cn$, so that the grand-canonical
+partition function is finite by \eqref{e:ideal} below. We return to
+this issue for the interactions of \cite{NY} in \cref{weak}.
+Finally, the weak eigenvalue equation holds against arbitrary
+smooth test functions. Indeed, by permutation invariance of the
+form and antisymmetry of the eigenfunction, we may replace the
+test function on both sides of the equation by its antisymmetrization.
+
+\subsection{Recovery of the coefficients}
+Given a smooth function $f$ on $\Lambda_L^n$, we write
+\begin{equation}\label{e:row}
+ \mathcal J f\coloneqq
+ (\Delta_1 f,\ldots,\Delta_n f,\nabla_1 f,\ldots,\nabla_n f,f),
+ \qquad m\coloneqq n+n\d+1,
+\end{equation}
+where we view the gradients as rows.
+
+\begin{lemma}\label{l:jets}
+Let $(\phi_k)_{k\geq1}$ be an orthonormal basis of
+$\bigwedge^n L^2(\Lambda_L)$ consisting of real analytic functions.
+There exist $k_1,\ldots,k_m$ such that the matrix $J$ with rows
+$\mathcal J\phi_{k_j}$ satisfies $\det J\not\equiv0$.
+\end{lemma}
+
+\begin{proof}
+Since completeness in $L^2$ does not allow us to approximate the
+derivatives in \eqref{e:row} pointwise, we argue by duality.
+Fix a product $O$ of $n$ pairwise disjoint open coordinate balls.
+The restrictions to $O$ of the linear combinations of the $\phi_k$
+are dense in $L^2(O)$. Indeed, given a function in $L^2(O)$, we may
+extend it by antisymmetry to the disjoint permuted copies of $O$
+and by zero elsewhere, expand it in the basis, and restrict the
+expansion to $O$.
+
+Suppose, to obtain a contradiction, that the maximum rank of the
+family of rows at points of $O$ is $r<m$. By density and the last
+entry of \eqref{e:row}, $r\geq1$. We may choose $r$ rows and $r$
+columns such that the corresponding submatrix has nonvanishing
+determinant on a nonempty open subset $O'\subset O$. After permuting
+the columns, we may write these rows as $(A,B)$ with $A$ invertible.
+Let $e$ be the first coordinate vector of $\C^{m-r}$ and set
+\begin{equation}
+ v\coloneqq\begin{pmatrix}-A^{-1}Be\\ e\end{pmatrix}.
+\end{equation}
+Then $v$ is real analytic in $O'$, and every row annihilates $v$
+by maximality of $r$. Restoring the original order of the components
+of $v$, we set $Qf\coloneqq(\mathcal J f)v$. For every
+$\chi\in C_c^\infty(O')$ and every $f$ in the span of the $\phi_k$,
+we have
+\begin{equation}
+ 0=\la\chi,Qf\ra_{L^2(O')}=\la Q^*\chi,f\ra_{L^2(O)}.
+\end{equation}
+As $Q^*\chi$ is smooth and compactly supported in $O'$, we deduce
+by density that $Q^*\chi=0$. Thus, $Qf=0$ in distributions on $O'$
+for every $f\in L^2(O)$. In particular, for $X^\circ\in O'$, we
+may apply $Q$ to each of the functions
+\begin{equation}
+ 1,\qquad x_{j,k}-x^\circ_{j,k},\qquad
+ \frac12(x_{j,1}-x^\circ_{j,1})^2
+ \qquad(1\leq j\leq n,\ 1\leq k\leq\d),
+\end{equation}
+multiplied by a smooth cutoff supported in $O'$ and equal to one
+near $X^\circ$. The corresponding rows in \eqref{e:row} evaluated
+at $X^\circ$ are the standard basis vectors of $\C^m$. Hence,
+$v(X^\circ)=0$, which contradicts the definition of $v$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{t:main}(ii)]
+In the canonical case, we fix the prescribed sector $n\geq2$, and in
+the grand-canonical case, we fix any such sector. Let $(\phi_k)_k$ be
+an orthonormal basis of eigenfunctions of $K_n$ with corresponding
+eigenvalues $\lambda_k$. Suppose that $\M_a$ is finite for some
+$a>0$. Since every Gibbs weight is strictly positive, it follows from
+\eqref{e:positivity} and \cref{l:analytic} that all the $\phi_k$ are
+real analytic.
+
+For smooth $f$, expanding the $n$-particle form associated to
+\eqref{e:form} and \eqref{e:local} in the sense of distributions, we find
+\begin{align}
+ K_n f&=\sum_{j=1}^n\br*{-\frac{\beta(x_j)}2\Delta_j f+
+       \pa*{-\frac12\nabla\beta(x_j)+\ii\xi(x_j)}\cdot\nabla_j f}
+       +U f,\notag\\
+ U&=\sum_{j=1}^n\pa*{\frac{\ii}2\Div\xi(x_j)-\zeta(x_j)}
+       +\sum_{i<j}U_\beta(x_i,x_j). \label{e:coeff}
+\end{align}
+Let $b$ denote the column of coefficients in the order of
+\eqref{e:row}. Choosing $J$ as in \cref{l:jets} and setting
+$D\coloneqq\det J$, we obtain
+\begin{align}
+ Jb&=(\lambda_{k_j}\phi_{k_j})_{j=1}^m,\notag\\
+ Db&=(\adj J)(\lambda_{k_j}\phi_{k_j})_{j=1}^m. \label{e:adj}
+\end{align}
+Observe that in multiplying by the adjugate of $J$, we have only
+multiplied distributions by smooth functions. In particular, we
+have not divided by $D$, which may vanish. By the last component
+of \eqref{e:adj}, $DU$ is real analytic on the whole torus.
+Applying \cref{l:pair} with $q=\frac{\ii}2\Div\xi-\zeta$, we deduce
+that $D\equiv0$, which contradicts our choice of $J$.
+\end{proof}
+\section{The set of exceptional times}\label{s:times}
+
+In the proof of \cref{t:main}(i), we integrated the Schr\"odinger
+equation against a test function in time. To prove \cref{th:time},
+we replace the time derivative by a difference quotient. Suppose
+that at times $t,t+h$ the $L^2$ norm of the wave function at
+frequencies above $M$ is exponentially small in $M$. We need $|h|$
+small to approximate the derivative, but not so small that division
+by $h$ spoils the estimate for the discarded frequencies. Subtracting
+the kinetic term from $\ii$ times the projected difference quotient,
+we will approximate the potential term with an exponentially small
+error in $H^{-2}$, possibly only along a sparse sequence of cutoffs.
+
+\subsection{A uniqueness property}
+In this subsection, $M$ tends to infinity along an arbitrary sequence.
+The following uniqueness property is related to Bernstein
+quasianalyticity (see e.g.\ \cite{BNS}).
+
+\begin{samepage}
+\begin{lemma}\label{lem:spread}
+Let $B_M$ be holomorphic on a fixed tube about $\R^D$ and satisfy
+$\sup_K|B_M|\leq C_K e^{C_K M}$ on every compact subset $K$ of the
+tube. Suppose that for some $x\in\R^D$ and $r,c>0$,
+\begin{equation}\label{e:smallball}
+ \sup_{B(x,r)}|B_M|\leq Ce^{-cM}.
+\end{equation}
+Then there exist $\delta,C'>0$ such that
+$\sup_{B(x,r+\delta)}|B_M|\leq C'e^{-c'M}$ with $c'=c/2$.
+Moreover, if we fix $x$, $c$, the tube, and the growth bounds, we
+may choose $\delta$ independently of $C$ in \eqref{e:smallball} and
+uniformly for $r$ in a compact subinterval of $(0,\infty)$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Let $e$ be a real unit vector and set
+$f_M(\zeta)\coloneqq B_M(x+re+\zeta e)$. We fix $h>0$ smaller
+than both the lower bound for $r$ and one fourth of the width
+of the tube. For $|\zeta|\leq2h$, we have $|f_M|\leq C_0e^{C_0M}$
+uniformly in $r,e$. Let $P_N$ denote the Taylor polynomial of $f_M$
+about zero of degree $N=\lceil AM\rceil$. By the Cauchy estimates,
+\begin{equation}
+ \sup_{|\zeta|\leq h}|f_M(\zeta)-P_N(\zeta)|
+ \leq C_0 e^{C_0M}\sum_{j>N}2^{-j}\leq C_0 e^{-cM},
+\end{equation}
+provided $A\log 2\geq C_0+c$. In particular,
+$\sup_{[-h,0]}|P_N|\leq(C+C_0)e^{-cM}$.
+
+To estimate $P_N$ to the right of zero, observe that the function
+\begin{equation}
+ w\mapsto w^{-N}P_N\pa*{\frac h2\pa*{\frac{w+w^{-1}}2-1}}
+\end{equation}
+is holomorphic for $|w|>1$, including at infinity, and bounded by
+$\sup_{[-h,0]}|P_N|$ on the unit circle. By the maximum principle,
+taking $w=\exp(\arcosh(1+2t/h))$, we obtain
+\begin{equation}
+ |P_N(t)|\leq(C+C_0)\exp\pa*{-cM+N\arcosh(1+2t/h)},\qquad 0\leq t\leq h .
+\end{equation}
+We now choose $0<\delta\leq h$ such that $A\arcosh(1+2\delta/h)<c/2$.
+Since $N\leq AM+1$, $|P_N(t)|\leq C'e^{-cM/2}$ for $0\leq t\leq\delta$.
+The assertion follows by adding the bound for the Taylor remainder
+and taking the supremum over $e$.
+\end{proof}
+
+\begin{cor}\label{cor:unique}
+Let $B_M$ satisfy the holomorphy and growth assumptions of
+\cref{lem:spread}. Suppose that for some $0<p<\infty$ and every
+compact $K\subset\R^D$,
+\begin{equation}
+ \|B_M-f\|_{L^p(K)}\leq C_K e^{-c_K M},\qquad
+ \|\nabla B_M\|_{L^\infty(K)}\leq C_K(1+M)^{C_K},\qquad c_K>0.
+\end{equation}
+If $f$ vanishes a.e.\ on a ball, then $f=0$ a.e.\ on $\R^D$.
+If $f$ is continuous and the first bound holds with $p=\infty$,
+then the same conclusion holds without the gradient bound.
+\end{cor}
+
+\begin{proof}
+Let $r_*$ be the supremum of the radii of balls about a fixed center
+$x$ on which $f$ vanishes a.e. Suppose $0<r_*<\infty$ and set
+$K=\ol{B(x,r_*+1)}$. For $r_*/2<r<r_*$, let $y\in B(x,r)$,
+$m=|B_M(y)|$, and $D_M=\|\nabla B_M\|_{L^\infty(K)}$. Since
+$|B_M|\geq m/2$ on the ball about $y$ of radius
+$\frac12\min\{r_*-r,m/(1+D_M)\}$, we have
+\begin{align}
+ m^p\min\left\{(r_*-r)^D,\frac{m^D}{(1+D_M)^D}\right\}
+ &\leq C_{D,p}\int_{B(x,r_*)}|B_M|^p
+ \leq C e^{-pc_K M}.
+\end{align}
+According to which term realizes the minimum, we have
+\begin{equation*}
+ m\leq C(r_*-r)^{-D/p}e^{-c_KM}
+ \quad\text{or}\quad
+ m\leq C(1+D_M)^{D/(p+D)}e^{-pc_KM/(p+D)}.
+\end{equation*}
+Since $D_M$ grows at most polynomially in $M$, we deduce that
+\begin{equation}
+ \sup_{B(x,r)}|B_M|\leq C_r e^{-cM},\qquad
+ c=\frac{pc_K}{2(p+D)}.
+\end{equation}
+Since $c$ is independent of $r$, we may choose the same $\delta$
+in \cref{lem:spread} for all $r\in[r_*/2,r_*)$. Choosing $r$ such
+that $r+\delta>r_*$, we deduce that $B_M$ converges uniformly to
+zero on $B(x,r+\delta)$. Hence, $f=0$ a.e.\ on this ball, which
+contradicts the definition of $r_*$. In the case of locally uniform
+approximation, we may apply \cref{lem:spread} directly. The periodic
+case follows by lifting to Euclidean space.
+\end{proof}
+
+\subsection{An estimate at two times}
+Fix $n\geq2$ and write $T=T_n$, $V=V_n$. Let $P_M$ be the orthogonal
+projection onto the Fourier modes satisfying $\max_j|p_j|\leq M$
+and $Q_M\coloneqq1-P_M$. All the estimates in this subsection are
+at fixed $L,n$.
+
+\begin{lemma}\label{lem:two}
+Assume \eqref{e:W}. Let $\psi_t=e^{-\ii tH_n}\psi$, with
+$\|\psi\|_2=1$. Fix $t\in\R$, $c>0$, and $0<\eta\leq1/4$.
+There do not exist sequences $M\to\infty$ and $h=h_M\in\R$ such that
+\begin{equation}\label{eq:hits}
+ e^{-cM/2}\leq |h|\leq e^{-\eta cM},\qquad
+ \max\{\|Q_M\psi_t\|_2,\|Q_M\psi_{t+h}\|_2\}\leq e^{-cM}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Set $D\coloneqq\psi_t$, $D_M\coloneqq P_M D$, and
+\begin{equation}
+ F_M\coloneqq\frac{\ii}{h}P_M(\psi_{t+h}-D)-TD_M .
+\end{equation}
+
+\emph{Approximation of the potential term.}
+We claim that
+\begin{equation}\label{eq:approx}
+ \|F_M-VD_M\|_{H^{-2}}\leq
+ C\pa*{|h|(1+M^2)+\frac{e^{-cM}}{|h|}}\leq C'e^{-\eta cM/2}.
+\end{equation}
+Indeed, writing $U_s=e^{-\ii sH_n}$, we have
+\begin{align}
+ F_M-VD_M
+ &=\frac{\ii}h(P_M\psi_{t+h}-U_hD_M)
+    +\frac1h\int_0^h H_n(U_s-1)D_M\dd s. \label{e:diff}
+\end{align}
+Since $P_M\psi_{t+h}-U_hD_M=U_h Q_MD-Q_M\psi_{t+h}$, the first
+term is bounded in $L^2$ by $2e^{-cM}/|h|$. For the second, we
+use that $H_n:L^2\to H^{-2}$ is bounded and that
+$\|(U_s-1)D_M\|_2\leq |s|\|H_nD_M\|_2$ since $D_M\in\Dom(H_n)$.
+Thus,
+\begin{align}
+ \norm{\frac1h\int_0^h H_n(U_s-1)D_M\dd s}_{H^{-2}}
+ &\leq\frac C{|h|}\int_0^{|h|}s\|H_nD_M\|_2\dd s
+ \leq C|h|(1+M^2).
+\end{align}
+Combining the two bounds in \eqref{e:diff} with \eqref{eq:hits},
+we deduce \eqref{eq:approx}. In particular,
+$\|F_M\|_{H^{-2}}\leq C$. Since $P_M F_M=F_M$, it follows that
+$\|F_M\|_2\leq C(1+M^2)$. Applying the Cauchy--Schwarz inequality
+to the Fourier series of $u=D_M,F_M$, we find
+\begin{equation}
+ |\p^\alpha u(X+\ii Y)|\leq C_\alpha(1+M)^{|\alpha|+n\d/2}
+             e^{M\sum_j |y_j|}\|u\|_2 .
+\end{equation}
+Thus, for each fixed $\alpha$, $|\p^\alpha u|$ grows at most
+polynomially in $M$ on the real torus and at most exponentially
+in $M$ on compact subsets of its complexification.
+
+\emph{Elimination of the other interactions.}
+With the notation of \cref{l:pair}, define on $\Lambda_L^{n+2}$
+\begin{align}
+ B&\coloneqq\sum_{i,j}(-1)^{i+j}V^{ij}
+       =\sum_{i,j}(-1)^{i+j}W_L(x_i-y_j),\qquad
+ A_M\coloneqq\prod_{i,j}D_M^{ij},\notag\\
+ B_M&\coloneqq\sum_{i,j}(-1)^{i+j}F_M^{ij}
+                              \prod_{(k,l)\neq(i,j)}D_M^{kl}.
+\end{align}
+Observe that $\|u^{ij}\|_{H^{-2}(\Lambda_L^{n+2})}\leq
+C\|u\|_{H^{-2}(\Lambda_L^n)}$, since the two additional Fourier
+variables are zero. Also, by duality,
+$\|uv\|_{H^{-2}}\leq C\|u\|_{C^2}\|v\|_{H^{-2}}$. It follows
+from \eqref{eq:approx} that
+\begin{align}
+ \|B_M-BA_M\|_{H^{-2}}
+ &\leq C\sum_{i,j}\norm{(F_M-VD_M)^{ij}}_{H^{-2}}
+                 \prod_{(k,l)\neq(i,j)}\|D_M^{kl}\|_{C^2}\notag\\
+ &\leq C e^{-\eta cM/3}. \label{eq:rectangle}
+\end{align}
+The argument does not require multiplication by $V$ to be bounded
+on $H^{-2}$.
+
+\emph{Vanishing of the product on a ball.}
+As in the proof of \cref{l:pair}, $B$ vanishes on an open set and
+takes the value $2W_L(x-y)\neq0$ at \eqref{e:fourpoints}. We lift
+the functions to $\R^q$, where $q=(n+2)\d$, and fix an interior
+point $X_0$ of $\{B=0\}$. Let $r$ be the largest radius such that
+$B$ vanishes on $B(X_0,r)$. Then $0<r<\infty$.
+
+Let $\varphi\in C_c^\infty(B(0,1))$ be nonnegative with integral
+one, and set $\varphi_\sigma\coloneqq\sigma^{-q}\varphi(\cdot/\sigma)$.
+For $r'\in[r/2,r)$ and $\sigma$ smaller than both $r-r'$ and the
+injectivity radius, $\varphi_\sigma*(BA_M)=0$ on $B(X_0,r')$.
+Hence, on this ball,
+\begin{align}
+ |B_M|
+ &\leq |B_M-\varphi_\sigma*B_M|
+       +|\varphi_\sigma*(B_M-BA_M)|\notag\\
+ &\leq C\sigma\|\nabla B_M\|_\infty+
+       C\sigma^{-q/2-2}e^{-\eta cM/3}, \label{e:smooth}
+\end{align}
+where we have used \eqref{eq:rectangle} and the bound
+$\|\varphi_\sigma\|_{H^2}\leq C\sigma^{-q/2-2}$ for $\sigma\leq1$.
+Let $\sigma=e^{-\alpha M}$ with $0<\alpha<\eta c/(3(q/2+2))$.
+Since $\|\nabla B_M\|_\infty$ grows at most polynomially in $M$,
+it follows from \eqref{e:smooth} that $\sup_{B(X_0,r')}|B_M|\leq
+Ce^{-c'M}$ for some $c'>0$ independent of $r'$ and all sufficiently large $M$. The
+condition $\sigma<r-r'$ only affects how large we take $M$.
+
+By \cref{lem:spread}, we may increase $r'$ by an amount independent
+of $r'$ at the expense of replacing $c'$ by $c'/2$. For $r'$ close
+enough to $r$, the enlarged ball contains a point where $B\neq0$,
+by maximality of $r$. By continuity, there is a subball on which
+$B$ has constant sign and $|B|\geq\delta>0$. We may assume that
+this subball lies in a coordinate chart. Let $\chi$ be a nonnegative
+smooth function supported in this last ball and equal to one on
+a smaller ball. Testing \eqref{eq:rectangle} against $\chi\ol{A_M}$,
+we obtain
+\begin{align}
+ \delta\int\chi|A_M|^2
+ &\leq\left|\int\chi\ol{A_M}B_M\right|
+     +C e^{-\eta cM/3}\|\chi\ol{A_M}\|_{H^2}
+ \leq C'e^{-c'M} \label{e:prodsmall}
+\end{align}
+for some $c'>0$, since the real derivatives of $A_M$ grow at most
+polynomially.
+
+\emph{Conclusion of the proof.}
+Let $A\coloneqq\prod_{i,j}D^{ij}$. Since we only know that $D$
+belongs to $L^2$, we estimate $A_M-A$ in $L^{1/2}$. Expanding the
+difference of the two products by telescoping, using the subadditivity
+of the square root, and applying H\"older's inequality, we find
+\begin{align}
+ \int|A_M-A|^{1/2}
+ &\leq C\|D_M-D\|_2^{1/2}(\|D_M\|_2+\|D\|_2)^{3/2}
+ \leq Ce^{-cM/2}.
+\end{align}
+Let $B'$ be the ball on which $\chi=1$. By \eqref{e:prodsmall},
+\begin{equation}
+ \int_{B'}|A|^{1/2}
+ \leq\int_{B'}|A-A_M|^{1/2}
+      +|B'|^{3/4}\pa*{\int\chi|A_M|^2}^{1/4}
+ \xrightarrow[M\to\infty]{}0.
+\end{equation}
+Applying \cref{cor:unique} to $A_M$ with $p=1/2$, we conclude
+that $A=0$ a.e.\ on $\Lambda_L^{n+2}$.
+
+On the other hand, since $\|D\|_2=1$, the set of $Z$ for which
+$g(x,y)\coloneqq\id_{\{D(x,y,Z)\neq0\}}$ has positive integral
+has positive measure. For each such $Z$, using normalized Haar
+measures and applying Jensen's inequality twice, we find
+\begin{align}
+ \int\prod_{i,j}g(x_i,y_j)\dd x_0\dd x_1\dd y_0\dd y_1
+ &=\int\pa*{\int g(x_0,y)g(x_1,y)\dd y}^2\dd x_0\dd x_1\notag\\
+ &\geq\pa*{\int\pa*{\int g(x,y)\dd x}^2\dd y}^2
+ \geq\pa*{\int g}^4>0.
+\end{align}
+For $n=2$, we omit $Z$ in the preceding argument. We conclude that
+$A$ is nonzero on a set of positive measure, a contradiction.
+\end{proof}
+
+\subsection{A covering argument}
+\begin{proof}[Proof of \cref{th:time}]
+We choose $n,\psi,\lambda$ as in the proof of \cref{t:main}(i).
+On the $n$-particle sector, $\sum_{|p|>M}n_p\geq Q_M$. Hence,
+\begin{equation}\label{eq:sector}
+ \lambda\|Q_M\psi_t\|_2^2\leq L^\d\tails_t(M)
+ \leq L^\d e^{-aM}\M_a(t).
+\end{equation}
+
+Suppose $\{\M_a\leq K\}$ has an accumulation point $t$.
+Since the finite partial sums defining $\M_a$ are continuous,
+$\M_a(t)\leq K$ by lower semicontinuity. Let $h_j\to0$ be such
+that $h_j\neq0$ and $\M_a(t+h_j)\leq K$. Setting $c=a/4$ and
+$M_j=3c^{-1}\log(1/|h_j|)$, we obtain from \eqref{eq:sector}
+\begin{equation}
+ |h_j|=e^{-cM_j/3},\qquad
+ \max_{s\in\{t,t+h_j\}}\|Q_{M_j}\psi_s\|_2
+ \leq(L^\d K/\lambda)^{1/2}e^{-2cM_j}\leq e^{-cM_j}
+\end{equation}
+for $j$ sufficiently large. This contradicts \cref{lem:two} with
+$\eta=1/4$. Thus, $\{\M_a\leq K\}$ is locally finite. Since every
+time at which some exponential moment is finite belongs to one of
+these sets with $a=1/j$ and $j,K\in\N$, the assertion of countability
+follows.
+
+Next, let $c>0$ and let $I$ be a bounded interval. For $M\in\N$, set
+\begin{equation}
+ E_M\coloneqq\{t\in I:\|Q_M\psi_t\|_2\leq e^{-cM}\}.
+\end{equation}
+Given $s>0$, choose $0<\eta<\min\{s/2,1/4\}$ and let
+\begin{equation}
+ S_M\coloneqq\{t\in E_M:|t-t'|\notin[e^{-cM/2},e^{-\eta cM}]
+                      \text{ for all }t'\in E_M\}.
+\end{equation}
+By \cref{lem:two}, every fixed $t$ belongs to $E_M\setminus S_M$
+for at most finitely many $M$. In particular,
+$\limsup_M E_M\subset\limsup_M S_M$. Observe that we do not need
+any uniformity in $t$ in \cref{lem:two}.
+
+We partition $I$ into at most $1+|I|e^{\eta cM}$ intervals of length
+at most $e^{-\eta cM}$. By definition of $S_M$, any two points of
+$S_M$ in the same interval are at distance less than $e^{-cM/2}$.
+Consequently, the $s$-dimensional Hausdorff content at scale
+$e^{-cm/2}$ satisfies
+\begin{equation}
+ \Hil^s_{e^{-cm/2}}\pa*{\limsup_M E_M}
+ \leq C_s\sum_{M\geq m}(1+|I|e^{\eta cM})e^{-scM/2}
+ \xrightarrow[m\to\infty]{}0.
+\end{equation}
+Since $s>0$ was arbitrary, the limsup set has Hausdorff dimension
+zero, as does the union over $c=1/j$, $I=[-k,k]$, with $j,k$ positive integers.
+Fix $t$ outside this union and $b>0$. Choosing $j$ such that
+$2/j<b$ and $k$ such that $t\in[-k,k]$, we have $t\notin E_m$ for
+all sufficiently large integers $m$. By monotonicity of the tail
+and \eqref{eq:sector}, for all sufficiently large real $M$,
+\begin{align}
+ e^{bM}\tails_t(M)
+ &\geq e^{bM}\tails_t(\lceil M\rceil)
+ \geq\frac{\lambda}{L^\d}\exp\pa*{bM-\frac2j\lceil M\rceil}
+ \xrightarrow[M\to\infty]{}+\infty .
+\end{align}
+Integrating over any measurable set of positive measure and applying
+Fatou's lemma along an arbitrary sequence $M\to\infty$, we obtain
+the last assertion.
+\end{proof}
+
+It remains to justify the assertion in \cref{r:sparse}. Fix $n\geq2$ and consider the
+unit sphere of $\bigwedge^n L^2(\Lambda_L)$. For a unit vector $\psi$,
+let $\tails_t$ denote the tail for the pure state with initial wave
+function $\psi$. For fixed $m$, $\tails_t(m)$ is continuous in
+$\psi,t$ since $\sum_{|p|>m}n_p\leq n$ on this sector. Given
+$q\in\mathbb Q$ and an integer $k\geq1$, the set of $\psi$ such that
+$\tails_q(m)<e^{-m^2}$ for some integer $m\geq k$ is therefore open.
+This set is dense, since it contains the images under $e^{\ii qH_n}$
+of the normalized antisymmetric trigonometric polynomials. By the
+Baire category theorem, we may choose $\psi$ in the intersection
+over all $q,k$. For this $\psi$, the set
+\begin{equation*}
+ \bigcap_{k\geq1}\bigcup_{\substack{m\in\N\\m\geq k}}
+ \{t\in\R:\tails_t(m)<e^{-m^2}\}
+\end{equation*}
+is a dense $G_\delta$, since it contains $\mathbb Q$. By another
+application of the Baire category theorem, it is uncountable.
+At each such time, $\liminf_{M\to\infty}e^{bM}\tails_t(M)=0$ for every
+$b>0$. On the other hand, by \cref{th:time}(i), there are at most
+countably many times $t$ at which $\M_a(t)<\infty$ for some $a>0$.
+
+\section{The thermodynamic limit}\label{s:large}
+
+The weight $\lambda$ in \eqref{eq:sector} may tend to zero as
+$L\to\infty$. We therefore use the equation for the two-particle
+density matrix, in which the interaction between the two particles
+plays the role of the right-hand side of \eqref{e:two}. We treat
+the interactions with the other particles much as we do the kinetic
+energy.
+
+Let $L\to\infty$ along a sequence. Given a state $\Gamma_L(0)$ and
+an interval $I_L=[t_L,t_L+\tau_L]$ with $\liminf_{L\to\infty}\tau_L>0$,
+we define the measure
+\begin{equation}\label{e:nu}
+ \nu_L\coloneqq\frac1{\tau_L L^\d}\int_{I_L}
+       \sum_{p\in\Lambda_L^*}N_p(\Gamma_L(t))\delta_p\dd t .
+\end{equation}
+By conservation of particle number, its mass is
+$L^{-\d}\Tr(\Gamma_L(0)\Num)$. For a stationary state, we can omit
+the time average.
+
+\Needspace*{3\baselineskip}
+\begin{thm}\label{t:large}
+Let $W$ be fixed and satisfy \eqref{e:W}. Suppose that the measures
+\eqref{e:nu} are tight and
+\begin{equation}\label{e:dens}
+ 0<\liminf_{L\to\infty}\nu_L(\R^\d)
+ \leq\limsup_{L\to\infty}\nu_L(\R^\d)<\infty .
+\end{equation}
+Then every subsequential weak limit $\nu$ of $(\nu_L)_L$ satisfies
+\begin{equation}\label{eq:limtail}
+ \lim_{M\to\infty}e^{bM}\nu(\{|p|>M\})=+\infty
+ \qquad\text{for every } b>0.
+\end{equation}
+In particular, $\int e^{a|p|}\dd\nu(p)=+\infty$ for every $a>0$.
+Moreover, for every sequence $M_L\to\infty$ and every $a>0$,
+\begin{equation}\label{e:cut}
+ \lim_{L\to\infty}\int_{|p|\leq M_L}e^{a|p|}\dd\nu_L(p)=+\infty .
+\end{equation}
+\end{thm}
+
+A uniform bound on the mean kinetic energy per unit volume suffices
+for tightness. We impose no spatial homogeneity assumption and no
+restriction on $t_L$. In particular, the interval may be of length
+$T_0L$ or of fixed microscopic length. In the former case, the time
+average of the derivative of a uniformly bounded observable tends
+to zero. In the latter case, we must retain this term in the equation.
+
+To see why we require $\liminf_{L\to\infty}\tau_L>0$, fix $k>0$
+and consider as initial datum the normalized Slater determinant
+of the $n_L$ plane waves with $|p|\leq k$. By continuity in trace norm,
+we may choose $0<\tau_L\leq L^{-1}$ such that, for $0\leq t\leq\tau_L$,
+\begin{align*}
+ \sum_p|N_p(\Gamma_L(t))-N_p(\Gamma_L(0))|
+ &\leq\sum_p\Tr\pa*{|\Gamma_L(t)-\Gamma_L(0)|n_p}\\
+ &=n_L\|\Gamma_L(t)-\Gamma_L(0)\|_1\leq n_L/L .
+\end{align*}
+Here, $\|\cdot\|_1$ denotes the trace norm, and we have used
+conservation of particle number. Since $n_L/L^\d$ is bounded,
+taking $I_L=[0,\tau_L]$ and passing to the limit in the Riemann
+sum at time zero, we obtain
+\begin{equation*}
+ \nu_L\rightharpoonup (2\pi)^{-\d}\id_{\{|p|\leq k\}}\dd p.
+\end{equation*}
+Thus, the measures are tight and satisfy \eqref{e:dens}, but
+\eqref{eq:limtail} fails. Moreover, \eqref{e:cut} fails for
+$M_L=\sqrt{\log L}$, since for any fixed $a>0$,
+\begin{equation*}
+ \int_{|p|\leq M_L}e^{a|p|}\dd\nu_L(p)
+ \leq\frac{n_L}{L^\d}\pa*{e^{ak}+\frac{e^{aM_L}}L}=O(1).
+\end{equation*}
+
+\subsection{Compactness}\label{s:compact}
+We fix a subsequence along which $\nu_L\rightharpoonup\nu$ and set
+$\rho\coloneqq\nu(\R^\d)>0$. Passing to a further subsequence, we
+may assume that $\tau_L^{-1}\to\ell\in[0,\infty)$. Since $n_p$ and $H$ commute
+with the particle-number projections, replacing $\Gamma_L(0)$ by
+$\sum_n\Pi_n\Gamma_L(0)\Pi_n$ leaves every $N_p(\Gamma_L(t))$,
+hence $\nu_L$, unchanged. We make this replacement throughout the proof.
+
+We denote by $\av{A}_{L,s}$ the expectation of $A$ at time
+$t_L+s\tau_L$, averaged over translations of $\Lambda_L$ with
+respect to normalized Haar measure. This averaging leaves $N_p$
+unchanged. If we integrated a time derivative over $I_L$, we
+would need estimates at the endpoints, whereas \eqref{e:nu} only
+controls the tail on average. We therefore fix
+$0\leq\chi\in C_c^\infty((0,1))$ of integral one and set
+\begin{equation}\label{e:weights}
+ \omega_L(A)\coloneqq\int_0^1\chi(s)\av{A}_{L,s}\dd s,\qquad
+ \sigma_L(A)\coloneqq\int_0^1\chi'(s)\av{A}_{L,s}\dd s .
+\end{equation}
+Writing $c_\pm=\int_0^1(\chi')_\pm$, we have
+$\sigma_L=c_+\omega_L^+-c_-\omega_L^-$, where $\omega_L^\pm$ are
+defined as $\omega_L$ with $\chi$ replaced by $(\chi')_\pm/c_\pm$.
+Let $\theta_L$ denote any of the three states $\omega_L,\omega_L^\pm$.
+By conservation of particle number and boundedness of the weights,
+\begin{equation}\label{e:dom}
+ \lambda_L\coloneqq\frac1{L^\d}\sum_p\theta_L(n_p)\delta_p
+ \leq C_\chi\nu_L,\qquad
+ \lambda_L(\R^\d)=\nu_L(\R^\d).
+\end{equation}
+By tightness, we may suppose that on a common subsequence each
+$\lambda_L$ converges weakly to a measure $\lambda\leq C_\chi\nu$ of
+mass $\rho$. We suppress the dependence of $\lambda_L,\lambda$ on
+the state. Since $0\leq n_p\leq 1$, for any nonnegative
+$\varphi\in C_c(\R^\d)$, we have
+\begin{equation}\label{e:pauli}
+ \int\varphi\dd\lambda
+ \leq\lim_{L\to\infty}\frac1{L^\d}\sum_{p\in\Lambda_L^*}\varphi(p)
+ =\frac1{(2\pi)^\d}\int_{\R^\d}\varphi(p)\dd p.
+\end{equation}
+
+We recall the canonical anticommutation relations
+\begin{equation}\label{e:car}
+ a(f)=\int\ol{f(x)}a_x\dd x,\qquad
+ \{a(f),a(g)^*\}=\la f,g\ra,\qquad \{a(f),a(g)\}=0,
+\end{equation}
+from which, taking $g=f$ and using positivity, we deduce that
+$\|a(f)\|\leq\|f\|_2$. Here, we understand $a_x$ in the sense of
+distributions. For $L$ sufficiently large, we identify compactly
+supported functions $f,g$ on $\R^\d$ with functions on the centered
+fundamental cube. Writing $\widehat f(p)=\int e^{-\ii p\cdot x}f(x)\dd x$
+and using translation invariance, we find
+\begin{align}
+ \theta_L(a(f)^*a(g))
+ &=\frac1{L^\d}\sum_{p,q}\widehat f(p)\ol{\widehat g(q)}
+                          \theta_L(a_p^*a_q)\notag\\
+ &=\int\widehat f(p)\ol{\widehat g(p)}\dd\lambda_L(p).
+ \label{e:two-point}
+\end{align}
+Indeed, translating by $y$ multiplies $\theta_L(a_p^*a_q)$ by a
+character which is nonconstant if $p\neq q$.
+
+Passing to a further subsequence, we may assume that the expectations
+of all polynomials in the creation and annihilation operators with
+compactly supported $L^2$ arguments converge for each of the three
+states. Indeed, on each cube of an increasing sequence exhausting
+$\R^\d$, we choose a countable dense set of $L^2$ functions. We
+first apply a diagonal argument to their union and then approximate
+one factor at a time using \eqref{e:car}. The limit $\theta$ is
+positive, normalized, and translation invariant, and extends in the
+same way to $L^2(\R^\d)$ arguments. Passing to the limit in
+\eqref{e:two-point} for smooth compactly supported functions and
+using \eqref{e:pauli} and Plancherel's theorem, we deduce that
+\begin{equation}\label{e:limtwo}
+ \theta(a(f)^*a(g))=\int\widehat f(p)\ol{\widehat g(p)}\dd\lambda(p),
+ \qquad f,g\in L^2(\R^\d).
+\end{equation}
+We denote by $\omega,\omega^\pm$ the limits of $\omega_L,\omega_L^\pm$.
+By \eqref{e:weights}, $\sigma_L$ converges to
+$\sigma\coloneqq c_+\omega^+-c_-\omega^-$.
+
+We will write $\theta(A)=\la\Omega,A\Omega\ra$. More precisely, we
+endow the space of polynomials in the fields with the sesquilinear
+form $\la A\Omega,B\Omega\ra=\theta(A^*B)$ and complete the quotient
+by its null space. Here, $\Omega$ denotes the class of the identity.
+By \eqref{e:car}, left multiplication by $a(f)$ and $a(f)^*$ has
+norm at most $\|f\|_2$ on this space. We use the analogous notation
+$\Omega_L$ at finite volume.
+
+\subsection{The equation for the two-particle density matrix}\label{s:hier}
+For $f_1,f_2,g_1,g_2\in C_c^\infty(\R^\d)$, set
+\begin{equation}\label{e:tests}
+ A\coloneqq a(g_1)^*a(g_2)^*a(f_2)a(f_1),\qquad
+ \mathcal G_\theta(f_1,f_2;g_1,g_2)\coloneqq\theta(A).
+\end{equation}
+Writing $X=(x_1,x_2)$ and $Y=(y_1,y_2)$, let
+$F(X)=f_1(x_1)f_2(x_2)$ and $G(Y)=g_1(y_1)g_2(y_2)$.
+We translate the four test functions independently, with the convention
+$f_u(x)=f(x-u)$. Omitting the arguments, we claim that
+\begin{equation}\label{eq:weak}
+ K_\omega+B_\omega+J_\omega=-\ii\ell \mathcal G_\sigma,
+\end{equation}
+where the kinetic term is given by
+\begin{align}
+ 2K_\omega
+ &=-\mathcal G_\omega(\Delta f_1,f_2;g_1,g_2)
+   -\mathcal G_\omega(f_1,\Delta f_2;g_1,g_2)\notag\\
+ &\phantom{=}+\mathcal G_\omega(f_1,f_2;\Delta g_1,g_2)
+   +\mathcal G_\omega(f_1,f_2;g_1,\Delta g_2).
+\end{align}
+The term $B_\omega$ is due to the interaction between the two
+particles and $J_\omega$ to their interaction with a third particle.
+To define $J_\omega$, we have to evaluate the three-particle density
+matrix at the same position of the third particle in both arguments.
+
+\subsubsection{Computation at fixed particle number}
+Let $\Pi_{\leq m}=\sum_{n=0}^m\Pi_n$. On each sector, $A$ preserves
+$\Dom(H_n)$, since integration against two smooth functions and
+insertion of two smooth factors preserve $H^2$. The commutator
+$[A,T_n]$ is a sum of four bounded operators, obtained by replacing
+each test function in turn by a constant times its Laplacian.
+Since $V_n$ is bounded, $[A,H_n]$ extends to a bounded operator on
+this sector. By $\ii\p_t\av{A}_t=\av{[A,H]}_t$ and translation
+invariance of $H$,
+\begin{align}
+ \omega_L(\Pi_{\leq m}[A,H]\Pi_{\leq m})
+ &=\frac{\ii}{\tau_L}\int_0^1\chi(s)\p_s
+       \av{\Pi_{\leq m} A\Pi_{\leq m}}_{L,s}\dd s\notag\\
+ &=-\frac{\ii}{\tau_L}\sigma_L(\Pi_{\leq m}A\Pi_{\leq m}).
+ \label{e:finiteweak}
+\end{align}
+We first compute the derivative for vectors in $\Dom(H_n)$. By
+density, the integrated identity holds for arbitrary vectors, hence
+also for mixed states by spectral decomposition.
+
+Let $\psi$ be a normalized $n$-particle wave function, $n\geq2$.
+Writing $Z=(z_3,\ldots,z_n)$, we have
+\begin{align}
+ \psi_F(Z)&\coloneqq\big(a(f_2)a(f_1)\psi\big)(Z)
+   =\sqrt{n(n-1)}\int\ol{F(X)}\psi(X,Z)\dd X,\notag\\
+ \la\psi,A\psi\ra
+ &=\la\psi_G,\psi_F\ra=\int\ol{F(X)}G(Y)\gamma_{2,n}(X;Y)\dd X\dd Y,
+ \notag\\
+ \gamma_{2,n}(X;Y)&\coloneqq n(n-1)\int\psi(X,Z)\ol{\psi(Y,Z)}\dd Z .
+\end{align}
+Since we will need the cancellation of the terms acting on $Z$ alone
+also for the local Gibbs states of \cref{s:scaled}, we give the
+computation for both forms. Let $\mathfrak q_n$ denote the form of
+$H_n$ or of $K_n$ in \eqref{e:local}, extended by the same expression
+to the full $H^1$ space.
+
+By the definition of the adjoint, $A\psi$ is the orthogonal
+projection of $\sqrt{n(n-1)}\,G\otimes\psi_F$ onto the antisymmetric
+subspace. Since $\mathfrak q_n$ is invariant under permutations and
+$\psi$ is antisymmetric, we have for $\psi\in H^1$
+\begin{align}
+ &\mathfrak q_n(A^*\psi,\psi)-\mathfrak q_n(\psi,A\psi)\notag\\
+ &\qquad=\sqrt{n(n-1)}
+ \big(\mathfrak q_n(F\otimes\psi_G,\psi)
+       -\mathfrak q_n(\psi,G\otimes\psi_F)\big). \label{e:contraction}
+\end{align}
+If $\mathfrak q_Z$ denotes the form in the remaining variables
+coming from the terms acting on $Z$ alone, their contributions
+on the right-hand side cancel since
+\begin{align}
+ \sqrt{n(n-1)}\int\ol{F(X)}
+   \mathfrak q_Z(\psi_G,\psi(X,\cdot))\dd X
+ &=\mathfrak q_Z(\psi_G,\psi_F)\notag\\
+ &=\sqrt{n(n-1)}\int G(Y)
+   \mathfrak q_Z(\psi(Y,\cdot),\psi_F)\dd Y .
+\end{align}
+For smooth functions, these identities follow from Fubini's theorem.
+The general case follows by density in $H^1$.
+
+For $H_n$, we may now transfer the Laplacians in $X,Y$ to the test functions.
+Writing $W_X=W_L(x_1-x_2)$ and similarly for $Y$, we have
+\begin{equation}
+ V_n(X,Z)-V_n(Y,Z)=W_X-W_Y+
+ \sum_{i=1}^2\sum_{j=3}^n\big(W_L(x_i-z_j)-W_L(y_i-z_j)\big).
+\end{equation}
+Since the product of the two wave functions is symmetric in the
+remaining variables, the $n-2$ terms in the sum over $j$ contribute equally.
+For $n\geq3$, set
+\begin{equation}
+ \gamma_{3,n}(X,z;Y,z)\coloneqq n(n-1)(n-2)
+       \int\psi(X,z,Z')\ol{\psi(Y,z,Z')}\dd Z' .
+\end{equation}
+Here, we use the slice of $\psi$ in one variable, defined for a.e.\ $z$.
+We have shown that $\la\psi,[A,H_n]\psi\ra=K+B+J$, where
+\begin{align}
+ K&=-\frac12\int(\Delta_X-\Delta_Y)(\bar F G)\gamma_{2,n}(X;Y)\dd X\dd Y,
+ \notag\\
+ B&=\int\bar F G(W_X-W_Y)\gamma_{2,n}(X;Y)\dd X\dd Y,\notag\\
+ J&=\sum_{i=1}^2\int\bar F G\big(W_L(x_i-z)-W_L(y_i-z)\big)
+                       \gamma_{3,n}(X,z;Y,z)\dd X\dd Y\dd z .
+ \label{e:three}
+\end{align}
+The formulas extend by continuity to $\psi\in L^2$ at fixed $n$.
+We set $J=0$ for $n<3$ and $K=B=0$ for $n<2$. Averaging the sum
+$K+B+J$ over the states in the sectors $n\leq m$ with their respective
+weights, we recover the left-hand side of \eqref{e:finiteweak}.
+
+\subsubsection{Evaluation at the position of the third particle}
+For the moment, let $\theta_L=\omega_L$. We define
+\begin{equation}\label{e:point}
+ a_z\Omega_L\coloneqq L^{-\d/2}\sum_{p\in\Lambda_L^*}
+                     e^{\ii p\cdot z}a_p\Omega_L,\qquad
+ \|a_z\Omega_L\|^2=\lambda_L(\R^\d).
+\end{equation}
+Since the vectors $a_p\Omega_L$ are orthogonal for distinct $p$ and
+$\lambda_L$ has finite mass, the series converges uniformly in $z$
+in the Hilbert space of the state, and the norm identity follows.
+Observe that \eqref{e:point} defines $a_z\Omega_L$ without
+assuming that $a_z$ is a bounded operator.
+
+Let $\varphi$ be a nonnegative, even, smooth compactly supported
+function of integral one and set
+$\varphi_{\eta,z}(x)=\eta^{-\d}\varphi((x-z)/\eta)$, periodized on
+$\Lambda_L$. For any $D>0$,
+\begin{align}
+ \|(a_z-a(\varphi_{\eta,z}))\Omega_L\|^2
+ &=\int|1-\widehat\varphi(\eta p)|^2\dd\lambda_L(p)\notag\\
+ &\leq C\eta^2D^2\lambda_L(\R^\d)+4\lambda_L(\{|p|>D\}).
+ \label{e:moll}
+\end{align}
+By \eqref{e:dom} and tightness, we may make the right-hand side
+arbitrarily small uniformly in $L,z$ by choosing first $D$ large
+and then $\eta$ small. In the limit state, it follows from
+\eqref{e:limtwo} and dominated convergence that
+$a(\varphi_{\eta,z})\Omega$ is Cauchy as $\eta\to0$. We denote
+the limit by $a_z\Omega$. By \eqref{e:limtwo},
+$\|a_z\Omega\|^2=\lambda(\R^\d)=\rho$. The same construction
+applies to $\omega_L^\pm$ and $\omega^\pm$.
+
+Let $\Omega_{L,\leq m}$ denote the vector corresponding to the
+restriction of $\omega_L$ to $\{\Num\leq m\}$, without normalization,
+and set $W_z(x)=W(x-z)$. The contribution of $W_L(x_1-z)$ to $J$
+after averaging over the sectors $n\leq m$ is
+\begin{equation}\label{e:zterm}
+ \int\la a(g_2)a(g_1)a_z\Omega_{L,\leq m},
+             a(f_2)a(W_z f_1)a_z\Omega_{L,\leq m}\ra\dd z .
+\end{equation}
+Indeed, moving the field at $z$ past the two annihilation operators
+on each side introduces two minus signs, which cancel by \eqref{e:car}. For
+$W_L(x_2-z)$, the second vector is
+$a(W_z f_2)a(f_1)a_z\Omega_{L,\leq m}$. Integrating last in
+$x_1=z$, we obtain for the contribution of $W_X$ to $B$
+\begin{equation}\label{e:xterm}
+ \int\ol{f_1(z)}\la a(g_2)a(g_1)\Omega_{L,\leq m},
+                  a(W_z f_2)a_z\Omega_{L,\leq m}\ra\dd z .
+\end{equation}
+Thus, $a_z$ occurs at most once in each argument of the scalar
+product and acts directly on $\Omega_{L,\leq m}$. For the terms
+involving $Y$, we interchange $f$ and $g$, take the complex
+conjugate, and change the sign. For fixed translations, the supports
+of the test functions and $W$ restrict $z$ to a compact set. Hence,
+for large $L$, the periodic and Euclidean potentials agree in the
+integrands.
+
+To justify these formulas, we first consider a pure state in the
+$n$-particle sector. In \eqref{e:three}, $a_z\psi$ is the slice
+$\sqrt n\,\psi(z,\cdot)$. Its mollification converges in $L^2$ in
+$z$ with values in $L^2$ in the remaining variables. For a mixture,
+we take the direct sum of the slices multiplied by the square roots
+of the corresponding spectral weights. Since $n\leq m$, the same
+convergence holds in the direct sum. By \eqref{e:moll}, for a.e.\ $z$,
+the resulting vector agrees with $a_z\Omega_{L,\leq m}$ defined by
+\eqref{e:point} for the restricted state. The integrals are well
+defined by the Cauchy--Schwarz inequality and \eqref{e:car}.
+
+For the restriction of $\omega_L$ to $\{\Num>m\}$, it follows
+from translation invariance and the same orthogonality that
+\begin{equation}
+ \|\Omega_{L,>m}\|^2=\omega_L(\id_{\Num>m}),\qquad
+ \|a_z\Omega_{L,>m}\|^2=L^{-\d}\omega_L(\Num\id_{\Num>m}).
+\end{equation}
+Both quantities tend to zero as $m\to\infty$ at fixed $L$. The
+absolute values of the omitted contributions to \eqref{e:zterm}
+and \eqref{e:xterm} are bounded, respectively, by
+\begin{equation}
+ C\sup_z\|a_z\Omega_{L,>m}\|^2,\qquad
+ C\|\Omega_{L,>m}\|\sup_z\|a_z\Omega_{L,>m}\|.
+\end{equation}
+The kinetic term involves only bounded smeared fields, as does the
+right-hand side of \eqref{e:finiteweak}, to which we apply the same
+argument separately for $\omega_L^\pm$. Thus, we may remove the
+particle-number cutoff at fixed $L$, replacing $\Omega_{L,\leq m}$
+by $\Omega_L$ in \eqref{e:zterm}--\eqref{e:xterm}.
+
+Next, we replace $a_z\Omega_L$ in \eqref{e:zterm} and \eqref{e:xterm}
+by $a(\varphi_{\eta,z})\Omega_L$. By the Cauchy--Schwarz inequality,
+the error is bounded by $C\sup_z\|(a_z-a(\varphi_{\eta,z}))\Omega_L\|$
+uniformly in $L$, since the other vectors and operators have bounded
+norms. For fixed $\eta$, we pass to the limit as $L\to\infty$ by
+convergence on polynomials in the fields and dominated convergence
+in $z$. Lastly, letting $\eta\to0$, we obtain \eqref{e:zterm} and
+\eqref{e:xterm} with $\Omega$ in place of $\Omega_{L,\leq m}$.
+Together with the other terms described above, these expressions
+define $J_\omega$ and $B_\omega$, respectively. In particular, we
+have mollified the two occurrences of $z$ in \eqref{e:zterm}
+separately before passing to the limit, thereby avoiding restriction
+of a weak limit to the diagonal. Passing to the limit in the kinetic
+term and on the right-hand side of \eqref{e:finiteweak}, we conclude
+the proof of \eqref{eq:weak}.
+
+\subsection{Proof of \texorpdfstring{\cref{t:large}}{Theorem 5.1}}\label{s:exclude}
+
+Suppose, to obtain a contradiction, that \eqref{eq:limtail} fails.
+Then for some $b>0$ and some sequence $M\to\infty$,
+\begin{equation}\label{e:sparse}
+ \nu(\{|p|>M\})\leq Ce^{-bM}.
+\end{equation}
+We will apply \cref{cor:unique} first to $B_\omega$ and then to
+$\mathcal G_\omega$, considered as functions of the four independent
+translations of the test functions in \eqref{e:tests}.
+
+\subsubsection{Approximation by functions with bounded Fourier support}
+Let $P_M$ now denote the projection onto $\{|p|\leq M\}$ on
+$L^2(\R^\d)$, $Q_M=1-P_M$. For $z\in\C^\d$, set
+\begin{equation}
+ a_z^M\coloneqq a(h_{M,z}),\qquad
+ \widehat h_{M,z}(p)=\id_{|p|\leq M}e^{-\ii p\cdot\bar z}.
+\end{equation}
+Since $a$ is antilinear, $z\mapsto a_z^M$ is entire, with
+$\|a_z^M\|\leq\|h_{M,z}\|_2\leq CM^{\d/2}e^{M|\operatorname{Im}z|}$
+by Plancherel's theorem. For each of the three positive limit states
+and $z\in\R^\d$, we deduce from \eqref{e:dom}, \eqref{e:limtwo}, and
+\eqref{e:sparse}
+\begin{align}
+ \|a(Q_M f)\Omega\|^2
+ &=\int_{|p|>M}|\widehat f(p)|^2\dd\lambda(p)
+ \leq C\|f\|_1^2 e^{-bM},\notag\\
+ \|(a_z-a_z^M)\Omega\|^2
+ &=\lim_{\eta\to0}\int
+     |\widehat\varphi(\eta p)-\id_{|p|\leq M}|^2\dd\lambda(p)
+ =\lambda(\{|p|>M\})\leq Ce^{-bM}.
+ \label{eq:car}
+\end{align}
+Observe that we use $a_z\Omega$ only for real $z$.
+
+In $\mathcal G_\omega,\mathcal G_\sigma,K_\omega$, and $J_\omega$,
+we replace $a(f)$ by $a(P_Mf)$ and $a_z\Omega$ by $a_z^M\Omega$
+in each argument of the scalar products. For the first three
+expressions, the error is $O(e^{-bM/2})$. Indeed, using \eqref{e:car},
+we move $a(Q_Mf)$ to the right in the product of annihilation
+operators, up to a sign, and apply \eqref{eq:car}. The same estimate
+holds for the Laplacians of the test functions and for each of the
+two states defining $\sigma$.
+
+In \eqref{e:zterm}, we first replace $a_z\Omega$ by $a_z^M\Omega$,
+making an error of $O(e^{-bM/2})$. To estimate the remaining error,
+observe that for $u,v\in L^1\cap L^2$,
+\begin{align}
+ &\norm{a(u)a(v)a_z^M\Omega-a(P_Mu)a(P_Mv)a_z^M\Omega}
+ \notag\\
+ &\qquad\leq\|a_z^M\|\pa*{\|v\|_2\|a(Q_Mu)\Omega\|
+                           +\|u\|_2\|a(Q_Mv)\Omega\|}\notag\\
+ &\qquad\leq CM^{\d/2}e^{-bM/2}
+                  \pa*{\|v\|_2\|u\|_1+\|u\|_2\|v\|_1}. \label{e:thirdcut}
+\end{align}
+For $v=W_z f_1$, the $L^1$ and $L^2$ norms are bounded by those of
+$f_1$ times $\|W\|_\infty$. Also, $W_z f_1=0$ unless $z$ belongs
+to the $R$-neighborhood of $\supp f_1$, the volume of which is
+unchanged by translation. Since $\|a_z^M\Omega\|\leq\sqrt\rho$,
+the error in the integral is $O(M^{\d/2}e^{-bM/2})$. Interchanging
+the indices $1,2$ or taking adjoints, we find the same bound
+for the other three terms.
+
+We next show that the projected expressions are entire in the
+translations with bounds $C_K e^{C_K M}$ on compact sets. For
+$\mathcal G_\omega,\mathcal G_\sigma,K_\omega$, this follows by writing
+$a(P_M f)=\int\ol{f(x)}a_x^M\dd x$ and transferring the translation
+to $x$. For $J_\omega$, we cannot translate $W$ by a complex
+vector. Recall, however, that in \eqref{e:zterm}, we project the
+\emph{product} $W_z f_{1,u}$. For real $z,u$, we have
+\begin{equation}
+ a\big(P_M(W_z f_{1,u})\big)
+ =\int W(x_1-z)\ol{f_1(x_1-u)}a_{x_1}^M\dd x_1 .
+\end{equation}
+Expanding the other three test functions in the same way and
+making the change of variables $w=x_1-z$, we obtain, for zero
+translations, the integral against $\bar F G$ of the kernel
+\begin{equation}\label{e:entire}
+ \int_{\R^\d}W(w)
+ \la a_{\bar y_2}^M a_{\bar y_1}^M a_{\bar x_1-w}^M\Omega,
+     a_{x_2}^M a_{x_1}^M a_{x_1-w}^M\Omega\ra\dd w .
+\end{equation}
+Here, we have used the antilinearity of the first argument of the
+scalar product to write the analytic continuation in $X,Y$. Indeed,
+for real $X,Y$, we recover the projected expression, and on compact
+subsets of the complex domain, the integrand is bounded by
+$CM^{3\d}e^{CM}|W(w)|$. We may therefore transfer each translation
+from the test function to the corresponding argument of the kernel
+and extend the resulting function of the translations analytically
+to complex values. For the other three terms, we make the changes
+of variables $w=x_2-z$, $w=y_1-z$, and $w=y_2-z$, respectively.
+
+\subsubsection{Vanishing of the two-particle density matrix}
+In deriving \eqref{e:entire}, we translated $z$ along with $x_1$,
+leaving $W(x_1-z)$ unchanged. We cannot do the same for $W(x_1-x_2)$,
+since we need to translate $x_1$ and $x_2$ independently. By
+\eqref{eq:weak}, however,
+\begin{equation}
+ B_\omega=-K_\omega-J_\omega-\ii\ell \mathcal G_\sigma .
+\end{equation}
+By the preceding estimates, $B_\omega$ is continuous in the
+translations and admits locally uniform exponential approximations
+as in \cref{cor:unique}. If we translate the supports of $f_1,f_2$
+to be at distance greater than $R$ from one another and likewise
+for $g_1,g_2$, then $B_\omega=0$. Since these inequalities hold
+on a nonempty open set of translations, it follows from
+\cref{cor:unique} that $B_\omega$ vanishes identically.
+
+We now keep the supports of $g_1,g_2$ at distance greater than $R$,
+so that only the term involving $W(x_1-x_2)$ remains in $B_\omega$.
+Since $W$ is continuous and not identically zero, we may choose
+balls $U_1,U_2$ such that
+$\inf_{\ol{U_1}\times\ol{U_2}}|W(x_1-x_2)|>0$. For a continuous
+function $h$ supported in $U_1\times U_2$, set
+\begin{equation}
+ \mathcal L(h)\coloneqq
+ \int\la a(g_2)a(g_1)\Omega,a(\ol{h(z,\cdot)})a_z\Omega\ra\dd z,
+\end{equation}
+where $\Omega$ corresponds to $\omega$. By \eqref{e:car},
+\begin{align}
+ |\mathcal L(h)|
+ &\leq\sqrt\rho\,\|g_1\|_2\|g_2\|_2\int_{U_1}\|h(z,\cdot)\|_2\dd z
+ \leq\sqrt\rho\,\|g_1\|_2\|g_2\|_2|U_1||U_2|^{1/2}\|h\|_\infty.
+\end{align}
+By \eqref{e:xterm} and the vanishing of $B_\omega$,
+$\mathcal L(W(z-x)\ol{f_1(z)f_2(x)})=0$ for $f_j\in C_c^\infty(U_j)$.
+To see that $\mathcal L(h)=0$, we approximate $h(z,x)/W(z-x)$
+uniformly on $\ol{U_1}\times\ol{U_2}$ by polynomials in $z,x$ and
+multiply by smooth cutoffs in $U_1,U_2$ equal to one on the
+respective projections of $\supp h$. The resulting functions are
+finite sums of products $\ol{f_1(z)f_2(x)}$. Multiplying by
+$W(z-x)$, we thus obtain a sequence of functions in the kernel of
+$\mathcal L$ converging uniformly to $h$. By the preceding bound,
+$\mathcal L(h)=0$. In particular,
+\begin{equation}
+ 0=\mathcal L(\ol{f_1\otimes f_2})
+   =\la a(g_2)a(g_1)\Omega,a(f_2)a(f_1)\Omega\ra=\mathcal G_\omega,
+\end{equation}
+where $\int\ol{f_1(z)}a_z\Omega\dd z=a(f_1)\Omega$ by mollification.
+
+If each of the four test functions has support of sufficiently
+small diameter, then there is a nonempty open set of translations
+for which $\supp f_j\subset U_j$ and the supports of $g_1,g_2$
+are at distance greater than $R$ from one another. Applying
+\cref{cor:unique} a second time, now to $\mathcal G_\omega$, we
+deduce that $\mathcal G_\omega=0$ for all translations. By a
+partition of unity and continuity in $L^2$, the same conclusion
+holds for arbitrary $f_1,f_2,g_1,g_2\in L^2(\R^\d)$.
+
+\subsubsection{Contradiction with positivity of the particle density}
+Let $D\subset\R^\d$ be a cube and $(e_j)_{j\geq1}$ an orthonormal
+basis of $L^2(D)$. Extending each $e_j$ by zero outside $D$, we set
+$N_m=\sum_{j=1}^m a(e_j)^*a(e_j)$. Since $\mathcal G_\omega=0$,
+it follows from \eqref{e:car} that
+\begin{align}
+ \omega(N_m)^2-\omega(N_m)
+ &\leq\omega(N_m^2-N_m)\notag\\
+ &=\sum_{i,j=1}^m\omega(a(e_i)^*a(e_j)^*a(e_j)a(e_i))=0 .
+\end{align}
+On the other hand, by \eqref{e:limtwo}, the monotone convergence
+theorem, and Parseval's identity on $D$,
+\begin{align}
+ 1\geq\lim_{m\to\infty}\omega(N_m)
+ &=\int\sum_{j\geq1}|\widehat e_j(p)|^2\dd\lambda(p)
+ =\int\|e^{\ii p\cdot x}\|_{L^2_x(D)}^2\dd\lambda(p)=|D|\rho .
+\end{align}
+This is impossible for $|D|>1/\rho$.
+This proves \eqref{eq:limtail}. The divergence of the exponential
+moments follows from $e^{aM}\nu(\{|p|>M\})\leq\int e^{a|p|}\dd\nu(p)$.
+
+Finally, if \eqref{e:cut} were false, then along a subsequence the
+truncated integrals would be bounded by some $C<\infty$. By
+tightness and \eqref{e:dens}, we may further suppose that
+$\nu_L\rightharpoonup\nu$. For $0\leq\varphi\in C_c(\R^\d)$ with
+$\varphi\leq1$, we have
+\begin{equation}
+ \int\varphi(p)e^{a|p|}\dd\nu(p)
+ =\lim_{L\to\infty}\int_{|p|\leq M_L}\varphi(p)e^{a|p|}\dd\nu_L(p)
+ \leq C,
+\end{equation}
+since $\supp\varphi\subset\{|p|\leq M_L\}$ for $L$ sufficiently
+large. Letting $\varphi$ increase to one, we deduce that
+$\int e^{a|p|}\dd\nu(p)\leq C$, a contradiction.
+This completes the proof of \cref{t:large}.\hfill$\square$
+
+\begin{remark}\label{r:static}
+In \cref{s:exclude}, we used time averaging only through
+\eqref{eq:weak} and the domination in \eqref{e:dom} for each of
+the three states. Consider now states at a single time with tight
+momentum measures satisfying \eqref{e:dens}. If after spatial
+averaging every limit state satisfies $K_\omega+B_\omega+J_\omega=0$
+for all products of test functions, we may repeat the proof with
+$\ell=0$ and $\lambda=\nu$. We will use this observation in \cref{s:scaled}.
+\end{remark}
+\section{Gibbs states in the thermodynamic limit}\label{s:end}
+
+We verify the hypotheses of \cref{t:large} for homogeneous canonical
+and grand-canonical Gibbs states. For local Gibbs states, we first
+prove stability of the interaction weighted by the inverse temperature.
+The argument at time zero requires an additional step, since these
+states need not be stationary for $H$.
+
+\subsection{Homogeneous Gibbs states}\label{s:hom}
+We assume that $W$ is \emph{stable}, i.e.\ there exists $B\geq0$
+such that
+\begin{equation}\label{e:stable}
+ \sum_{1\leq i<j\leq n}W(x_i-x_j)\geq-Bn
+ \qquad\forall n\geq2,\quad x_1,\ldots,x_n\in\R^\d.
+\end{equation}
+For the decomposition of \cite[(2.18)]{NY}, \eqref{e:stable} holds
+with $B=W_1(0)/2$. Indeed, we may drop $W_0\geq0$ and subtract the
+diagonal terms in $\sum_{i,j}W_1(x_i-x_j)\geq0$.
+
+To prove the same bound for $W_L$, we repeat the configuration in
+$m^\d$ adjacent cubes of side length $L$. Since $L>2R$, the sum of
+the interactions of each particle in an interior cube agrees with
+the periodic sum, and no particle interacts with its own translates.
+Denoting the energy in $\R^\d$ by $E_m$, we have
+\begin{equation}\label{e:replicate}
+ -Bn\leq m^{-\d}E_m=\sum_{i<j}W_L(x_i-x_j)+O_{L,n,W}(m^{-1}),
+\end{equation}
+since only $O_\d(m^{\d-1})$ boundary cubes contribute to the error.
+Letting $m\to\infty$, we conclude that $\sum_{i<j}W_L(x_i-x_j)\geq-Bn$.
+
+\Needspace*{3\baselineskip}
+\begin{cor}\label{c:gibbs}
+Assume \eqref{e:W} and \eqref{e:stable}. Fix $\beta>0$, $\mu\in\R$,
+and $\alpha\in\R^\d$. Let $\Gamma_L$ be the Gibbs state proportional
+to $e^{-\beta K}$, where
+\begin{equation}
+ K\coloneqq H-\alpha\cdot P_{\tot}-\mu\Num
+\end{equation}
+and $P_{\tot}$ denotes the total momentum. In the canonical ensemble,
+we assume that $n/L^\d\to\rho_*\in(0,\infty)$, and in the grand-canonical
+ensemble, we keep the above parameters fixed. In either case, every
+subsequential weak limit of the momentum measures per unit volume
+satisfies \eqref{eq:limtail}. Moreover, for every $a>0$ and every
+$M_L\to\infty$,
+\begin{equation}
+ \frac1{L^\d}\sum_{\substack{p\in\Lambda_L^*\\ |p|\leq M_L}}
+           e^{a|p|}N_p(\Gamma_L)\xrightarrow[L\to\infty]{}+\infty.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Throughout the proof, we let $V=L^\d$, $T=\bigoplus_n T_n$, and
+$Z=\Tr e^{-\beta K}$ in the ensemble under consideration. All constants
+are uniform for $L$ sufficiently large. Since $H$ commutes with
+translations and preserves particle number, both states are stationary.
+Hence, in order to apply \cref{t:large}, it suffices to prove that
+\begin{equation}\label{e:aim}
+ cV\leq\av{\Num}\leq CV,\qquad \av{T}\leq CV,
+\end{equation}
+where $c>0$. Indeed, $\int |p|^2\dd\nu_L(p)=2\av{T}/V$.
+
+\emph{Upper bounds on the partition function.}
+Using $|p|^2/2-\alpha\cdot p=|p|^2/4+|p-2\alpha|^2/4-|\alpha|^2$
+and stability, we find
+\begin{equation}\label{e:Klow}
+ K\geq\frac12 T-C\Num.
+\end{equation}
+Recall that in the ideal grand-canonical gas each mode is
+either empty or occupied by one particle. Consequently, for $s>0$ and
+$b\in\R$,
+\begin{align}
+ \log\Tr_{\F_L} e^{-sT+b\Num}
+ &=\sum_{p\in\Lambda_L^*}\log(1+e^{b-s|p|^2/2})\notag\\
+ &\leq e^b\pa*{1+2\sum_{k\geq1}e^{-2\pi^2s k^2/L^2}}^\d
+ \leq C_s e^b V, \label{e:ideal}
+\end{align}
+where we compared the sum with the Gaussian integral and used
+$L\geq1$. Applying the min--max principle on each particle-number
+sector, we deduce from \eqref{e:Klow}--\eqref{e:ideal} that
+$Z<\infty$ for every $\beta>0$. Since $n\leq e^n$, we may increase
+$b$ by one in \eqref{e:ideal} to obtain $\av{\Num}<\infty$.
+Next, using that
+\begin{equation*}
+ |x|e^{-\beta x}\leq C_\beta\pa*{e^{-\beta x/2}+e^{-2\beta x}},
+\end{equation*}
+we find that $\av{|K|}<\infty$. It now follows from \eqref{e:Klow}
+that $\av T\leq 2\av{|K|}+2C\av{\Num}<\infty$.
+
+\emph{Lower bounds on the partition function.}
+In the canonical case, it suffices to show that $\log Z\geq-CV$.
+Since $n/V\to\rho_*$, we may choose a ball independent of $L$
+containing at least $n$ lattice momenta for all $L$ sufficiently
+large. Let $\Psi$ be the normalized Slater determinant formed from
+$n$ distinct plane waves with momenta in this ball, and let $\pi$
+denote the integral kernel of the orthogonal projection onto their
+span. Expanding the determinant in the first two coordinates, we obtain
+\begin{align}
+ \gamma_{2,n}(x,y;x,y)
+ &=\sum_{i<j}|e_{p_i}(x)e_{p_j}(y)-e_{p_j}(x)e_{p_i}(y)|^2\notag\\
+ &=\pi(x,x)\pi(y,y)-|\pi(x,y)|^2
+ =\pa*{\frac nV}^2-|\pi(x,y)|^2 .
+\end{align}
+It follows that
+\begin{align}
+ |\la\Psi,V_n\Psi\ra|
+ &\leq\frac12\int_{\Lambda_L^2}|W_L(x-y)|\gamma_{2,n}(x,y;x,y)\dd x\dd y
+ \leq\frac{n^2}{2V}\|W\|_{L^1}.
+\end{align}
+The remaining terms in the expectation of $K$ are $O(n)$. Hence, by
+Jensen's inequality, $\log Z\geq-\beta\la\Psi,K\Psi\ra\geq-CV$.
+
+In the grand-canonical case, we need a strictly positive lower
+bound for $V^{-1}\log Z$. We choose $m\geq c_0V$ translates of a
+fixed real-valued, smooth, $L^2$-normalized function of compact
+support on a grid so that the supports are separated by more than
+$R$, including across the boundary of the cube. For each subset $S$
+of these translates, let $\Psi_S$ be the corresponding normalized
+Slater determinant, with $\Psi_\varnothing$ the vacuum. The $\Psi_S$
+are orthonormal and have zero interaction energy. Since the functions
+are real-valued, the expectation of the momentum vanishes. Hence,
+$\la\Psi_S,K\Psi_S\ra=k|S|$ for a fixed $k\in\R$. Applying Jensen's
+inequality to each $\Psi_S$, we obtain
+\begin{equation}\label{e:packets}
+ Z\geq\sum_S\la\Psi_S,e^{-\beta K}\Psi_S\ra
+ \geq\sum_S e^{-\beta k|S|}=(1+e^{-\beta k})^m\geq e^{cV},
+ \qquad c>0 .
+\end{equation}
+
+\emph{Conclusion of the proof.}
+Let $S=-\Tr(\Gamma_L\log\Gamma_L)$. We compare $\Gamma_L$, extended
+by zero in the canonical case, with the ideal grand-canonical state.
+More precisely, let $D=-sT+b\Num$ and let
+$\Gamma_L=\sum_j r_j|u_j\ra\la u_j|$ be a spectral decomposition
+over the positive eigenvalues. Applying Jensen's inequality twice, we find
+\begin{align}
+ \log\Tr_{\F_L} e^D
+ &\geq\log\sum_j e^{\la u_j,Du_j\ra}
+ \geq\sum_j r_j\log\frac{e^{\la u_j,Du_j\ra}}{r_j}
+ =\av D+S. \label{e:entropy}
+\end{align}
+Using \eqref{e:ideal} with $s=\beta/4$, followed by \eqref{e:Klow},
+we arrive at
+\begin{align}
+ \log Z&=S-\beta\av K
+ \leq\frac\beta4\av T-b\av{\Num}+C_\beta e^b V-\beta\av K\notag\\
+ &\leq-\frac\beta4\av T+(\beta C-b)\av{\Num}+C_\beta e^b V .
+ \label{e:bounds}
+\end{align}
+The upper bounds in \eqref{e:aim} follow by taking $b=\beta C+1$
+and using $\log Z\geq-C'V$. In the grand-canonical case, we now
+choose $b<0$ such that $C_\beta e^b\leq c/2$, where $c$ is as in
+\eqref{e:packets}. It follows from \eqref{e:packets} and
+\eqref{e:bounds} that $(\beta C-b)\av{\Num}\geq cV/2$, as desired.
+\end{proof}
+
+For general initial data, to apply \cref{t:large} under
+\eqref{e:stable}, it suffices to assume $cV\leq\av{\Num}_0\leq CV$
+and $\av H_0\leq CV$. Indeed, by conservation of energy and particle number,
+\begin{equation}\label{e:conserved}
+ \av T_t\leq\av H_t+B\av{\Num}_t=\av H_0+B\av{\Num}_0.
+\end{equation}
+Thus, for the time averages, we need no estimates on higher moments.
+
+\subsection{Local Gibbs states at the initial time}\label{s:scaled}
+We consider the grand-canonical state \eqref{e:G} with multipliers
+\begin{equation}\label{e:fields}
+ (\zeta,\xi,\beta)(x)=(\zeta_0,\xi_0,\beta_0)(x/L),
+ \qquad \beta_0\geq \beta_*>0\quad\text{a.e.},
+\end{equation}
+where $\zeta_0,\xi_0,\beta_0$ are fixed bounded measurable functions on
+$\T^\d=\R^\d/\Z^\d$, with $\xi_0$ vector-valued. In addition to
+\eqref{e:W}, assume the decomposition of \cite[(2.18)]{NY}
+\begin{equation}\label{e:decomp}
+ W=W_0+W_1,\qquad W_0\geq0,\qquad W_0(0)>0,\qquad
+ W_1\ \text{positive definite}.
+\end{equation}
+Here, positive definiteness means that the matrices
+$(W_1(x_i-x_j))_{i,j=1}^n$ are positive semidefinite for all
+$n$ and all configurations. We continue to write $V=L^\d$ and
+$T=\bigoplus_n T_n$.
+
+If $W$ changes sign, we cannot deduce stability of $U_\beta$ by
+multiplying \eqref{e:stable} by $\beta_*$. We will instead use the
+variation of $\sqrt\beta$ over the range of the interaction. Let
+\begin{equation}\label{e:variation}
+ \epsilon_L\coloneqq\esssup_{\dist(x,y)\leq R}
+          |\sqrt{\beta(x)}-\sqrt{\beta(y)}|.
+\end{equation}
+If $\beta_0$ is continuous, then $\epsilon_L\to0$ by uniform
+continuity, without any smallness assumption on
+$\max\beta_0/\min\beta_0-1$.
+
+\Needspace*{3\baselineskip}
+\begin{prop}\label{weak}
+Assume \eqref{e:W}, \eqref{e:fields}, and \eqref{e:decomp}. There
+exists $\epsilon_*>0$, depending only on $W$, its decomposition,
+$R$, $\d$, and $\beta_*$, such that if $\limsup_{L\to\infty}\epsilon_L<\epsilon_*$,
+then for all sufficiently large $L$, the grand-canonical local Gibbs
+state is well defined. For the evolution under $H$ with this initial
+datum, there are constants $C,c>0$ independent of $L$ such that
+\begin{equation}\label{e:locbounds}
+ c\leq\frac1V\av{\Num}_0\leq C,\qquad
+ \sup_{t\in\R}\frac1V\av T_t\leq C.
+\end{equation}
+For both the initial momentum measures per unit volume and the
+averages \eqref{e:nu}, every subsequential weak limit satisfies
+\eqref{eq:limtail}, and the truncated moments satisfy \eqref{e:cut}.
+If $W\geq0$, the conclusions hold without the restriction on $\epsilon_L$.
+\end{prop}
+
+We first prove \eqref{e:locbounds}, from which the assertions for
+the time averages follow by \cref{t:large}. At time zero, the state
+is stationary for $K^\loc\coloneqq\bigoplus_n K_n$, but need not be
+stationary for $H$. For $A$ as in \eqref{e:tests}, we will show that
+the spatial average of the expectation of $[A,H]$ tends to zero as
+$L\to\infty$. Since we assume no regularity of the momentum and
+particle-number multipliers, we work with the quadratic forms.
+
+\subsubsection{Control of the number of close pairs}
+Since $|W_1(x)|\leq W_1(0)$, we have
+$W_0(x)\geq W(x)-W_1(0)$. The right-hand side is continuous and
+strictly positive at zero. Hence, there exist $a>0$ and an even
+continuous cutoff $0\leq\theta\leq1$ supported in $B_R$, equal to
+one near zero, such that $W-a\theta\geq W_1$. For any $s_i\geq0$,
+\begin{equation}
+ \sum_{i,j}s_i s_j(W-a\theta)(x_i-x_j)
+ \geq\sum_{i,j}s_i s_j W_1(x_i-x_j)\geq0 .
+\end{equation}
+Repeating the argument of \eqref{e:replicate} for $W-a\theta$,
+with the weights $s_i$ and the diagonal terms included, we deduce that
+$\sum_{i,j}s_i s_j(W_L-a\theta_L)(x_i-x_j)\geq0$. In particular,
+we need not periodize $W_1$ separately.
+
+Let $\beta_i=\beta(x_i)$, $\Theta=\sum_{i<j}\theta_L(x_i-x_j)$,
+and $\mathcal{P}_R=\sum_{i<j}\id_{\dist(x_i,x_j)\leq R}$. Taking
+$s_i=\sqrt{\beta_i}$ and subtracting the diagonal terms, we find
+for a.e.\ configuration
+\begin{align}
+ \sum_{i<j}U_\beta(x_i,x_j)
+ &=\sum_{i<j}\sqrt{\beta_i\beta_j}\,W_L(x_i-x_j)
+   +\frac12\sum_{i<j}(\sqrt{\beta_i}-\sqrt{\beta_j})^2W_L(x_i-x_j)
+       \notag\\
+ &\geq a\beta_*\Theta-\frac{W(0)-a}{2}\sum_i\beta_i
+        -\frac12\|W\|_\infty\epsilon_L^2\mathcal{P}_R. \label{e:repulsion}
+\end{align}
+To estimate $\mathcal{P}_R$, we partition the torus into cubes
+with side lengths bounded above and below independently of $L$
+and sufficiently small that $\theta_L(x-y)=1$ for $x,y$ in the
+same cube. We denote by $n_Q$ the number of particles in $Q$ and
+write $Q\sim Q'$ if $\dist(Q,Q')\leq R$, allowing $Q=Q'$. Since
+each cube has at most $C_0$ neighbors, we have
+\begin{align}
+ \mathcal{P}_R&\leq\frac12\sum_Q\sum_{Q'\sim Q}n_Qn_{Q'}
+ \leq\frac14\sum_Q\sum_{Q'\sim Q}(n_Q^2+n_{Q'}^2)\notag\\
+ &\leq\frac{C_0}2\sum_Q n_Q^2
+ =\frac{C_0}2\pa*{n+2\sum_Q\binom{n_Q}2}
+ \leq\frac{C_0}2(n+2\Theta). \label{e:paircount}
+\end{align}
+Taking $C_0\|W\|_\infty\epsilon_*^2\leq a\beta_*$, we see that the
+coefficient of $\Theta$ in the resulting lower bound is at least
+$a\beta_*/2$ for $L$ sufficiently large. If $W\geq0$, we may use
+$U_\beta\geq\beta_*W_L\geq\beta_*a'\theta_L$ a.e.\ for some $a'>0$,
+shrinking the support of $\theta$ if necessary. Combining either
+estimate with the one-body bound of \cref{s:forms}, we obtain
+\begin{equation}\label{e:coerc}
+ K^\loc\geq c_1T+c_2\Theta-C\Num,\qquad c_1,c_2>0,
+\end{equation}
+where we use the same notation for the direct sum of the pair
+counts over all sectors.
+
+By \eqref{e:ideal}, \eqref{e:coerc}, and the min--max principle,
+$\Tr e^{-tK^\loc}<\infty$ for every $t>0$. As in the proof of
+\cref{c:gibbs}, we deduce that the expectations of $\Num$, $|K^\loc|$,
+$T$, and $\Theta$ are finite. Let $Z=\Tr e^{-K^\loc}$. Since the
+multipliers are bounded and the supports separated, we have
+$\la\Psi_S,K^\loc\Psi_S\ra\leq C|S|$ in the sense of forms for the
+orthonormal family in \eqref{e:packets}. Thus, $\log Z\geq cV$ for
+some $c>0$. Applying \eqref{e:entropy} with $D=-c_1 T/2+s\Num$
+and using \eqref{e:coerc}, we find
+\begin{align}
+ cV\leq\log Z
+ &\leq\frac{c_1}2\av T_0-s\av{\Num}_0+C'e^s V-\av{K^\loc}_0\notag\\
+ &\leq-\frac{c_1}2\av T_0-c_2\av\Theta_0+(C-s)\av{\Num}_0+C'e^s V .
+\end{align}
+Choosing first $s>C+1$ for the upper bounds and then $s$ such that
+$C'e^s<c/2$ for the lower bound, we deduce from \eqref{e:paircount} that
+\begin{equation}
+ c'V\leq\av{\Num}_0,\qquad \av{T+\mathcal{P}_R+\Num}_0\leq C''V .
+\end{equation}
+In particular, $\av H_0\leq\av{T+\|W\|_\infty \mathcal{P}_R}_0\leq C V$.
+Hence, \eqref{e:locbounds} follows from \eqref{e:conserved}.
+
+\subsubsection{Freezing the multipliers}
+We now translate all four test functions in \eqref{e:tests} by
+the \emph{same} $y$ and denote the resulting observable by $A_y$.
+We write $\av{\cdot}_{0,\leq m}$ for the expectation in the initial
+state restricted to $\Num\leq m$, without normalization. Since contraction
+and insertion of smooth factors preserve $H^1$, so do $A_y$ and
+$A_y^*$. Thus, if $K_n\Phi=E\Phi$ with $\|\Phi\|_2=1$ and
+$\mathfrak k_n$ denotes the form of $K_n$, then
+\begin{equation}
+ \mathfrak k_n(A_y^*\Phi,\Phi)-\mathfrak k_n(\Phi,A_y\Phi)
+ =E\pa*{\la A_y^*\Phi,\Phi\ra-\la\Phi,A_y\Phi\ra}=0 .
+\end{equation}
+Summing with the Gibbs weights, we conclude that $\av{[A_y,K^\loc]}_{0,\leq m}=0$
+in the sense of forms. If we replace the multipliers by their
+values at $y$, the generator becomes
+$\beta(y)H-\xi(y)\cdot P_{\tot}-\zeta(y)\Num$. Since $[A_y,\Num]=0$
+and $A_y=e^{-\ii y\cdot P_{\tot}}A e^{\ii y\cdot P_{\tot}}$, we have
+$\nabla_y A_y=\ii[A_y,P_{\tot}]$. Hence, for a.e.\ $y$,
+\begin{equation}\label{freeze}
+ 0=\av{[A_y,H]}_{0,\leq m}
+   +\ii\frac{\xi(y)}{\beta(y)}\cdot\nabla_y\av{A_y}_{0,\leq m}+r_m(y),
+\end{equation}
+where
+\begin{equation}
+ r_m(y)\coloneqq\frac1{\beta(y)}
+ \av{[A_y,K^\loc-\beta(y)H+\xi(y)\cdot P_{\tot}+\zeta(y)\Num]}_{0,\leq m}.
+\end{equation}
+We claim that
+\begin{equation}\label{e:rgoal}
+ \sup_m\frac1V\int_{\Lambda_L}|r_m(y)|\dd y=o_{L\to\infty}(1).
+\end{equation}
+
+We fix $D$ such that $B_D(0)$ contains the $R$-neighborhoods of
+the supports of the four test functions. Let
+$\lambda_0=(\zeta_0,\xi_0,\beta_0)$, $\lambda(x)=\lambda_0(x/L)$,
+and $d_y^2=\int_{B_D(y)}|\lambda(x)-\lambda(y)|^2\dd x$.
+By a change of variables and continuity of translations in $L^2$,
+\begin{align}
+ \frac1V\int_{\Lambda_L}d_y^2\dd y
+ &=\int_{B_D(0)}\int_{\T^\d}|\lambda_0(X+z/L)-\lambda_0(X)|^2\dd X\dd z
+ \xrightarrow[L\to\infty]{}0. \label{e:translation}
+\end{align}
+Indeed, for each fixed $z$, the integral in $X$ tends to zero and
+is bounded by $4\|\lambda_0\|_2^2$, so that we may apply the
+dominated convergence theorem.
+
+Let $\Omega_m$ be the direct sum of the eigenvectors in the sectors
+$j\leq m$, each multiplied by the square root of its Gibbs weight.
+We denote by $\Psi_m(x)$ the vector obtained by replacing each
+$j$-particle eigenfunction $\psi$ by $\sqrt j\,\psi(x,\cdot)$,
+with the convention that the vacuum component is zero. Setting
+$\rho_m(x)=\|\Psi_m(x)\|^2$ and $\tau_m(x)=\|\nabla\Psi_m(x)\|^2$,
+we have
+\begin{equation}\label{e:slices}
+ \int_{\Lambda_L}(\rho_m+\tau_m)=\av{\Num+2T}_{0,\leq m}\leq CV .
+\end{equation}
+
+\emph{The one-body terms.}
+By \eqref{e:contraction}, the terms acting on the remaining variables
+cancel. We compute the contribution of the variable $x_1$. Let
+$f=f_{1,y}$ and $\delta_y\beta(x)=\beta(x)-\beta(y)$, and similarly
+for $\xi,\zeta$. By \eqref{e:form}, before dividing by $\beta(y)$,
+we obtain the scalar product of $a(g_{2,y})a(g_{1,y})\Omega_m$ with
+\begin{align}
+ a(f_{2,y})\int_{\Lambda_L}\bigg(&
+   \frac{\delta_y\beta}2\nabla\bar f\cdot\nabla\Psi_m
+   -\frac{\delta_y\xi}2\cdot
+       \big(\bar f P\Psi_m+\ol{Pf}\,\Psi_m\big)
+   -\delta_y\zeta\,\bar f\Psi_m\bigg)\dd x .
+\end{align}
+Indeed, the product of the factor $\sqrt j$ in $\Psi_m$ and the
+factor $\sqrt{j-1}$ from $a(f_{2,y})$ is the coefficient in
+\eqref{e:contraction} on the $j$-particle sector. Observe that
+we have not differentiated any multiplier. We treat the other
+three variables by permuting the indices or taking adjoints.
+Using \eqref{e:car}, the uniform $C^1$ bounds on the translated
+test functions, and the Cauchy--Schwarz inequality first in $x$
+and then in $y$, we bound the average of the absolute values of
+the errors by
+\begin{align}
+ &\frac CV\int_{\Lambda_L}d_y
+       \pa*{\int_{B_D(y)}(\rho_m+\tau_m)}^{1/2}\dd y\notag\\
+ &\qquad\leq C\pa*{\frac1V\int d_y^2\dd y}^{1/2}
+       \pa*{\frac{|B_D|}V\int(\rho_m+\tau_m)}^{1/2}=o(1),
+\end{align}
+uniformly in $m$, by \eqref{e:translation}--\eqref{e:slices}.
+
+\emph{The two-body terms.}
+Using the slices before averaging over translations, we apply
+\eqref{e:zterm} and \eqref{e:xterm} with the potential replaced by
+\begin{equation}
+ U_\beta(x,z)-\beta(y)W_L(x-z)
+ =\frac12\big(\beta(x)-\beta(y)+\beta(z)-\beta(y)\big)W_L(x-z).
+\end{equation}
+The product of $\beta(x)-\beta(y)$ and a translated test function
+has $L^2$ norm at most $Cd_y$, whereas $\beta(z)-\beta(y)$ is
+independent of $x$. The vector $\Psi_m(z)$ occurs twice in
+\eqref{e:zterm} and once in \eqref{e:xterm}. Using \eqref{e:car} and
+$\|\Psi_m(z)\|=\sqrt{\rho_m(z)}\leq1+\rho_m(z)$, we bound the
+average of the absolute value of the error by
+\begin{align}
+ &\frac CV\int_{\Lambda_L}\int_{B_D(y)}
+     \big(d_y+|\beta(z)-\beta(y)|\big)(1+\rho_m(z))\dd z\dd y\notag\\
+ &\qquad=\frac CV\int_{\Lambda_L}h_L(z)(1+\rho_m(z))\dd z,
+ \quad
+ h_L(z)\coloneqq\int_{B_D(z)}\big(d_y+|\beta(z)-\beta(y)|\big)\dd y .
+ \label{e:h}
+\end{align}
+By boundedness of the multipliers, $0\leq h_L\leq C$. Moreover, by
+the Cauchy--Schwarz inequality and \eqref{e:translation},
+\begin{equation}
+ \bar h_L\coloneqq\frac1V\int h_L
+ \leq(|B_D|+|B_D|^{1/2})\pa*{\frac1V\int d_y^2\dd y}^{1/2}=o(1).
+\end{equation}
+It remains to rule out concentration of $\rho_m$ where $h_L$ is large.
+
+Let $\gamma_m$ denote the one-particle density matrix of the
+subnormalized state. By \eqref{e:car}, $0\leq\gamma_m\leq1$.
+For $M\geq1$, let $P_M$ be the one-particle Fourier projection onto
+$|p|\leq M$ and set $Q_M=1-P_M$. Writing each orbital $u$ as
+$P_Mu+Q_Mu$ and using $|u|^2\leq2|P_Mu|^2+2|Q_Mu|^2$, we find
+\begin{align}
+ \frac1V\int h_L\rho_m
+ &=\frac1V\Tr(\sqrt{h_L}\gamma_m\sqrt{h_L})\notag\\
+ &\leq\frac2V\Tr(\sqrt{h_L}P_M\gamma_m P_M\sqrt{h_L})
+       +\frac{2\|h_L\|_\infty}V\Tr(Q_M\gamma_m Q_M)\notag\\
+ &\leq\frac2V\int h_L(z)P_M(z,z)\dd z+
+           \frac{4\|h_L\|_\infty}{VM^2}\av T_{0,\leq m}
+ \leq C\pa*{M^\d\bar h_L+\frac1{M^2}}, \label{e:density}
+\end{align}
+where we have used $P_M(z,z)=V^{-1}\#\{p\in\Lambda_L^*:|p|\leq M\}
+\leq CM^\d$ and
+\begin{equation}
+ \Tr(Q_M\gamma_m Q_M)
+ \leq M^{-2}\Tr((-\Delta)\gamma_m)
+ =\frac{2}{M^2}\av T_{0,\leq m}
+ \leq\frac{2}{M^2}\av T_0\leq\frac{CV}{M^2}.
+\end{equation}
+If $0<\bar h_L\leq1$, we take $M=\bar h_L^{-1/(\d+2)}$ in
+\eqref{e:density}. It follows that $V^{-1}\int h_L\rho_m\leq
+C\bar h_L^{2/(\d+2)}=o(1)$ uniformly in $m$. If $\bar h_L=0$,
+the integral vanishes. Together with \eqref{e:h} and the one-body
+estimates, this proves \eqref{e:rgoal}.
+
+\subsubsection{Conclusion of the proof of \texorpdfstring{\cref{weak}}{Proposition 6.2}}
+Since $\xi/\beta$ is only bounded and measurable, we cannot integrate
+by parts directly in the middle term of \eqref{freeze}. Differentiating
+the four translated test functions and using \eqref{e:car}, we see that
+$\sup_y(\|A_y\|+\|\nabla_y A_y\|)\leq C$ independently of $L$.
+Thus, for any smooth vector field $u$ on $\T^\d$, adding and
+subtracting $u(y/L)$ and integrating by parts, we find
+\begin{align}
+ \left|\frac1V\int_{\Lambda_L}
+       \frac{\xi(y)}{\beta(y)}\cdot\nabla_y\av{A_y}_{0,\leq m}\dd y\right|
+ &\leq C\norm{\xi_0/\beta_0-u}_{L^1(\T^\d)}
+   +\left|\frac1{LV}\int_{\Lambda_L}(\Div u)(y/L)\av{A_y}_{0,\leq m}\dd y\right|
+   \notag\\
+ &\leq C\norm{\xi_0/\beta_0-u}_{L^1(\T^\d)}
+     +\frac CL\|\Div u\|_{L^1(\T^\d)}. \label{e:drift}
+\end{align}
+We now average \eqref{freeze} in $y$. In the expectation of
+$[A_y,H]$, we first let $m\to\infty$ at fixed $L$, as in
+\cref{s:hier}, using the spatially averaged state. We then let
+$L\to\infty$ along any subsequence defining a limit state $\omega$
+as in \cref{s:compact}. By \eqref{e:rgoal} and \eqref{e:drift},
+\begin{equation}
+ |K_\omega+B_\omega+J_\omega|\leq C\|\xi_0/\beta_0-u\|_{L^1(\T^\d)}.
+\end{equation}
+Approximating $\xi_0/\beta_0$ in $L^1$ by smooth vector fields, we
+conclude that $K_\omega+B_\omega+J_\omega=0$. The assertions at
+time zero now follow from \cref{r:static}. This completes the
+proof of \cref{weak}.\hfill$\square$
+
+\emph{Discontinuous inverse temperature.}
+If $\d\geq2$ and $W$ takes a negative value, the grand-canonical
+partition function can be infinite even under \eqref{e:fields}.
+To see that \eqref{e:decomp} allows such potentials, let $W_1=g*g$
+for a nonzero real radial $g\in C_c^\infty(B_{R/2}(0))$ of integral
+zero. Since $g$ is even, $W_1(x-y)=\la g(x-\cdot),g(y-\cdot)\ra$,
+so that $W_1$ is positive definite. Moreover, $W_1(0)>0$ and
+$\int W_1=0$, so $W_1$ takes negative values. If we add a
+nonnegative smooth radial $W_0$ positive at zero and supported
+sufficiently close to zero, $W$ still takes negative values.
+
+By continuity and evenness, we may choose $z$ with $W(z)<0$ and
+$z_j>0$ for some $j$. We adapt the trial function argument of Fisher
+and Ruelle \cite[Theorem~III and the ensuing remarks]{FR}.
+Let $Q_\pm$ be cubes centered at $\pm z/2$ of side length $s$
+sufficiently small that $Q_\pm\subset B_{R/2}(0)\cap\{\pm x_j>0\}$
+and $W_L(x-y)\leq-\kappa<0$ for $x\in Q_+$, $y\in Q_-$.
+On the centered unit cube, we set $\xi_0=\zeta_0=0$ and take
+$\beta_0$ equal to $1$ on $\{x_j<0\}$ and $q^2$ elsewhere, where
+$q\geq2$ is an integer to be chosen.
+
+For each integer $m\geq1$, we form the normalized Slater determinant
+$\Psi$ of $qm$ orthonormal Dirichlet eigenfunctions in $Q_-$ and
+$m$ in $Q_+$, extended by zero. For $k$ particles in either cube,
+we may choose distinct sine modes with indices at most
+$\lceil k^{1/\d}\rceil$ in each coordinate. Since $\d\geq2$, their
+total kinetic energy is at most
+$\frac{\d\pi^2}{2s^2}k\lceil k^{1/\d}\rceil^2\leq C_s k^2$.
+Wherever $\Psi\neq0$, the two cubes contain exactly $qm$ and $m$
+particles, respectively. Thus, for $n=(q+1)m$, we have in the sense
+of forms
+\begin{align*}
+ \la\Psi,K_n\Psi\ra
+ &\leq 2C_s q^2m^2+\|W\|_\infty
+ \pa*{\binom{qm}2+q^2\binom m2}-\frac{\kappa}2(1+q^2)qm^2\\
+ &\leq q^2m^2\pa*{2C_s+\|W\|_\infty-\frac{\kappa q}2}.
+\end{align*}
+We now fix $q$ such that $2C_s+\|W\|_\infty-\kappa q/2\leq-1$.
+By the variational principle, $\Tr_n e^{-K_n}\geq e^{q^2m^2}$
+for every $m\geq1$. Thus, the grand-canonical partition function
+in \eqref{e:G} is infinite for every $L>2R$.
+
+\begin{samepage}
+\begin{remark}\label{r:inverse}
+We give a sufficient condition on the conserved densities of
+\cite{NY} for the multipliers in \cref{weak} to be continuous.
+Suppose that the map
+\begin{equation}
+ \lambda\mapsto(\p_0\psi,\p_1\psi,\p_2\psi,\p_3\psi,-\p_4\psi)(\lambda)
+\end{equation}
+\nopagebreak[4]
+is continuous and injective on an open subset of
+$\{\lambda\in\R^5:\lambda^4>0\}$, and that the continuous profile of
+conserved densities takes values in its image. Here,
+$\psi(\lambda)=\lim_{L\to\infty}L^{-3}\log Z_L(\lambda)$, where
+$Z_L$ is the homogeneous partition function of
+\cite[(2.8)--(2.10)]{NY}. In the rest frame, we have
+$\psi=\beta P$, with $P$ as in \eqref{e:euler}, by \cite[(10.1)]{NY}.
+
+The derivatives above are ordinary partial derivatives. Indeed,
+holding $\lambda^0,\ldots,\lambda^3$ fixed, we have
+\begin{equation}
+ Z_L=\Tr\exp\pa*{\lambda^0\Num+\sum_{j=1}^3\lambda^j P_{\tot,j}
+                  -\lambda^4 H},\qquad
+ -\p_4\pa*{\frac{\log Z_L}{L^3}}=\frac{\av H}{L^3},
+\end{equation}
+which explains the minus sign in the energy component.
+By invariance of domain, the inverse map is continuous. Since
+the macroscopic torus is compact, the resulting multipliers are
+bounded, $\min\lambda^4>0$, and $\epsilon_L\to0$. Here, we assume
+injectivity independently of uniqueness of the Gibbs state.
+We make no assumption on this inverse map in \cref{c:NY}.
+\end{remark}
+\end{samepage}
+
+\subsection{Taking the thermodynamic limit first}
+We now take the limits in the order used in the entropy estimate
+of \cite{NY}.
+
+\begin{cor}\label{c:iterated}
+Let $\mu_L$ be the initial momentum measure per unit volume of
+\cref{weak} or a measure \eqref{e:nu} satisfying the assumptions of
+\cref{t:large}. For $w(r)=e^{ar}$ or $w(r)=e^{cr^2}$, $a,c>0$,
+\begin{equation}\label{e:iterated}
+ \lim_{K\to\infty}\liminf_{L\to\infty}
+       \int_{|p|\leq K}w(|p|)\dd\mu_L(p)=+\infty.
+\end{equation}
+In particular, under the assumptions of \cref{weak},
+\eqref{e:introweak} cannot hold for every fixed $K>0$ with $c>0$
+and $C<\infty$ \emph{both independent of $K$}.
+\end{cor}
+
+\begin{proof}
+The inner limit inferior in \eqref{e:iterated} is nondecreasing in
+$K$. If it were bounded by $C$, we could choose $L_j\uparrow\infty$
+such that $\int_{|p|\leq j}w(|p|)\dd\mu_{L_j}(p)\leq C+1$.
+This contradicts \eqref{e:cut} with $M_{L_j}=j$, in view of
+\eqref{e:compare} in the Gaussian case. Under the assumptions of
+\cref{weak}, \eqref{e:introweak} therefore fails already at $t=0$.
+\end{proof}
+\section{The free gas and the role of the momentum cutoff}\label{s:scope}
+
+For the homogeneous grand-canonical free gas, the occupation numbers
+are independent, with expectations
+\begin{equation}
+ N_p=\frac1{1+\exp(\beta(|p|^2/2-\alpha\cdot p-\mu))}.
+\end{equation}
+Completing the square, we find that for $0<c<\beta/2$,
+$e^{c|p|^2}N_p\leq C e^{-(\beta/2-c)|p|^2/2}$. Summing as in
+\eqref{e:ideal}, we deduce the Gaussian bound uniformly in $L\geq1$.
+For nonconstant multipliers, even for the free gas, we will see
+that the two limits need not commute.
+
+\subsection{The free gas with nonconstant multipliers}
+\begin{prop}\label{p:free}
+Let $W=0$ and take as initial datum the grand-canonical local Gibbs
+state with multipliers as in \eqref{e:fields}. Set
+\begin{equation}
+ k(X,p)\coloneqq\frac{\beta_0(X)}2|p|^2-\xi_0(X)\cdot p-\zeta_0(X).
+\end{equation}
+\begin{enumerate}[(i)]
+\item For every fixed $K,c>0$ and all times,
+\begin{equation}\label{e:freelim}
+ \lim_{L\to\infty}\frac1{L^\d}\sum_{|p|\leq K}
+       e^{c|p|^2}N_p(\Gamma_L(t))
+ =\frac1{(2\pi)^\d}\int_{|p|\leq K}\int_{\T^\d}
+       \frac{e^{c|p|^2}}{1+\exp(k(X,p))}\dd X\dd p .
+\end{equation}
+In particular, \eqref{e:introweak} holds for $0<c<\beta_*/2$.
+\item At fixed $L$, suppose that $\M_a(\Gamma_L(t))<\infty$ for some $a>0$.
+If any one of $\zeta_0,\xi_0,\beta_0$ is a.e.\ constant on a nonempty
+open set, then that multiplier is a.e.\ constant on $\T^\d$. If the
+multipliers are smooth, then all three are real analytic.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Since $[T,n_p]=0$, all the occupations are conserved. We may therefore
+work at $t=0$.
+
+\emph{(i) Convergence at fixed cutoff.}
+Let $F(s)=(1+e^s)^{-1}$. In the eigenbasis of $K_1$, the Gibbs weight
+factors over the occupations, and a mode with eigenvalue $\lambda$
+is occupied with probability $e^{-\lambda}/(1+e^{-\lambda})$.
+Consequently, the one-particle density matrix is $F(K_1)$. Given
+$p_L\in\Lambda_L^*$ such that $p_L\to p$, we conjugate $K_1$ by
+the unitary map
+\begin{equation}
+ U_{L,p_L}:L^2(\T^\d)\to L^2(\Lambda_L),\qquad
+ U_{L,p_L}f(x)=L^{-\d/2}e^{\ii p_L\cdot x}f(x/L).
+\end{equation}
+Writing $A_L=U_{L,p_L}^* K_1 U_{L,p_L}$ and
+$D_L=p_L-\ii L^{-1}\nabla_X$, we have
+$P U_{L,p_L}=U_{L,p_L}D_L$. We fix $C$ sufficiently large that
+$B=C-\zeta_0-|\xi_0|^2/(2\beta_0)\geq1$. Completing the square in
+\eqref{e:form}, we may write the quadratic form of $A_L+C$ as
+\begin{align}
+ q_L[f]
+ &=\frac12\int \beta_0|D_L f|^2-\Re\int\bar f \xi_0\cdot D_L f
+                         +\int(C-\zeta_0)|f|^2\notag\\
+ &=\frac12\|\sqrt{\beta_0}(D_L-\xi_0/\beta_0)f\|_2^2+\|\sqrt B f\|_2^2.
+ \label{e:square}
+\end{align}
+We claim that $(A_L+C)^{-1}$ converges strongly to multiplication
+by $(k(\cdot,p)+C)^{-1}$.
+
+Indeed, fix $h\in L^2(\T^\d)$ and set $f_L=(A_L+C)^{-1}h$. Since
+$\|f_L\|_2^2\leq q_L[f_L]=\la f_L,h\ra\leq\|f_L\|_2\|h\|_2$,
+both $f_L$ and $D_L f_L$ are bounded in $L^2$ by \eqref{e:square}.
+Passing to a subsequence, we may assume that $f_L\rightharpoonup f$
+in $L^2$. For smooth $g$, $D_Lg\to pg$ strongly in $L^2$. Hence,
+componentwise,
+\begin{equation}
+ \la g,D_L f_L\ra=\la D_Lg,f_L\ra\longrightarrow\la pg,f\ra.
+\end{equation}
+By density, $D_L f_L\rightharpoonup pf$ in $L^2$. Passing to the
+limit in the polarized form of \eqref{e:square}, we find
+\begin{align}
+ \la g,h\ra
+ &=\lim_{L\to\infty} q_L(g,f_L)\notag\\
+ &=\frac12\la\sqrt{\beta_0}(p-\xi_0/\beta_0)g,\sqrt{\beta_0}(p-\xi_0/\beta_0)f\ra
+       +\la\sqrt B g,\sqrt B f\ra
+ =\la g,(k(\cdot,p)+C)f\ra .
+\end{align}
+Thus, $f=(k(\cdot,p)+C)^{-1}h$. Moreover,
+\begin{equation}
+ \lim_{L\to\infty}q_L[f_L]=\la f,h\ra
+ =\frac12\|\sqrt{\beta_0}(p-\xi_0/\beta_0)f\|_2^2+\|\sqrt B f\|_2^2.
+\end{equation}
+By the weak convergence of $f_L$ and $D_Lf_L$,
+\begin{equation*}
+ \pa*{\sqrt{\beta_0/2}(D_L-\xi_0/\beta_0)f_L,\sqrt B f_L}
+ \rightharpoonup
+ \pa*{\sqrt{\beta_0/2}(p-\xi_0/\beta_0)f,\sqrt B f}.
+\end{equation*}
+By \eqref{e:square} and the preceding limit of $q_L[f_L]$, the
+norm of the left-hand side converges to that of the right-hand
+side. Hence, the convergence is strong. Since $B\geq1$, we conclude
+that $f_L\to f$ strongly in $L^2$. By uniqueness of the limit, the
+whole sequence converges.
+
+The resolvents are positive contractions, and $z\mapsto F(z^{-1}-C)$
+extends continuously to $[0,1]$ by zero at $z=0$. By uniform
+polynomial approximation and the spectral theorem,
+\begin{align}
+ N_{p_L}(\Gamma_L(0))
+ &=\la e_{p_L},F(K_1)e_{p_L}\ra
+ =\la 1,F(A_L)1\ra
+ \longrightarrow\int_{\T^\d}F(k(X,p))\dd X . \label{e:mode}
+\end{align}
+By dominated convergence, the last integral is continuous in $p$.
+We claim that
+\begin{equation}
+ \sup_{p\in\Lambda_L^*,\,|p|\leq K}
+ \left|N_p(\Gamma_L(0))-\int_{\T^\d}F(k(X,p))\dd X\right|
+ \xrightarrow[L\to\infty]{}0.
+\end{equation}
+Otherwise, we could choose a convergent sequence of modes in the
+ball along which the difference stays bounded away from zero,
+in contradiction with \eqref{e:mode}. Since the boundary of the
+ball has Lebesgue measure zero and $L^{-\d}=(2\pi)^{-\d}(2\pi/L)^\d$,
+\eqref{e:freelim} follows by Riemann summation. Finally, if
+$\delta=\beta_*/2-c>0$, then
+\begin{equation}
+ \frac{e^{c|p|^2}}{1+\exp(k(X,p))}
+ \leq e^{-\delta|p|^2+\|\xi_0\|_\infty|p|+\|\zeta_0\|_\infty}
+ \leq C_\delta e^{-\delta|p|^2/2}
+\end{equation}
+for a.e.\ $X$, with $C_\delta$ independent of $X$ and $K$.
+Integrating in $X,p$, we deduce \eqref{e:introweak}.
+
+\emph{(ii) Necessary conditions at fixed volume.}
+By positivity of the one-particle Gibbs weights, \eqref{e:positivity},
+and \cref{l:analytic}, all eigenfunctions of $K_1$ are real analytic.
+Applying \cref{l:jets} and \eqref{e:adj} with $n=1$, we find a real
+analytic function $D\not\equiv0$ such that
+\begin{equation}\label{e:freeprod}
+ D\beta,\qquad D\pa*{-\tfrac12\nabla\beta+\ii\xi},\qquad
+ D\pa*{\tfrac{\ii}2\Div\xi-\zeta}
+\end{equation}
+are real analytic distributions. Multiplying the three expressions
+by $\bar D$ and taking the real part of the first, the imaginary
+part of the second, and the negative of the real part of the third,
+we obtain real analytic representatives of $|D|^2\beta$, $|D|^2\xi$,
+and $|D|^2\zeta$, respectively.
+If a multiplier equals $a_0$ a.e.\ on an open set, the corresponding
+product equals $a_0|D|^2$ there, hence everywhere. Since $D\neq0$
+a.e., the multiplier equals $a_0$ a.e.\ on $\T^\d$.
+
+For smooth multipliers, we claim that we may choose $D$ nonzero
+at any prescribed point. Indeed, for $f$ smooth and any integer
+$j\geq0$, solving for $\Delta f$ in \eqref{e:coeff} with $n=1$ and
+using $\beta\geq\beta_*$, we obtain
+\begin{align}
+ \|f\|_{H^{j+2}}
+ &\leq C_j(\|\Delta f\|_{H^j}+\|f\|_2)
+ \leq C_j'(\|K_1 f\|_{H^j}+\|f\|_{H^{j+1}})\notag\\
+ &\leq \tfrac12\|f\|_{H^{j+2}}+C_j''(\|K_1 f\|_{H^j}+\|f\|_2),
+\end{align}
+where we have used interpolation in the last line. Choosing $C$
+such that $K_1+C\geq1$ and iterating, we find
+\begin{equation}
+ \|f\|_{C^2}\leq C_m\|f\|_{H^{2m}}
+ \leq C_m'\|(K_1+C)^m f\|_2,\qquad 2m>2+\d/2,
+\end{equation}
+by Sobolev embedding. Since $f$ belongs to the domain of every
+power of $K_1$, its eigenfunction expansion converges in the graph
+norm on the right, hence in $C^2$. At any given point, the rows
+$\mathcal J f$ for smooth $f$ span $\C^{\d+2}$, as we see by
+multiplying the polynomials in the proof of \cref{l:jets} by a
+smooth cutoff. Since the span of the rows of the eigenfunctions is
+closed, it contains every such row. We may therefore choose $D$
+nonzero at the given point and divide by $|D|^2$ in a neighborhood
+of this point. This proves the analyticity of the three multipliers.
+\end{proof}
+
+\begin{ex}\label{ex:bump}
+Let $\beta_0$ be constant, $\xi_0=0$, and $\zeta_0$ a nonzero smooth
+function supported in a coordinate ball. For every $0<c<\beta_*/2$,
+\begin{align}
+ \lim_{K\to\infty}\lim_{L\to\infty}
+ \frac1{L^\d}\sum_{|p|\leq K}e^{c|p|^2}N_p(\Gamma_L(0))&<\infty,
+ \notag\\
+ \lim_{L\to\infty}\lim_{K\to\infty}
+ \frac1{L^\d}\sum_{|p|\leq K}e^{c|p|^2}N_p(\Gamma_L(0))&=+\infty .
+\end{align}
+Indeed, the first assertion follows from \cref{p:free}(i). Since
+$\zeta_0$ vanishes on an open set but is not identically zero, it
+follows from part~(ii) that every positive exponential moment is
+infinite at fixed $L$. The second assertion now follows from
+\eqref{e:compare}. For the interactions of
+\cref{weak}, even with constant multipliers, the first expression
+with $\liminf_{L\to\infty}$ in place of $\lim_{L\to\infty}$ is
+infinite by \cref{c:iterated}.
+\end{ex}
+
+\subsection{The weight and the range of the potential}
+Can we replace the exponential weight in \cref{t:main} by a
+polynomial weight? Can we dispense with the assumption on the
+range of the interaction?
+
+\begin{remark}\label{r:poly}
+Let $W\in C_c^\infty(\R^\d)$ and fix $L,n$. All polynomial moments
+of the momentum distribution of the homogeneous canonical Gibbs
+state at rest are finite. Indeed, let $\psi$ be a normalized
+eigenfunction of $H_n$ with eigenvalue $E$. By
+$-\frac12\Delta\psi=(E-V_n)\psi$ and elliptic regularity on the torus,
+\begin{equation}
+ \|\psi\|_{H^{s+2}}\leq C_{s,L,n,W}(1+|E|)\|\psi\|_{H^s},
+ \qquad s=0,2,\ldots .
+\end{equation}
+Given $r>0$, we choose an integer $m$ such that $4m\geq r$.
+Iterating and using \eqref{e:fourier} with weight $|p|^r$, we find
+\begin{equation}
+ \sum_p |p|^r\la\psi,n_p\psi\ra
+ \leq n\|\psi\|_{H^{2m}}^2\leq C(1+|E|)^{2m}.
+\end{equation}
+Multiplying by $e^{-\beta E}$ and summing over an eigenbasis, we
+obtain the assertion, since $H_n$ is bounded below and
+$\Tr_n e^{-\beta H_n/2}<\infty$. The bound may depend on $L$.
+\end{remark}
+
+\Needspace*{3\baselineskip}
+\begin{ex}\label{ex:cos}
+In the proof of \cref{t:main}, we used that the potential vanishes
+on an open set. On a circle of length $L$, consider instead the
+potential $v\cos(k(x_1-x_2))$, where $k=2\pi/L$ and $v\neq0$.
+We restrict the two-particle Hamiltonian to the invariant subspace
+of odd functions of the relative coordinate. The total momentum
+is zero, and the restriction has compact resolvent. The sine
+coefficients of any eigenfunction of energy $E$ satisfy
+\begin{equation}
+ (k^2j^2-E)c_j=-\frac v2(c_{j-1}+c_{j+1}),\qquad
+ j\geq1,\qquad c_0=0 .
+\end{equation}
+Setting $s_j=\sup_{l\geq j}|c_l|$, we have for $j$ sufficiently large
+\begin{equation}
+ s_j\leq\sup_{l\geq j}\frac{|v|s_{j-1}}{|k^2l^2-E|}
+ \leq Cj^{-2}s_{j-1}.
+\end{equation}
+If $s_j=0$ for some $j$, then $c_j=c_{j+1}=0$. Since $v\neq0$,
+the recurrence implies successively that all the preceding
+coefficients vanish, a contradiction. Thus, $s_j>0$ for every $j$.
+In particular, $s_{j+1}<s_j$ and $s_j=|c_j|$ for $j$ sufficiently large.
+Solving the recurrence for $c_{j-1}$, we find the reverse bound
+$s_{j-1}\leq C'j^2s_j$. Iterating the two inequalities, we find
+that for some $A>1$ and all sufficiently large $j$,
+\begin{equation}
+ \frac{A^{-j}}{(j!)^2}\leq|c_j|\leq\frac{A^j}{(j!)^2}.
+\end{equation}
+Since the two momenta are $\pm jk$, every exponential moment is
+finite and every positive Gaussian moment is infinite.
+\end{ex}
+
+\begin{ex}\label{ex:box}
+We next give an example with $L<2R$. Fix $L>0$ and let
+$W=\varphi*\id_{[-L/2,L/2]}$ on $\R$, where $\varphi$ is a
+nonnegative even smooth function of integral one supported in
+$[-\delta,\delta]$, $0<\delta<L/2$. We may take $R=L/2+\delta$.
+As the translates of the interval tile the line up to endpoints,
+$W_L\equiv1$. Hence, $H_n=T_n+\binom n2$. In the homogeneous
+grand-canonical gas at rest, we condition on the occupations of
+all modes other than $p$. If these modes contain a total of $m$
+particles, the ratio of the conditional probabilities that mode
+$p$ is occupied and that it is empty is
+\begin{equation}
+ \exp\pa*{-\beta\pa*{\frac{|p|^2}2-\mu+\binom{m+1}2-\binom m2}}
+ =e^{-\beta(|p|^2/2-\mu+m)}.
+\end{equation}
+Thus, $N_p\leq e^{\beta\mu-\beta |p|^2/2}$, so that the Gaussian
+bound holds at this $L$ for $0<c<\beta/2$.
+\end{ex}
+
+\subsection{The error in the current}\label{s:current}
+We return to \eqref{e:loss} in \cite[Section~7.2, p.~43]{NY}.
+We consider only the continuum, since lattice momenta lie in a
+bounded set. Under the hypotheses of \cref{t:large}, fix a subsequence
+along which $\nu_L\rightharpoonup\nu$. Since $\{|p|>M\}$ is open,
+it follows from weak convergence along this subsequence and
+\eqref{eq:limtail} that
+\begin{equation}
+ e^{bM}\liminf_{L\to\infty}\nu_L(\{|p|>M\})
+ \geq e^{bM}\nu(\{|p|>M\})\xrightarrow[M\to\infty]{}+\infty
+ \qquad(b>0).
+\end{equation}
+In particular, there are no $C,b>0$ and $M_j\to\infty$ such that
+$\limsup_{L\to\infty}\nu_L(\{|p|>M_j\})\leq Ce^{-bM_j}$ for all $j$.
+Observe that we have obtained no such lower bound for
+$\nu_L(\{|p|>M_L\})$ along an arbitrary sequence $M_L\to\infty$.
+The assertion \eqref{e:cut} concerns the moment \emph{inside} the cutoff.
+
+The proof of \cite[Lemma~3.2, p.~21]{NY} involves a quadratic
+weight and the kinetic part of the energy current a cubic weight.
+The cutoff of \cite[p.~20]{NY} satisfies $|\widehat\phi_M(p)|\leq
+e^{-M^2}$ for $|p|\geq2M$. Thus, for $j=2,3$ and any nonnegative
+measure $\nu$,
+\begin{align}
+ \int |1-\widehat\phi_M(p)|\,|p|^j\dd\nu(p)
+ &\geq(1-e^{-M^2})(2M)^j\nu(\{|p|>2M\}),\notag\\
+ \int \left|1-|\widehat\phi_M(p)|^2\right|\,|p|^j\dd\nu(p)
+ &\geq(1-e^{-2M^2})(2M)^j\nu(\{|p|>2M\}).
+\end{align}
+Applying \eqref{eq:limtail} at $2M$ with exponent $b/2$, we see that
+neither integral is $O(e^{-bM})$ for $b>0$, even along a subsequence.
+At fixed volume, the same holds at the times in \eqref{eq:raw}.
+
+To see the possible cancellation in \cite[(3.7), p.~18]{NY}, we
+first restrict $a_x=L^{-\d/2}\sum_p e^{\ii p\cdot x}a_p$ to finitely
+many modes. By orthogonality,
+\begin{align}
+ \int_{\Lambda_L}\nabla a_x^*\Delta a_x\dd x
+ &=\sum_p(-\ii p)(-|p|^2)n_p=\ii\sum_p p|p|^2 n_p,\notag\\
+ -\frac{\ii}4\int_{\Lambda_L}
+     \big(\nabla a_x^*\Delta a_x-\Delta a_x^*\nabla a_x\big)\dd x
+ &=\frac12\sum_p p|p|^2 n_p .
+\end{align}
+Smearing both fields inserts the factor $|\widehat\phi_M(p)|^2$.
+If the third absolute moment is finite, we may sum over all modes
+by absolute convergence after taking expectations. The spatial
+average of the expected error in the kinetic part of the energy current is
+\begin{equation}
+ \frac1{2L^\d}\sum_p(1-|\widehat\phi_M(p)|^2)p|p|^2 N_p ,
+\end{equation}
+which vanishes if $N_p=N_{-p}$ for all $p$ and the cutoff is real
+and even. In \cite[(3.10)]{NY}, the current is tested against a
+function of position. For smooth $g$ and finite Fourier sums,
+\begin{align}
+ &\int_{\Lambda_L} g(x)\av{\nabla a_x^*\Delta a_x}\dd x\notag\\
+ &\qquad=\ii\sum_{p,q}p|q|^2
+       \pa*{\frac1{L^\d}\int_{\Lambda_L}g(x)e^{\ii(q-p)\cdot x}\dd x}
+       \av{a_p^*a_q}.
+\end{align}
+Thus, terms with $p\neq q$ may contribute for nonconstant $g$.
+Our estimates on the occupations imply no strictly positive lower
+bound for the magnitude of the error in the kinetic current.
+
+It remains open whether one can derive the Euler equations for
+the interacting gas by other estimates on the microscopic currents.
+Does \eqref{eq:limtail} hold at a prescribed positive macroscopic
+time without averaging in time?
+\clearpage
+\hypersetup{urlcolor=black}
+\begin{thebibliography}{BNS04}
+\bibitem[Am76]{Am}
+R.~D. Amado.
+\href{https://doi.org/10.1103/PhysRevC.14.1264}{Momentum distributions in the nucleus}.
+\emph{Phys. Rev. C}, 14, 1264, 1976.
+
+\bibitem[AW76]{AW}
+R.~D. Amado and R.~M. Woloshyn.
+\href{https://doi.org/10.1016/0370-2693(76)90067-8}{Momentum distributions in the nucleus}.
+\emph{Phys. Lett. B}, 62, 253--255, 1976.
+
+\bibitem[BNS04]{BNS}
+A. Borichev, F. Nazarov and M. Sodin.
+\href{https://doi.org/10.7146/math.scand.a-14448}{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}.
+\emph{Math. Scand.}, 95, 44--58, 2004.
+
+\bibitem[Ch21]{Ch}
+A.~Yu. Cherny.
+\href{https://doi.org/10.1103/PhysRevA.104.043304}{Tan's adiabatic sweep theorem from the variational theorem for the scattering length}.
+\emph{Phys. Rev. A}, 104, 043304, 2021.
+\href{https://arxiv.org/abs/2108.08099}{arXiv:2108.08099}.
+
+\bibitem[DP21]{DP}
+R. Duboscq and O. Pinaud.
+\href{https://doi.org/10.1007/s10955-021-02824-z}{Entropy minimization for many-body quantum systems}.
+\emph{J. Stat. Phys.}, 185, Paper No.~1, 2021.
+\href{https://arxiv.org/abs/2103.07310}{arXiv:2103.07310}.
+
+\bibitem[FR66]{FR}
+M.~E. Fisher and D. Ruelle.
+\href{https://doi.org/10.1063/1.1704928}{The stability of many-particle systems}.
+\emph{J. Math. Phys.}, 7, 260--270, 1966.
+\href{https://www.ihes.fr/~ruelle/PUBLICATIONS/\%5B12\%5D.pdf\#page=18}{Typescript, pp.~16--17}.
+
+\bibitem[FSS08]{FSS}
+L. Frankfurt, M. Sargsian and M. Strikman.
+\href{https://doi.org/10.1142/S0217751X08041207}{Recent observation of short range nucleon correlations in nuclei and their implications for the structure of nuclei and neutron stars}.
+\emph{Int. J. Mod. Phys. A}, 23, 2991--3055, 2008.
+\href{https://arxiv.org/abs/0806.4412}{arXiv:0806.4412}.
+
+\bibitem[GY67]{GY}
+V.~M. Galitskii and V.~V. Yakimets.
+\href{https://jetp.ras.ru/cgi-bin/dn/e_024_03_0637.pdf}{Particle relaxation in a Maxwell gas}.
+\emph{Sov. Phys. JETP}, 24, 637--641, 1967.
+
+\bibitem[GLM02]{GLM}
+G. Gallavotti, J.~L. Lebowitz and V. Mastropietro.
+\href{https://doi.org/10.1023/A:1019766826534}{Large deviations in rarefied quantum gases}.
+\emph{J. Stat. Phys.}, 108, 831--861, 2002.
+\href{https://arxiv.org/abs/cond-mat/0107295}{arXiv:cond-mat/0107295}.
+
+\bibitem[Ha22]{Ha}
+A. Hannani.
+\href{https://doi.org/10.1007/s00220-021-04277-7}{Hydrodynamic limit for a disordered quantum harmonic chain}.
+\emph{Comm. Math. Phys.}, 390, 349--423, 2022.
+\href{https://arxiv.org/abs/2011.07552v3}{arXiv:2011.07552v3}.
+
+\bibitem[HS22]{HS}
+P. Hearnshaw and A.~V. Sobolev.
+\href{https://doi.org/10.1007/s00023-021-01120-6}{Analyticity of the one-particle density matrix}.
+\emph{Ann. Henri Poincar\'e}, 23, 707--738, 2022.
+\href{https://arxiv.org/abs/2006.11785}{arXiv:2006.11785}.
+
+\bibitem[HS23]{HSD}
+P. Hearnshaw and A.~V. Sobolev.
+\href{https://doi.org/10.2140/pmp.2023.4.935}{The diagonal behaviour of the one-particle Coulombic density matrix}.
+\emph{Probab. Math. Phys.}, 4, 935--964, 2023.
+\href{https://arxiv.org/abs/2207.03963}{arXiv:2207.03963}.
+
+\bibitem[HBZ13]{HBZ}
+J. Hofmann, M. Barth and W. Zwerger.
+\href{https://doi.org/10.1103/PhysRevB.87.235125}{Short-distance properties of Coulomb systems}.
+\emph{Phys. Rev. B}, 87, 235125, 2013.
+\href{https://arxiv.org/abs/1304.2891}{arXiv:1304.2891}.
+
+\bibitem[Ki73]{K73}
+J.~C. Kimball.
+\href{https://doi.org/10.1103/PhysRevA.7.1648}{Short-range correlations and electron-gas response functions}.
+\emph{Phys. Rev. A}, 7, 1648--1652, 1973.
+
+\bibitem[Ki75]{K75}
+J.~C. Kimball.
+\href{https://doi.org/10.1088/0305-4470/8/9/021}{Short-range correlations and the structure factor and momentum distribution of electrons}.
+\emph{J. Phys. A Math. Gen.}, 8, 1513--1517, 1975.
+
+\bibitem[NY02]{ICM}
+B. Nachtergaele and H.-T. Yau.
+\href{https://arxiv.org/pdf/math-ph/0210036\#page=7}{Derivation of the Euler equations from many-body quantum mechanics}.
+Proc. ICM, Beijing, Vol.~III (2002), 467--476.
+\href{https://arxiv.org/abs/math-ph/0210036}{arXiv:math-ph/0210036}.
+
+\bibitem[NY03]{NY}
+B. Nachtergaele and H.-T. Yau.
+\href{https://doi.org/10.1007/s00220-003-0980-8}{Derivation of the Euler equations from quantum dynamics}.
+\emph{Comm. Math. Phys.}, 243, 485--540, 2003.
+\href{https://arxiv.org/abs/math-ph/0209027v2}{arXiv:math-ph/0209027v2}.
+\href{https://arxiv.org/pdf/math-ph/0209027v2\#page=14}{Assumptions, pp.~14--15}.
+\href{https://arxiv.org/pdf/math-ph/0209027v2\#page=16}{Theorem~2.1, p.~16}.
+
+\bibitem[PSS19]{PSS}
+P. Plech\'a\v{c}, M. Sandberg and A. Szepessy.
+\href{https://doi.org/10.4310/CMS.2019.v17.n8.a5}{The classical limit of quantum observables in the conservation laws of fluid dynamics}.
+\emph{Commun. Math. Sci.}, 17, 2191--2221, 2019.
+\href{https://arxiv.org/abs/1702.04368v3}{arXiv:1702.04368v3}.
+
+\bibitem[SM+02]{Star}
+A.~N. Starostin, A.~B. Mironov, N.~L. Aleksandrov, N.~J. Fisch and R.~M. Kulsrud.
+\href{https://doi.org/10.1016/S0378-4371(01)00677-X}{Quantum corrections to the distribution function of particles over momentum in dense media}.
+\emph{Physica A}, 305, 287--296, 2002.
+
+\bibitem[Ta08]{Tan}
+S. Tan.
+\href{https://doi.org/10.1016/j.aop.2008.03.005}{Large momentum part of a strongly correlated Fermi gas}.
+\emph{Ann. Phys.}, 323, 2971--2986, 2008.
+\href{https://arxiv.org/abs/cond-mat/0508320}{arXiv:cond-mat/0508320}.
+
+\bibitem[WC12]{WC}
+F. Werner and Y. Castin.
+\href{https://doi.org/10.1103/PhysRevA.86.013626}{General relations for quantum gases in two and three dimensions: Two-component fermions}.
+\emph{Phys. Rev. A}, 86, 013626, 2012.
+\href{https://arxiv.org/abs/1204.3204}{arXiv:1204.3204}.
+
+\bibitem[YU15]{YU}
+S.~M. Yoshida and M. Ueda.
+\href{https://doi.org/10.1103/PhysRevLett.115.135303}{Universal high-momentum asymptote and thermodynamic relations in a spinless Fermi gas with a resonant $p$-wave interaction}.
+\emph{Phys. Rev. Lett.}, 115, 135303, 2015.
+\href{https://arxiv.org/abs/1505.00622}{arXiv:1505.00622}.
+\end{thebibliography}
+
+\end{document}
