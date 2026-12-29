@@ -37,7 +37,7 @@ sources:
     note: >-
       The title page says that OpenAI's ChatGPT wrote the paper under the direction of the author. The differences
       between the formal statements and proofs and the printed ones are listed in docs/ERRATA-AND-DEVIATIONS.md.
-    license: "HEX NOAI 1.0, with a limited permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code"
+    license: "HEX NOAI 1.0 on Hexagon (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), with an additional permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code"
     author_endorsement: "participated"
   - title: "Derivation of the Euler equations from quantum dynamics"
     authors:

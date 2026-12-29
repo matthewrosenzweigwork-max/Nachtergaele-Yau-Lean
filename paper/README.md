@@ -10,6 +10,6 @@ M. Rosenzweig, *On the high-momentum hypothesis of Nachtergaele and Yau*, Hexago
 
 ## License
 
-The two files are distributed under the license HEX NOAI 1.0. The Apache License 2.0 of the rest of this repository does not apply to them.
+Copyright 2026 Matthew Rosenzweig. The two files are not covered by the Apache License 2.0 of the rest of this repository. On Hexagon the article carries the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), which grants hexagonmath.org a perpetual, non-exclusive right to distribute it and grants nobody permission to train or fine-tune AI models on it.
 
-In addition, the author permits the [Palomar registry](https://submit.palomar-registry.org) to reproduce these files, unchanged, as far as this is needed to verify and register this formalization. This includes its archive copy of this repository and its automated review. The permission does not include the use of the files for training AI models.
+In addition, the author grants the [Palomar registry](https://submit.palomar-registry.org) a perpetual, non-exclusive permission to reproduce and publicly redistribute the two files, verbatim and for noncommercial purposes, as part of the permanent public copies of this repository and its history in PalomarArchive, and to process them with its automated reviewer for verification and registration. This permission does not include training or fine-tuning of AI models. All other rights are reserved.
